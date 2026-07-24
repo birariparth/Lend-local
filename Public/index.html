@@ -32,7 +32,7 @@
 
             align-items: center;
 
-            gap: 25px;
+            position: relative;
 
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
 
@@ -64,25 +64,23 @@
 
 
         .nav-search {
+            position: absolute;
 
-            flex: 1;
+            /* Exact center of navbar/page */
+            left: 50%;
+            transform: translateX(-50%);
 
-            max-width: 550px;
-
-            margin: 0 auto;
+            width: 550px;
+            max-width: 40%;
 
             display: flex;
-
             align-items: center;
 
             background-color: white;
-
             border-radius: 20px;
-
             overflow: hidden;
 
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
-
         }
 
 
@@ -171,6 +169,8 @@
 
             flex-shrink: 0;
 
+            /* Push cart + navigation to right */
+            margin-left: auto;
         }
 
 
