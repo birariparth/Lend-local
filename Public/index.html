@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LendLocal - Rent Nearby</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #222;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            background-color: white;
+            padding: 15px 2%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-size: 46px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .nav-links a {
+            margin-left: 10px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px 30px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        /* LOCATION */
+
+        .location {
+            margin-top: 20px;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            margin: 30px auto;
+            display: flex;
+            max-width: 700px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px 0 0 8px;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 15px 25px;
+            border: none;
+            background-color: #2e7d32;
+            color: white;
+            cursor: pointer;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* CATEGORIES */
+
+        .section-title {
+            margin: 35px 0 20px;
+        }
+
+        .categories {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .category {
+            background-color: white;
+            padding: 18px;
+            border-radius: 10px;
+            width: 140px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .category:hover {
+            transform: translateY(-3px);
+        }
+
+        .category .icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        /* PRODUCTS */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 8px;
+        }
+
+        .price {
+            color: #2e7d32;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .distance {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .rent-button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background-color: #2e7d32;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .rent-button:hover {
+            background-color: #256428;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 92%;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .categories {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+            }
+
+            .category {
+                min-width: 120px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav>
+
+        <div class="logo">
+            LendLocal
+        </div>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Browse</a>
+            <a href="#">List an Item</a>
+            <a href="login.html">Login</a>
+        </div>
+
+    </nav>
+
+
+    <div class="container">
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <h1>Borrow Nearby. Save Money.</h1>
+
+            <p>
+                Rent useful items from people in your local community.
+            </p>
+
+            <div class="location">
+                📍 Showing items within 4 km of your location
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="What do you want to rent?"
+            >
+
+            <button onclick="searchItems()">
+                Search
+            </button>
+
+        </div>
+
+
+        <!-- CATEGORIES -->
+
+        <h2 class="section-title">
+            Browse Categories
+        </h2>
+
+        <div class="categories">
+
+            <div class="category">
+                <div class="icon">📷</div>
+                Cameras
+            </div>
+
+            <div class="category">
+                <div class="icon">🎸</div>
+                Instruments
+            </div>
+
+            <div class="category">
+                <div class="icon">🔧</div>
+                Tools
+            </div>
+
+            <div class="category">
+                <div class="icon">🎮</div>
+                Gaming
+            </div>
+
+            <div class="category">
+                <div class="icon">🏕️</div>
+                Camping
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCTS -->
+
+        <h2 class="section-title">
+            Available Near You
+        </h2>
+
+        <div class="products">
+
+
+            <!-- PRODUCT 1 -->
+
+            <div class="product-card">
+
+                <img
+                    src="https://placehold.co/400x250?text=Camera"
+                    alt="Camera"
+                >
+
+                <div class="product-info">
+
+                    <h3>Canon DSLR Camera</h3>
+
+                    <div class="price">
+                        ₹500 / day
+                    </div>
+
+                    <div class="distance">
+                        📍 1.2 km away
+                    </div>
+
+                    <button
+                        class="rent-button"
+                        onclick="rentItem('Canon DSLR Camera')"
+                    >
+                        View Item
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+
+            <div class="product-card">
+
+                <img
+                    src="https://placehold.co/400x250?text=Drill"
+                    alt="Drill"
+                >
+
+                <div class="product-info">
+
+                    <h3>Bosch Drill Machine</h3>
+
+                    <div class="price">
+                        ₹200 / day
+                    </div>
+
+                    <div class="distance">
+                        📍 2.1 km away
+                    </div>
+
+                    <button
+                        class="rent-button"
+                        onclick="rentItem('Bosch Drill Machine')"
+                    >
+                        View Item
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+
+            <div class="product-card">
+
+                <img
+                    src="https://placehold.co/400x250?text=Guitar"
+                    alt="Guitar"
+                >
+
+                <div class="product-info">
+
+                    <h3>Acoustic Guitar</h3>
+
+                    <div class="price">
+                        ₹300 / day
+                    </div>
+
+                    <div class="distance">
+                        📍 3.4 km away
+                    </div>
+
+                    <button
+                        class="rent-button"
+                        onclick="rentItem('Acoustic Guitar')"
+                    >
+                        View Item
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 4 -->
+
+            <div class="product-card">
+
+                <img
+                    src="https://placehold.co/400x250?text=PS5"
+                    alt="PlayStation"
+                >
+
+                <div class="product-info">
+
+                    <h3>PlayStation 5</h3>
+
+                    <div class="price">
+                        ₹700 / day
+                    </div>
+
+                    <div class="distance">
+                        📍 3.8 km away
+                    </div>
+
+                    <button
+                        class="rent-button"
+                        onclick="rentItem('PlayStation 5')"
+                    >
+                        View Item
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>LendLocal</h3>
+
+        <p>
+            Rent locally. Save money. Share resources.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function searchItems() {
+
+            const search =
+                document.getElementById("searchInput").value;
+
+            if (search === "") {
+
+                alert("Please enter an item to search.");
+
+            } else {
+
+                alert("Searching for: " + search);
+
+            }
+
+        }
+
+
+        function rentItem(itemName) {
+
+            alert(
+                "You selected: " + itemName
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+index.html
+Displaying index.html.
