@@ -16,31 +16,249 @@
         }
 
         body {
-            background-color: #f5f5f5;
+            background-color: #c7f1c1;
             color: #222;
         }
 
         /* NAVBAR */
 
         nav {
-            background-color: white;
-            padding: 15px 2%;
+
+            background-color: rgb(118, 161, 118);
+
+            padding: 4px 2%;
+
             display: flex;
-            justify-content: space-between;
+
             align-items: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+            gap: 25px;
+
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+
         }
+
 
         .logo {
-            font-size: 46px;
-            font-weight: bold;
-            color: #2e7d32;
+
+            display: flex;
+
+            align-items: center;
+
+            flex-shrink: 0;
+
         }
 
+
+        .logo img {
+
+            height: 75px;
+
+            width: auto;
+
+            display: block;
+
+            object-fit: contain;
+
+        }
+
+
+        .nav-search {
+
+            flex: 1;
+
+            max-width: 550px;
+
+            margin: 0 auto;
+
+            display: flex;
+
+            align-items: center;
+
+            background-color: white;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+
+        }
+
+
+        .search-icon {
+
+            padding-left: 15px;
+
+            font-size: 17px;
+
+        }
+
+
+        .nav-search input {
+
+            flex: 1;
+
+            min-width: 100px;
+
+            padding: 13px 12px;
+
+            border: none;
+
+            outline: none;
+
+            font-size: 15px;
+
+        }
+
+
+        .radius {
+
+            padding: 0 15px;
+
+            border-left: 1px solid #ddd;
+
+            white-space: nowrap;
+
+            color: #555;
+
+            font-size: 14px;
+
+        }
+
+
+        .nav-search button {
+
+            padding: 14px 20px;
+
+            border: none;
+
+            background-color: #2e7d32;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+        }
+
+
+        .nav-search button:hover {
+
+            background-color: #256428;
+
+        }
+
+
+        .cart-container {
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            cursor: pointer;
+
+            padding: 8px;
+
+            border-radius: 50%;
+
+            transition: 0.2s;
+
+            flex-shrink: 0;
+
+        }
+
+
+        /* CART HOVER */
+
+        .cart-container:hover {
+
+            background-color: rgba(254, 253, 253, 0.2);
+
+            transform: scale(1.08);
+
+        }
+
+
+        /* CART ICON */
+
+        .cart-icon {
+
+            font-size: 30px;
+
+        }
+
+
+        /* CART NUMBER BADGE */
+
+        .cart-count {
+
+            position: absolute;
+
+            top: 0;
+
+            right: 0;
+
+            background-color: #e53935;
+
+            color: white;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            min-width: 18px;
+
+            height: 18px;
+
+            padding: 0 5px;
+
+            border-radius: 50px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+
+            white-space: nowrap;
+
+        }
+
+
         .nav-links a {
-            margin-left: 10px;
+
             text-decoration: none;
-            color: #333;
+
+            color: white;
+
+            font-size: 15px;
+
+            transition: 0.2s;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: #d5ffd8;
+
         }
 
         /* MAIN CONTAINER */
@@ -233,18 +451,81 @@
 
     <nav>
 
-        <div class="logo">
-            LendLocal
+    <!-- LOGO -->
+    <div class="logo">
+        <a href="index.html">
+            <img
+                src="c:\Users\ishan\Downloads\Screenshot 2026-07-24 164631.png"
+                alt="LendLocal Logo"
+            >
+        </a>
+    </div>
+
+
+    <!-- SEARCH BAR -->
+
+    <div class="nav-search">
+
+        <span class="search-icon">🔍</span>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search items near you..."
+        >
+
+        <div class="radius">
+            📍 Nearby
         </div>
 
-        <div class="nav-links">
-            <a href="#">Home</a>
-            <a href="#">Browse</a>
-            <a href="#">List an Item</a>
-            <a href="login.html">Login</a>
-        </div>
+        <button onclick="searchItems()">
+            Search
+        </button>
 
-    </nav>
+    </div>
+
+    <!-- CART -->
+
+    <div class="cart-container" onclick="openCart()">
+
+        <span class="cart-icon">
+            🛒
+        </span>
+
+        <span id="cartCount" class="cart-count">
+            0
+        </span>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="#">
+            Browse
+        </a>
+
+        <a href="#">
+            List an Item
+        </a>
+
+        <span id="userArea">
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </span>
+
+    </div>
+
+</nav>
 
 
     <div class="container">
@@ -264,23 +545,6 @@
             </div>
 
         </section>
-
-
-        <!-- SEARCH -->
-
-        <div class="search-box">
-
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="What do you want to rent?"
-            >
-
-            <button onclick="searchItems()">
-                Search
-            </button>
-
-        </div>
 
 
         <!-- CATEGORIES -->
@@ -497,6 +761,12 @@
             }
 
         }
+
+        function openCart() {
+
+            alert("Your rental cart is currently empty.");
+
+}
 
 
         function rentItem(itemName) {
