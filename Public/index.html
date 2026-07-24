@@ -88,7 +88,25 @@
 
             padding-left: 15px;
 
-            font-size: 17px;
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+
+        }
+
+        .search-icon img {
+
+            width: 20px;
+
+            height: 20px;
+
+            object-fit: contain;
+
+            display: block;
 
         }
 
@@ -466,7 +484,12 @@
 
     <div class="nav-search">
 
-        <span class="search-icon">🔍</span>
+        <span class="search-icon">
+        <img
+            src="images/search.png"
+            alt="Search"
+        >
+    </span>
 
         <input
             type="text"
