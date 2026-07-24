@@ -149,14 +149,16 @@
         }
 
 
+        /* =========================
+        CART
+        ========================= */
+
         .cart-container {
 
             position: relative;
 
             display: flex;
-
             align-items: center;
-
             justify-content: center;
 
             cursor: pointer;
@@ -169,27 +171,23 @@
 
             flex-shrink: 0;
 
-            /* Push cart + navigation to right */
+            /* Push everything on the right to the right */
             margin-left: auto;
 
-            transform: translateX(-15px);
+            /* Space between search bar and cart */
+            margin-right: 12px;
+
         }
 
-
-        /* CART HOVER */
 
         .cart-container:hover {
 
-            background-color: rgba(254, 253, 253, 0.2);
+            background-color: rgba(255, 255, 255, 0.18);
 
             transform: scale(1.08);
 
-            transform: translateX(-15px);
-
         }
 
-
-        /* CART ICON */
 
         .cart-icon {
 
@@ -198,14 +196,11 @@
         }
 
 
-        /* CART NUMBER BADGE */
-
         .cart-count {
 
             position: absolute;
 
             top: 0;
-
             right: 0;
 
             background-color: #e53935;
@@ -213,11 +208,9 @@
             color: white;
 
             font-size: 11px;
-
             font-weight: bold;
 
             min-width: 18px;
-
             height: 18px;
 
             padding: 0 5px;
@@ -225,44 +218,49 @@
             border-radius: 50px;
 
             display: flex;
-
             align-items: center;
-
             justify-content: center;
 
         }
 
 
+        /* =========================
+        NAVIGATION LINKS
+        ========================= */
+
         .nav-links {
-
             display: flex;
-
             align-items: center;
-
-            gap: 20px;
-
+            gap: 5px;
             white-space: nowrap;
-
         }
-
 
         .nav-links a {
+            display: inline-block;
 
             text-decoration: none;
-
             color: white;
-
             font-size: 15px;
 
-            transition: 0.2s;
+            padding: 10px 10px;
+            border-radius: 6px;
 
+            transition: 0.2s;
         }
 
-
         .nav-links a:hover {
+            color: white;
 
-            color: #d5ffd8;
+            background-color: rgba(255, 255, 255, 0.18);
 
+            transform: translateY(-1px);
+        }
+
+        /* Make Login wrapper align exactly like other links */
+
+        #userArea {
+            display: flex;
+            align-items: center;
         }
 
         /* MAIN CONTAINER */

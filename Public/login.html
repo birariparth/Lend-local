@@ -10,7 +10,12 @@
 
     <title>Login - LendLocal</title>
 
+
     <style>
+
+        /* =========================
+           GENERAL
+        ========================= */
 
         * {
             margin: 0;
@@ -21,58 +26,84 @@
 
 
         body {
-
-            background-color: #f5f5f5;
-
+            background-color: #c7f1c1;
+            color: #222;
         }
 
 
-        /* NAVBAR */
+
+        /* =========================
+           NAVBAR
+        ========================= */
 
         nav {
+            background-color: rgb(118, 161, 118);
 
-            background-color: white;
-
-            padding: 15px 8%;
+            padding: 4px 2%;
 
             display: flex;
-
             justify-content: space-between;
-
             align-items: center;
 
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
         }
 
+
+
+        /* =========================
+           LOGO
+        ========================= */
 
         .logo {
-
-            font-size: 26px;
-
-            font-weight: bold;
-
-            color: #2e7d32;
-
-            cursor: pointer;
-
+            display: flex;
+            align-items: center;
         }
 
+
+        .logo img {
+            height: 75px;
+            width: auto;
+
+            display: block;
+            object-fit: contain;
+        }
+
+
+
+        /* =========================
+           HOME LINK
+        ========================= */
 
         .home-link {
-
             text-decoration: none;
 
-            color: #333;
+            color: white;
 
+            font-size: 16px;
+
+            padding: 10px 15px;
+
+            border-radius: 10px;
+
+            transition: 0.2s;
         }
 
 
-        /* LOGIN AREA */
+        .home-link:hover {
+            color: #d5ffd8;
+
+            background-color: rgba(255, 255, 255, 0.10);
+        }
+
+
+
+        /* =========================
+           LOGIN AREA
+        ========================= */
 
         .login-container {
 
-            min-height: 80vh;
+            min-height: calc(100vh - 83px);
 
             display: flex;
 
@@ -80,12 +111,15 @@
 
             align-items: center;
 
-            padding: 30px;
+            padding: 40px 30px;
 
         }
 
 
-        /* LOGIN CARD */
+
+        /* =========================
+           LOGIN CARD
+        ========================= */
 
         .login-card {
 
@@ -99,7 +133,7 @@
 
             border-radius: 15px;
 
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
 
         }
 
@@ -124,7 +158,10 @@
         }
 
 
-        /* FORM */
+
+        /* =========================
+           FORM
+        ========================= */
 
         .form-group {
 
@@ -165,10 +202,15 @@
 
             border-color: #2e7d32;
 
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.10);
+
         }
 
 
-        /* FORGOT PASSWORD */
+
+        /* =========================
+           FORGOT PASSWORD
+        ========================= */
 
         .forgot {
 
@@ -190,7 +232,17 @@
         }
 
 
-        /* LOGIN BUTTON */
+        .forgot a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+
+        /* =========================
+           LOGIN BUTTON
+        ========================= */
 
         .login-button {
 
@@ -210,6 +262,8 @@
 
             cursor: pointer;
 
+            transition: 0.2s;
+
         }
 
 
@@ -220,7 +274,10 @@
         }
 
 
-        /* REGISTER */
+
+        /* =========================
+           REGISTER
+        ========================= */
 
         .register {
 
@@ -242,7 +299,17 @@
         }
 
 
-        /* ERROR MESSAGE */
+        .register a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+
+        /* =========================
+           MESSAGE
+        ========================= */
 
         #message {
 
@@ -255,6 +322,43 @@
         }
 
 
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            nav {
+
+                padding: 5px 4%;
+
+            }
+
+
+            .logo img {
+
+                height: 60px;
+
+            }
+
+
+            .login-container {
+
+                padding: 25px 20px;
+
+            }
+
+
+            .login-card {
+
+                padding: 30px 25px;
+
+            }
+
+        }
+
+
     </style>
 
 </head>
@@ -263,30 +367,50 @@
 <body>
 
 
-<!-- NAVIGATION -->
+
+<!-- =========================
+     NAVIGATION BAR
+========================= -->
 
 <nav>
 
-    <div class="logo"
-         onclick="window.location.href='index.html'">
 
-        LendLocal
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <a href="index.html">
+
+            <img
+                src="c:\Users\ishan\Downloads\Screenshot 2026-07-24 164631.png"
+                alt="LendLocal Logo"
+            >
+
+        </a>
 
     </div>
 
 
-    <a href="index.html"
-       class="home-link">
+
+    <!-- HOME LINK -->
+
+    <a
+        href="index.html"
+        class="home-link"
+    >
 
         Home
 
     </a>
 
+
 </nav>
 
 
 
-<!-- LOGIN SECTION -->
+<!-- =========================
+     LOGIN SECTION
+========================= -->
 
 <div class="login-container">
 
@@ -294,7 +418,11 @@
     <div class="login-card">
 
 
-        <h1>Welcome Back</h1>
+        <h1>
+
+            Welcome Back
+
+        </h1>
 
 
         <p class="subtitle">
@@ -314,6 +442,7 @@
 
             <div class="form-group">
 
+
                 <label for="email">
 
                     Email
@@ -324,9 +453,12 @@
                 <input
                     type="email"
                     id="email"
+                    name="email"
                     placeholder="Enter your email"
+                    autocomplete="email"
                     required
                 >
+
 
             </div>
 
@@ -335,6 +467,7 @@
             <!-- PASSWORD -->
 
             <div class="form-group">
+
 
                 <label for="password">
 
@@ -346,9 +479,12 @@
                 <input
                     type="password"
                     id="password"
+                    name="password"
                     placeholder="Enter your password"
+                    autocomplete="current-password"
                     required
                 >
+
 
             </div>
 
@@ -358,26 +494,32 @@
 
             <div class="forgot">
 
+
                 <a href="#">
 
                     Forgot password?
 
                 </a>
 
+
             </div>
 
 
 
-            <!-- LOGIN -->
+            <!-- LOGIN BUTTON -->
 
             <button
                 type="submit"
-                class="login-button">
+                class="login-button"
+            >
 
                 Login
 
             </button>
 
+
+
+            <!-- LOGIN MESSAGE -->
 
             <p id="message"></p>
 
@@ -386,17 +528,20 @@
 
 
 
-        <!-- REGISTER -->
+        <!-- CREATE ACCOUNT -->
 
         <div class="register">
 
+
             Don't have an account?
+
 
             <a href="register.html">
 
                 Create Account
 
             </a>
+
 
         </div>
 
@@ -408,11 +553,11 @@
 
 
 
+<!-- LOGIN JAVASCRIPT -->
+
 <script src="js/login.js"></script>
 
 
 </body>
 
 </html>
-login.html
-Displaying login.html.
