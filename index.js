@@ -3,7 +3,7 @@ const app = express();
 const PORT = 3000;
 
 app.use(express.json()); // lets Express read JSON from request bodies
-app.use(express.static('public')); // serves login.html, css, js automatically
+app.use(express.static('Public')); // serves login.html, css, js automatically
 
 let items = [
   { id: 1, name: 'Drill Machine', owner: 'Parth' },
