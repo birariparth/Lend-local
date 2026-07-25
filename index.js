@@ -25,6 +25,20 @@ app.post('/api/login', (req, res) => {
   res.json({ message: 'Login successful', email: user.email });
 });
 
+app.post('/api/register', (req, res) => {
+  const { name, email, phone, password } = req.body;
+
+  const existingUser = users.find(u => u.email === email);
+  if (existingUser) {
+    return res.status(409).json({ message: 'An account with this email already exists' });
+  }
+
+  const newUser = { name, email, phone, password };
+  users.push(newUser);
+
+  res.status(201).json({ message: 'Account created! Redirecting to login...' });
+});
+
 app.get('/items', (req, res) => {
   res.json(items);
 });

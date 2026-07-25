@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account - LendLocal</title>
+
+    <style>
+
+        /* =========================
+           GENERAL
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #c7f1c1;
+            color: #222;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+
+            background-color: rgb(118, 161, 118);
+
+            padding: 4px 2%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+
+        }
+
+
+        /* =========================
+           LOGO
+        ========================= */
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            flex-shrink: 0;
+
+        }
+
+
+        .logo img {
+
+            height: 75px;
+
+            width: auto;
+
+            display: block;
+
+            object-fit: contain;
+
+        }
+
+
+        /* =========================
+           HOME LINK
+        ========================= */
+
+        .home-link {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-size: 15px;
+
+            padding: 10px 10px;
+
+            border-radius: 6px;
+
+            transition: 0.2s;
+
+        }
+
+
+        .home-link:hover {
+
+            color: white;
+
+            background-color: rgba(255, 255, 255, 0.18);
+
+            transform: translateY(-1px);
+
+        }
+
+
+        /* =========================
+           REGISTER AREA
+        ========================= */
+
+        .register-container {
+
+            min-height: calc(100vh - 83px);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 40px 30px;
+
+        }
+
+
+        /* =========================
+           REGISTER CARD
+        ========================= */
+
+        .register-card {
+
+            width: 100%;
+
+            max-width: 450px;
+
+            background-color: white;
+
+            padding: 35px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+
+        }
+
+
+        .register-card h1 {
+
+            text-align: center;
+
+            margin-bottom: 10px;
+
+            color: #2f2f2f;
+
+        }
+
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #666;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-group {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: bold;
+
+        }
+
+
+        .form-group input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+
+        }
+
+
+        .form-group input:focus {
+
+            outline: none;
+
+            border-color: #2e7d32;
+
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.10);
+
+        }
+
+
+        /* =========================
+           CREATE ACCOUNT BUTTON
+        ========================= */
+
+        .register-btn {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background-color: #2e7d32;
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .register-btn:hover {
+
+            background-color: #256428;
+
+        }
+
+
+        /* =========================
+           MESSAGE
+        ========================= */
+
+        #message {
+
+            margin-top: 15px;
+
+            text-align: center;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================
+           LOGIN LINK
+        ========================= */
+
+        .login-link {
+
+            text-align: center;
+
+            margin-top: 25px;
+
+        }
+
+
+        .login-link a {
+
+            text-decoration: none;
+
+            color: #2e7d32;
+
+            font-weight: bold;
+
+        }
+
+
+        .login-link a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            nav {
+
+                padding: 5px 4%;
+
+            }
+
+
+            .logo img {
+
+                height: 60px;
+
+            }
+
+
+            .register-container {
+
+                padding: 25px 20px;
+
+            }
+
+
+            .register-card {
+
+                padding: 30px 25px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION BAR
+========================= -->
+
+<nav>
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+        <img
+        src="images/logo.png"
+        alt="LendLocal Logo"
+    >
+    </div>
+
+
+    <!-- HOME LINK -->
+
+    <a
+        href="index.html"
+        class="home-link"
+    >
+
+        Home
+
+    </a>
+
+
+</nav>
+
+
+<!-- =========================
+     REGISTER SECTION
+========================= -->
+
+<div class="register-container">
+
+
+    <div class="register-card">
+
+
+        <h1>
+
+            Create Account
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Join the LendLocal community
+
+        </p>
+
+
+        <form id="registerForm">
+
+
+            <!-- FULL NAME -->
+
+            <div class="form-group">
+
+                <label for="name">
+
+                    Full Name
+
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+
+                    Email
+
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="form-group">
+
+                <label for="phone">
+
+                    Phone Number
+
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    autocomplete="tel"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+
+                    Password
+
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create password"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="confirmPassword">
+
+                    Confirm Password
+
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Confirm password"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- CREATE ACCOUNT BUTTON -->
+
+            <button
+                type="submit"
+                class="register-btn"
+            >
+
+                Create Account
+
+            </button>
+
+
+            <p id="message"></p>
+
+
+        </form>
+
+
+        <!-- LOGIN LINK -->
+
+        <div class="login-link">
+
+            Already have an account?
+
+            <a href="login.html">
+
+                Login
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- REGISTER JAVASCRIPT -->
+
+<script src="js/register.js"></script>
+
+
+</body>
+
+</html>
