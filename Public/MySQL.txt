@@ -1,0 +1,21 @@
+CREATE DATABASE IF NOT EXISTS lendlocal;
+USE lendlocal;
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) UNIQUE NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  owner VARCHAR(100) NOT NULL
+);
+
+INSERT INTO items (name, owner) VALUES
+('Drill Machine', 'Parth'),
+('Camping Tent', 'Ishan');
+SELECT * FROM users;
