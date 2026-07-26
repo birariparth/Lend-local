@@ -16,26 +16,26 @@
         }
 
         body {
-            background-color: #c7f1c1;
-            color: #222;
+            background-color: #F3F4F6;
+            color: #1F2937;
         }
 
         /* NAVBAR */
 
-        nav {
+        nav{
+            background:#FFFFFF;
 
-            background-color: rgb(118, 161, 118);
+            height:80px;
 
-            padding: 4px 2%;
+            padding:0 30px;
 
-            display: flex;
+            border-bottom:1px solid #E5E7EB;
 
-            align-items: center;
+            display:flex;
 
-            position: relative;
+            align-items:center;
 
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
-
+            box-shadow:0 2px 10px rgba(0,0,0,.05);
         }
 
 
@@ -52,7 +52,7 @@
 
         .logo img {
 
-            height: 75px;
+            height: 58px;
 
             width: auto;
 
@@ -62,25 +62,57 @@
 
         }
 
+        .location-box{
 
-        .nav-search {
-            position: absolute;
+            display:flex;
 
-            /* Exact center of navbar/page */
-            left: 50%;
-            transform: translateX(-50%);
+            align-items:center;
 
-            width: 550px;
-            max-width: 40%;
+            gap:8px;
 
-            display: flex;
-            align-items: center;
+            padding:0 18px;
 
-            background-color: white;
-            border-radius: 20px;
-            overflow: hidden;
+            height:50px;
 
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+            margin-left:30px;
+
+            background:white;
+
+            border:1px solid #D1D5DB;
+
+            border-radius:999px;
+
+            cursor:pointer;
+
+            font-weight:500;
+
+            color:#111827;
+
+        }
+
+
+        .nav-search{
+
+            display:flex;
+
+            align-items:center;
+
+            flex:1;
+
+            max-width:650px;
+
+            height:50px;
+
+            margin-left:15px;
+
+            background:white;
+
+            border:1px solid #D1D5DB;
+
+            border-radius:999px;
+
+            overflow:hidden;
+
         }
 
 
@@ -110,59 +142,84 @@
 
         }
 
+        .nav-search>*{
 
-        .nav-search input {
+            height:100%;
 
+            display:flex;
+
+            align-items:center;
+
+        }
+
+
+        .nav-search input{
             flex: 1;
-
-            min-width: 100px;
-
-            padding: 13px 12px;
-
+            min-width:0;
+            height: 100%;
             border: none;
-
             outline: none;
+            padding: 0 20px;
+            font-size: 16px;
+        }
 
-            font-size: 15px;
-
+        .nav-search input:focus {
+            outline: none;
+            box-shadow: none;
         }
 
 
-        .radius {
+        .radius{
+            display:flex;
+            align-items:center;
+            gap:6px;
 
-            padding: 0 15px;
+            padding:0 14px;
 
-            border-left: 1px solid #ddd;
+            height:100%;
 
-            white-space: nowrap;
+            border-left:1px solid #E5E7EB;
 
-            color: #555;
+            white-space:nowrap;
 
-            font-size: 14px;
+            color:#111827;
 
+            font-size:15px;
+
+            font-weight:500;
         }
 
 
-        .nav-search button {
+        .nav-search button{
 
-            padding: 14px 20px;
+            width:46px;
 
-            border: none;
+            height:46px;
 
-            background-color: #2e7d32;
+            border:none;
 
-            color: white;
+            border-radius:50%;
 
-            cursor: pointer;
+            background:#2563EB;
 
-            font-size: 14px;
+            color:white;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            margin-right:3px;
+
+            cursor:pointer;
 
         }
 
 
         .nav-search button:hover {
 
-            background-color: #256428;
+            background-color: #0891B2;
 
         }
 
@@ -179,37 +236,36 @@
             align-items: center;
             justify-content: center;
 
-            cursor: pointer;
+            margin-left: auto;
+            margin-right: 12px;
 
             padding: 8px;
 
-            border-radius: 50%;
+            cursor: pointer;
 
-            transition: 0.2s;
+            border-radius: 8px;
 
-            flex-shrink: 0;
-
-            /* Push everything on the right to the right */
-            margin-left: auto;
-
-            /* Space between search bar and cart */
-            margin-right: 12px;
+            transition: all 0.2s ease;
 
         }
 
 
         .cart-container:hover {
 
-            background-color: rgba(255, 255, 255, 0.18);
+            background-color: rgba(6,182,212,.18);
 
-            transform: scale(1.08);
+            transform: translateY(-2px);
 
         }
 
 
-        .cart-icon {
+        .cart-icon{
 
-            font-size: 30px;
+        color:#111827;
+
+        width:24px;
+
+        height:24px;
 
         }
 
@@ -257,7 +313,9 @@
             display: inline-block;
 
             text-decoration: none;
-            color: white;
+            color:#111827;
+
+            font-weight:500;
             font-size: 15px;
 
             padding: 10px 10px;
@@ -266,10 +324,44 @@
             transition: 0.2s;
         }
 
-        .nav-links a:hover {
-            color: white;
+        .sell-btn{
 
-            background-color: rgba(255, 255, 255, 0.18);
+            display:flex;
+
+            align-items:center;
+
+            gap:8px;
+
+            background:#2563EB;
+
+            color:white;
+
+            border:none;
+
+            border-radius:50px;
+
+            padding:10px 20px;
+
+            font-size:15px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.3s;
+
+        }
+
+        .sell-btn:hover{
+
+            background:#1D4ED8;
+
+        }
+
+        .nav-links a:hover {
+            background:#EFF6FF;
+
+            color:#2563EB;
 
             transform: translateY(-1px);
         }
@@ -302,7 +394,7 @@
         }
 
         .hero p {
-            color: #666;
+            color:#6B7280;
             font-size: 18px;
         }
 
@@ -310,7 +402,7 @@
 
         .location {
             margin-top: 20px;
-            color: #2e7d32;
+            color: #0891B2;
             font-weight: bold;
         }
 
@@ -333,10 +425,14 @@
         .search-box button {
             padding: 15px 25px;
             border: none;
-            background-color: #2e7d32;
+            background-color: #06B6D4;
             color: white;
             cursor: pointer;
             border-radius: 0 8px 8px 0;
+        }
+
+        .search-box button:hover{
+            background:#0891B2;
         }
 
         /* CATEGORIES */
@@ -351,23 +447,83 @@
             flex-wrap: wrap;
         }
 
-        .category {
-            background-color: white;
-            padding: 18px;
-            border-radius: 10px;
-            width: 140px;
-            text-align: center;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        .category{
+
+            background:white;
+
+            border:1px solid #E5E7EB;
+
+            padding:18px;
+
+            border-radius:12px;
+
+            width:140px;
+
+            text-align:center;
+
+            cursor:pointer;
+
+            transition:.25s;
+
+            box-shadow:0 4px 10px rgba(0,0,0,.04);
+
         }
 
-        .category:hover {
-            transform: translateY(-3px);
+        .category:hover{
+
+            transform:translateY(-4px);
+
+            box-shadow:0 8px 20px rgba(0,0,0,.08);
+
         }
 
         .category .icon {
             font-size: 30px;
             margin-bottom: 8px;
+        }
+
+        .category-bar{
+
+            display:flex;
+
+            gap:15px;
+
+            align-items:center;
+
+            padding:15px 30px;
+
+            background:white;
+
+            border-bottom:1px solid #E5E7EB;
+
+            overflow-x:auto;
+
+        }
+
+        .category-chip{
+
+            padding:10px 18px;
+
+            border:1px solid #D1D5DB;
+
+            border-radius:50px;
+
+            background:white;
+
+            cursor:pointer;
+
+            transition:.2s;
+
+        }
+
+        .category-chip:hover{
+
+            background:#EFF6FF;
+
+            border-color:#2563EB;
+
+            color:#2563EB;
+
         }
 
         /* PRODUCTS */
@@ -379,11 +535,26 @@
             margin-bottom: 80px;
         }
 
-        .product-card {
-            background-color: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        .product-card{
+            background:#FFFFFF;
+
+            border-radius:12px;
+
+            border:1px solid #E5E7EB;
+
+            overflow:hidden;
+
+            box-shadow:0 4px 15px rgba(0,0,0,.05);
+
+            transition:.25s;
+        }
+
+        .product-card:hover{
+
+            transform:translateY(-5px);
+
+            box-shadow:0 12px 25px rgba(0,0,0,.12);
+
         }
 
         .product-card img {
@@ -401,7 +572,7 @@
         }
 
         .price {
-            color: #2e7d32;
+            color: #0891B2;
             font-weight: bold;
             margin-bottom: 7px;
         }
@@ -416,14 +587,14 @@
             width: 100%;
             padding: 10px;
             border: none;
-            background-color: #2e7d32;
+            background-color: #06B6D4;
             color: white;
             border-radius: 6px;
             cursor: pointer;
         }
 
         .rent-button:hover {
-            background-color: #256428;
+            background-color: #0891B2;
         }
 
         /* FOOTER */
@@ -479,17 +650,20 @@
     >
     </div>
 
+        <div class="location-box">
+
+        <i data-lucide="map-pin"></i>
+
+        <span>Pune</span>
+
+        <i data-lucide="chevron-down"></i>
+
+    </div>
+
 
     <!-- SEARCH BAR -->
 
     <div class="nav-search">
-
-        <span class="search-icon">
-        <img
-            src="images/search.png"
-            alt="Search"
-        >
-    </span>
 
         <input
             type="text"
@@ -497,12 +671,8 @@
             placeholder="Search items near you..."
         >
 
-        <div class="radius">
-            📍 Radius 4km
-        </div>
-
         <button onclick="searchItems()">
-            Search
+            <i data-lucide="search"></i>
         </button>
 
     </div>
@@ -511,9 +681,7 @@
 
     <div class="cart-container" onclick="openCart()">
 
-        <span class="cart-icon">
-            🛒
-        </span>
+        <i data-lucide="shopping-cart" class="cart-icon"></i>
 
         <span id="cartCount" class="cart-count">
             0
@@ -534,14 +702,18 @@
             Browse
         </a>
 
-        <a href="#">
-            List an Item
-        </a>
+        <button class="sell-btn">
+
+        <i data-lucide="plus"></i>
+
+        <span>List Item</span>
+
+        </button>
 
         <span id="userArea">
 
             <a href="login.html">
-                Login
+                <i data-lucide="user-round"></i>
             </a>
 
         </span>
@@ -549,6 +721,22 @@
     </div>
 
 </nav>
+
+    <div class="category-bar">
+
+        <button class="category-chip">All Categories</button>
+
+        <button class="category-chip">Cameras</button>
+
+        <button class="category-chip">Tools</button>
+
+        <button class="category-chip">Gaming</button>
+
+        <button class="category-chip">Sports</button>
+
+        <button class="category-chip">Furniture</button>
+
+    </div>
 
 
     <div class="container">
@@ -801,6 +989,12 @@
         }
 
     </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+        <script>
+            lucide.createIcons();
+        </script>
 
 </body>
 
