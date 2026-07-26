@@ -309,19 +309,36 @@
             white-space: nowrap;
         }
 
-        .nav-links a {
-            display: inline-block;
+        .nav-links a{
 
-            text-decoration: none;
+            display:flex;
+
+            align-items:center;
+
+            gap:6px;
+
+            text-decoration:none;
+
             color:#111827;
 
             font-weight:500;
-            font-size: 15px;
 
-            padding: 10px 10px;
-            border-radius: 6px;
+            font-size:15px;
 
-            transition: 0.2s;
+            padding:10px 10px;
+
+            border-radius:6px;
+
+            transition:0.2s;
+
+        }
+
+        .nav-links a svg{
+
+            width:18px;
+
+            height:18px;
+
         }
 
         .sell-btn{
@@ -694,12 +711,14 @@
 
     <div class="nav-links">
 
-        <a href="index.html">
-            Home
+        <a href="help.html">
+            <i data-lucide="circle-help"></i>
+            <span>Help</span>
         </a>
 
-        <a href="#">
-            Browse
+        <a href="my_rentals.html">
+            <i data-lucide="package"></i>
+            <span>My Rentals</span>
         </a>
 
         <button class="sell-btn">
