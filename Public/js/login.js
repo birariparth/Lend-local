@@ -16,12 +16,18 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
 
     if (response.ok) 
     {
+        // Save the logged-in user
+        localStorage.setItem("loggedInUser", JSON.stringify({
+            name: "Parth"
+        }));
+
         messageEl.style.color = 'green';
         messageEl.textContent = data.message;
+
         setTimeout(() => 
-            {
-                window.location.href = '/index.html';
-            }, 1000);
+        {
+            window.location.href = '/index.html';
+        }, 1000);
     }   
     else 
     {

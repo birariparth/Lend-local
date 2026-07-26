@@ -390,6 +390,188 @@
             align-items: center;
         }
 
+        /* =========================
+        PROFILE
+        ========================= */
+
+        .profile-container{
+
+            position:relative;
+
+            margin-left:10px;
+
+        }
+
+        .profile-btn{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:8px;
+
+            background:white;
+
+            border:1px solid transparent;
+
+            border-radius:999px;
+
+            padding:10px 14px;
+
+            cursor:pointer;
+
+            transition:.2s;
+
+            font-size:15px;
+
+            font-weight:500;
+
+            color:#111827;
+
+        }
+
+        .profile-btn:hover{
+
+            background:#EFF6FF;
+
+            color:#2563EB;
+
+        }
+
+        .profile-btn svg{
+
+            width:20px;
+
+            height:20px;
+
+        }
+
+        .profile-arrow{
+
+            width:16px;
+
+            height:16px;
+
+        }
+
+        .profile-dropdown{
+
+            position:absolute;
+
+            top:58px;
+
+            right:0;
+
+            width:260px;
+
+            background:white;
+
+            border:1px solid #E5E7EB;
+
+            border-radius:14px;
+
+            box-shadow:0 12px 28px rgba(0,0,0,.12);
+
+            display:none;
+
+            overflow:hidden;
+
+            z-index:1000;
+
+        }
+
+        .profile-header{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            padding:18px;
+
+        }
+
+        .profile-header svg{
+
+            width:42px;
+
+            height:42px;
+
+            color:#2563EB;
+
+        }
+
+        .profile-header h4{
+
+            font-size:16px;
+
+            margin-bottom:3px;
+
+        }
+
+        .profile-header p{
+
+            font-size:13px;
+
+            color:#6B7280;
+
+        }
+
+        .profile-dropdown hr{
+
+            border:none;
+
+            border-top:1px solid #E5E7EB;
+
+        }
+
+        .profile-dropdown a{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            padding:14px 18px;
+
+            text-decoration:none;
+
+            color:#111827;
+
+            transition:.2s;
+
+        }
+
+        .profile-dropdown a:hover{
+
+            background:#EFF6FF;
+
+            color:#2563EB;
+
+        }
+
+        .profile-dropdown a svg{
+
+            width:18px;
+
+            height:18px;
+
+        }
+
+        .logout{
+
+            color:#DC2626 !important;
+
+        }
+
+        .logout:hover{
+
+            background:#FEF2F2 !important;
+
+        }
+
         /* MAIN CONTAINER */
 
         .container {
@@ -731,11 +913,15 @@
 
         <span id="userArea">
 
-            <a href="login.html">
-                <i data-lucide="user-round"></i>
-            </a>
+        <a href="login.html" class="login-link">
 
-        </span>
+            <i data-lucide="user-round"></i>
+
+            <span>Login</span>
+
+        </a>
+
+    </span>
 
     </div>
 
@@ -1013,6 +1199,66 @@
 
         <script>
             lucide.createIcons();
+
+        const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+        if (user) {
+
+            document.getElementById("userArea").innerHTML = `
+                <div class="profile-container">
+
+                    <button class="profile-btn" id="profileBtn">
+                        <i data-lucide="user-round"></i>
+                        <span>${user.name}</span>
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+
+                    <div class="profile-dropdown" id="profileDropdown">
+
+                        <div class="profile-header">
+                            <i data-lucide="circle-user-round"></i>
+
+                            <div>
+                                <h4>${user.name}</h4>
+                                <p>Welcome back!</p>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <a href="profile.html">My Profile</a>
+                        <a href="my_rentals.html">My Rentals</a>
+
+                        <hr>
+
+                        <a href="#" class="logout" id="logoutBtn">Logout</a>
+
+                    </div>
+
+                </div>
+            `;
+
+            lucide.createIcons();
+
+            const profileBtn = document.getElementById("profileBtn");
+            const profileDropdown = document.getElementById("profileDropdown");
+
+            profileBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                profileDropdown.style.display =
+                    profileDropdown.style.display === "block" ? "none" : "block";
+            });
+
+            document.addEventListener("click", function () {
+                profileDropdown.style.display = "none";
+            });
+
+            document.getElementById("logoutBtn").addEventListener("click", function (e) {
+                e.preventDefault();
+                localStorage.removeItem("loggedInUser");
+                window.location.reload();
+            });
+        }
         </script>
 
 </body>
