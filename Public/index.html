@@ -862,7 +862,7 @@
 
     <!-- SEARCH BAR -->
 
-    <div class="nav-search">
+    <form class="nav-search" onsubmit="searchItems(); return false;">
 
         <input
             type="text"
@@ -870,11 +870,11 @@
             placeholder="Search items near you..."
         >
 
-        <button onclick="searchItems()">
+        <button type="submit">
             <i data-lucide="search"></i>
         </button>
 
-    </div>
+    </form>
 
     <!-- CART -->
 
