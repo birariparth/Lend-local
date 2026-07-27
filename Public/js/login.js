@@ -18,7 +18,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     {
         // Save the logged-in user
         localStorage.setItem("loggedInUser", JSON.stringify({
-            name: "Parth"
+            name: "AshutoshBapat"
         }));
 
         messageEl.style.color = 'green';

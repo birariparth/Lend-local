@@ -99,7 +99,7 @@
 
             flex:1;
 
-            max-width:550px;
+            max-width:500px;
 
             height:50px;
 
@@ -305,7 +305,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 3px;
             white-space: nowrap;
         }
 
@@ -427,6 +427,20 @@
             font-weight:500;
 
             color:#111827;
+
+        }
+
+        .profile-btn span{
+
+            max-width:60px;
+
+            overflow:hidden;
+
+            text-overflow:ellipsis;
+
+            white-space:nowrap;
+
+            display:inline-block;
 
         }
 
@@ -1203,13 +1217,17 @@
         const user = JSON.parse(localStorage.getItem("loggedInUser"));
 
         if (user) {
+                const displayName =
+                user.name.length > 8
+                    ? user.name.substring(0, 6) + "..."
+                    : user.name;
 
             document.getElementById("userArea").innerHTML = `
                 <div class="profile-container">
 
                     <button class="profile-btn" id="profileBtn">
                         <i data-lucide="user-round"></i>
-                        <span>${user.name}</span>
+                        <span>${displayName}</span>
                         <i data-lucide="chevron-down"></i>
                     </button>
 
