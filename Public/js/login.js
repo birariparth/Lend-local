@@ -1,41 +1,61 @@
-document.getElementById('loginForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
+console.log("login.js loaded");
 
-  const email = document.getElementById('email').value;
-  const password = document.getElementById('password').value;
-  const messageEl = document.getElementById('message');
+const form = document.getElementById("loginForm");
+const messageEl = document.getElementById("message");
 
-  try {
-    const response = await fetch('/api/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
-    });
+console.log(form);
 
-    const data = await response.json();
+form.addEventListener("submit", async (e) => {
+    console.log("Form submitted");
+    e.preventDefault();
 
-    if (response.ok) 
-    {
-        // Save the logged-in user
-        localStorage.setItem("loggedInUser", JSON.stringify({
-            name: "AshutoshBapat"
-        }));
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
 
-        messageEl.style.color = 'green';
-        messageEl.textContent = data.message;
+    try {
+        const response = await fetch("/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email,
+                password
+            })
+        });
 
-        setTimeout(() => 
-        {
-            window.location.href = '/index.html';
-        }, 1000);
-    }   
-    else 
-    {
-      messageEl.style.color = 'red';
-      messageEl.textContent = data.message;
+        const data = await response.json();
+
+        if (response.ok) {
+
+            localStorage.setItem(
+                "loggedInUser",
+                JSON.stringify(data.user)
+            );
+
+            console.log("User object:", data.user);
+            console.log("Stored:", localStorage.getItem("loggedInUser"));
+
+            messageEl.style.color = "green";
+            messageEl.textContent = data.message;
+
+            setTimeout(() => {
+                window.location.href = "/index.html";
+            }, 1000);
+
+        } else {
+
+            messageEl.style.color = "red";
+            messageEl.textContent = data.message;
+
+        }
+
+    } catch (err) {
+
+        console.error(err);
+
+        messageEl.style.color = "red";
+        messageEl.textContent = "Something went wrong.";
+
     }
-  } catch (err) {
-    messageEl.style.color = 'red';
-    messageEl.textContent = 'Something went wrong. Try again.';
-  }
 });
