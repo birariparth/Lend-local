@@ -1,3 +1,4 @@
+console.log("🔥 RUNNING server.js");
 const express = require('express');
 const pool = require('./db'); 
 const bcrypt = require('bcrypt'); // for storing encrypted pswd
@@ -20,13 +21,32 @@ app.post('/api/login', async (req, res) => {    //api post for creating login fo
     }
 
     const user = rows[0];
+    console.log("Entered password:", password);
+    console.log("Stored hash:", user.password);
+
     const match = await bcrypt.compare(password, user.password);
+
+    console.log("Password match:", match);
 
     if (!match) {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
-
-    res.json({ message: 'Login successful', email: user.email });
+    console.log("Sending response:", {
+      message: "Login successful",
+      user: {
+        name: user.name,
+        email: user.email
+      }
+    });
+    console.log(">>> LOGIN ROUTE EXECUTED");
+    console.log(user);
+    res.json({
+      message: 'Login successful',
+      user: {
+          name: user.name,
+          email: user.email
+      }
+  });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });
@@ -50,7 +70,15 @@ app.post('/api/register', async (req, res) => {     // api post for creating new
       [name, email, phone, hashedPassword]
     );
 
-    res.status(201).json({ message: 'Account created! Redirecting to login...' });
+    res.status(201).json({
+      success: true,
+      message: "Account created!",
+      user: {
+          name,
+          email,
+          phone
+      }
+  });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });
@@ -125,6 +153,15 @@ app.delete('/items/:id', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
   console.log(`Server running on http://localhost:${PORT}`);
+
+  try {
+    const [rows] = await pool.query("SELECT NOW() AS currentTime");
+    console.log("✅ Connected to MySQL");
+    console.log(rows);
+  } catch (err) {
+    console.error("❌ MySQL Connection Failed");
+    console.error(err);
+  }
 });

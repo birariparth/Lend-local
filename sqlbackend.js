@@ -26,7 +26,14 @@ app.post('/api/login', async (req, res) => {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
 
-    res.json({ message: 'Login successful', email: user.email });
+    res.json({
+      message: 'Login successful',
+      user: {
+          id: user.id,
+          name: user.name,
+          email: user.email
+      }
+  });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });
@@ -50,7 +57,14 @@ app.post('/api/register', async (req, res) => {
       [name, email, phone, hashedPassword]
     );
 
-    res.status(201).json({ message: 'Account created! Redirecting to login...' });
+    res.status(201).json({
+      message:"Account created successfully!",
+
+      user:{
+          name,
+          email
+      }
+  });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });

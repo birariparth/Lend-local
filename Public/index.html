@@ -1220,7 +1220,13 @@
         <script>
             lucide.createIcons();
 
-        const user = JSON.parse(localStorage.getItem("loggedInUser"));
+        const storedUser = localStorage.getItem("loggedInUser");
+
+        let user = null;
+
+        if (storedUser && storedUser !== "undefined") {
+            user = JSON.parse(storedUser);
+        }
 
         if (user) {
                 const displayName =
