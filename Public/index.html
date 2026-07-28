@@ -16,26 +16,26 @@
         }
 
         body {
-            background-color: #c7f1c1;
-            color: #222;
+            background-color: #F3F4F6;
+            color: #1F2937;
         }
 
         /* NAVBAR */
 
-        nav {
+        nav{
+            background:#FFFFFF;
 
-            background-color: rgb(118, 161, 118);
+            height:80px;
 
-            padding: 4px 2%;
+            padding:0 30px;
 
-            display: flex;
+            border-bottom:1px solid #E5E7EB;
 
-            align-items: center;
+            display:flex;
 
-            position: relative;
+            align-items:center;
 
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
-
+            box-shadow:0 2px 10px rgba(0,0,0,.05);
         }
 
 
@@ -52,7 +52,7 @@
 
         .logo img {
 
-            height: 75px;
+            height: 58px;
 
             width: auto;
 
@@ -62,25 +62,59 @@
 
         }
 
+        .location-box{
 
-        .nav-search {
-            position: absolute;
+            display:flex;
 
-            /* Exact center of navbar/page */
-            left: 50%;
-            transform: translateX(-50%);
+            align-items:center;
 
-            width: 550px;
-            max-width: 40%;
+            gap:8px;
 
-            display: flex;
-            align-items: center;
+            padding:0 18px;
 
-            background-color: white;
-            border-radius: 20px;
-            overflow: hidden;
+            height:50px;
 
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+            margin-left:30px;
+
+            background:white;
+
+            border:1px solid #D1D5DB;
+
+            border-radius:999px;
+
+            cursor:pointer;
+
+            font-weight:500;
+
+            color:#111827;
+
+        }
+
+
+        .nav-search{
+
+            display:flex;
+
+            align-items:center;
+
+            flex:1;
+
+            max-width:550px;
+
+            margin-right:15px;
+
+            height:50px;
+
+            margin-left:15px;
+
+            background:white;
+
+            border:1px solid #D1D5DB;
+
+            border-radius:999px;
+
+            overflow:hidden;
+
         }
 
 
@@ -110,59 +144,84 @@
 
         }
 
+        .nav-search>*{
 
-        .nav-search input {
+            height:100%;
 
+            display:flex;
+
+            align-items:center;
+
+        }
+
+
+        .nav-search input{
             flex: 1;
-
-            min-width: 100px;
-
-            padding: 13px 12px;
-
+            min-width:0;
+            height: 100%;
             border: none;
-
             outline: none;
+            padding: 0 20px;
+            font-size: 16px;
+        }
 
-            font-size: 15px;
-
+        .nav-search input:focus {
+            outline: none;
+            box-shadow: none;
         }
 
 
-        .radius {
+        .radius{
+            display:flex;
+            align-items:center;
+            gap:6px;
 
-            padding: 0 15px;
+            padding:0 14px;
 
-            border-left: 1px solid #ddd;
+            height:100%;
 
-            white-space: nowrap;
+            border-left:1px solid #E5E7EB;
 
-            color: #555;
+            white-space:nowrap;
 
-            font-size: 14px;
+            color:#111827;
 
+            font-size:15px;
+
+            font-weight:500;
         }
 
 
-        .nav-search button {
+        .nav-search button{
 
-            padding: 14px 20px;
+            width:46px;
 
-            border: none;
+            height:46px;
 
-            background-color: #2e7d32;
+            border:none;
 
-            color: white;
+            border-radius:100%;
 
-            cursor: pointer;
+            background:#2563EB;
 
-            font-size: 14px;
+            color:white;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            margin-right:2px;
+
+            cursor:pointer;
 
         }
 
 
         .nav-search button:hover {
 
-            background-color: #256428;
+            background-color: #0891B2;
 
         }
 
@@ -179,37 +238,36 @@
             align-items: center;
             justify-content: center;
 
-            cursor: pointer;
+            margin-left: auto;
+            margin-right: 12px;
 
             padding: 8px;
 
-            border-radius: 50%;
+            cursor: pointer;
 
-            transition: 0.2s;
+            border-radius: 8px;
 
-            flex-shrink: 0;
-
-            /* Push everything on the right to the right */
-            margin-left: auto;
-
-            /* Space between search bar and cart */
-            margin-right: 12px;
+            transition: all 0.2s ease;
 
         }
 
 
         .cart-container:hover {
 
-            background-color: rgba(255, 255, 255, 0.18);
+            background-color: rgba(6,182,212,.18);
 
-            transform: scale(1.08);
+            transform: translateY(-2px);
 
         }
 
 
-        .cart-icon {
+        .cart-icon{
 
-            font-size: 30px;
+        color:#111827;
+
+        width:24px;
+
+        height:24px;
 
         }
 
@@ -249,27 +307,82 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 2px;
             white-space: nowrap;
         }
 
-        .nav-links a {
-            display: inline-block;
+        .nav-links a{
 
-            text-decoration: none;
-            color: white;
-            font-size: 15px;
+            display:flex;
 
-            padding: 10px 10px;
-            border-radius: 6px;
+            align-items:center;
 
-            transition: 0.2s;
+            gap:3px;
+
+            text-decoration:none;
+
+            color:#111827;
+
+            font-weight:500;
+
+            font-size:15px;
+
+            padding:10px 10px;
+
+            border-radius:6px;
+
+            transition:0.2s;
+
+        }
+
+        .nav-links a svg{
+
+            width:18px;
+
+            height:18px;
+
+        }
+
+        .sell-btn{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:8px;
+
+            background:#2563EB;
+
+            color:white;
+
+            border:none;
+
+            border-radius:50px;
+
+            padding:10px 20px;
+
+            margin-left: 15px;
+
+            font-size:15px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.3s;
+
+        }
+
+        .sell-btn:hover{
+
+            background:#1D4ED8;
+
         }
 
         .nav-links a:hover {
-            color: white;
+            background:#EFF6FF;
 
-            background-color: rgba(255, 255, 255, 0.18);
+            color:#2563EB;
 
             transform: translateY(-1px);
         }
@@ -279,6 +392,202 @@
         #userArea {
             display: flex;
             align-items: center;
+        }
+
+        /* =========================
+        PROFILE
+        ========================= */
+
+        .profile-container{
+
+            position:relative;
+
+            margin-left:10px;
+
+        }
+
+        .profile-btn{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:8px;
+
+            background:white;
+
+            border:1px solid transparent;
+
+            border-radius:999px;
+
+            padding:10px 14px;
+
+            cursor:pointer;
+
+            transition:.2s;
+
+            font-size:15px;
+
+            font-weight:500;
+
+            color:#111827;
+
+        }
+
+        .profile-btn span{
+
+            max-width:60px;
+
+            overflow:hidden;
+
+            text-overflow:ellipsis;
+
+            white-space:nowrap;
+
+            display:inline-block;
+
+        }
+
+        .profile-btn:hover{
+
+            background:#EFF6FF;
+
+            color:#2563EB;
+
+        }
+
+        .profile-btn svg{
+
+            width:20px;
+
+            height:20px;
+
+        }
+
+        .profile-arrow{
+
+            width:16px;
+
+            height:16px;
+
+        }
+
+        .profile-dropdown{
+
+            position:absolute;
+
+            top:58px;
+
+            right:0;
+
+            width:260px;
+
+            background:white;
+
+            border:1px solid #E5E7EB;
+
+            border-radius:14px;
+
+            box-shadow:0 12px 28px rgba(0,0,0,.12);
+
+            display:none;
+
+            overflow:hidden;
+
+            z-index:1000;
+
+        }
+
+        .profile-header{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            padding:18px;
+
+        }
+
+        .profile-header svg{
+
+            width:42px;
+
+            height:42px;
+
+            color:#2563EB;
+
+        }
+
+        .profile-header h4{
+
+            font-size:16px;
+
+            margin-bottom:3px;
+
+        }
+
+        .profile-header p{
+
+            font-size:13px;
+
+            color:#6B7280;
+
+        }
+
+        .profile-dropdown hr{
+
+            border:none;
+
+            border-top:1px solid #E5E7EB;
+
+        }
+
+        .profile-dropdown a{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            padding:14px 18px;
+
+            text-decoration:none;
+
+            color:#111827;
+
+            transition:.2s;
+
+        }
+
+        .profile-dropdown a:hover{
+
+            background:#EFF6FF;
+
+            color:#2563EB;
+
+        }
+
+        .profile-dropdown a svg{
+
+            width:18px;
+
+            height:18px;
+
+        }
+
+        .logout{
+
+            color:#DC2626 !important;
+
+        }
+
+        .logout:hover{
+
+            background:#FEF2F2 !important;
+
         }
 
         /* MAIN CONTAINER */
@@ -302,7 +611,7 @@
         }
 
         .hero p {
-            color: #666;
+            color:#6B7280;
             font-size: 18px;
         }
 
@@ -310,7 +619,7 @@
 
         .location {
             margin-top: 20px;
-            color: #2e7d32;
+            color: #0891B2;
             font-weight: bold;
         }
 
@@ -333,10 +642,14 @@
         .search-box button {
             padding: 15px 25px;
             border: none;
-            background-color: #2e7d32;
+            background-color: #06B6D4;
             color: white;
             cursor: pointer;
             border-radius: 0 8px 8px 0;
+        }
+
+        .search-box button:hover{
+            background:#0891B2;
         }
 
         /* CATEGORIES */
@@ -351,23 +664,83 @@
             flex-wrap: wrap;
         }
 
-        .category {
-            background-color: white;
-            padding: 18px;
-            border-radius: 10px;
-            width: 140px;
-            text-align: center;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        .category{
+
+            background:white;
+
+            border:1px solid #E5E7EB;
+
+            padding:18px;
+
+            border-radius:12px;
+
+            width:140px;
+
+            text-align:center;
+
+            cursor:pointer;
+
+            transition:.25s;
+
+            box-shadow:0 4px 10px rgba(0,0,0,.04);
+
         }
 
-        .category:hover {
-            transform: translateY(-3px);
+        .category:hover{
+
+            transform:translateY(-4px);
+
+            box-shadow:0 8px 20px rgba(0,0,0,.08);
+
         }
 
         .category .icon {
             font-size: 30px;
             margin-bottom: 8px;
+        }
+
+        .category-bar{
+
+            display:flex;
+
+            gap:15px;
+
+            align-items:center;
+
+            padding:15px 30px;
+
+            background:white;
+
+            border-bottom:1px solid #E5E7EB;
+
+            overflow-x:auto;
+
+        }
+
+        .category-chip{
+
+            padding:10px 18px;
+
+            border:1px solid #D1D5DB;
+
+            border-radius:50px;
+
+            background:white;
+
+            cursor:pointer;
+
+            transition:.2s;
+
+        }
+
+        .category-chip:hover{
+
+            background:#EFF6FF;
+
+            border-color:#2563EB;
+
+            color:#2563EB;
+
         }
 
         /* PRODUCTS */
@@ -379,11 +752,26 @@
             margin-bottom: 80px;
         }
 
-        .product-card {
-            background-color: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        .product-card{
+            background:#FFFFFF;
+
+            border-radius:12px;
+
+            border:1px solid #E5E7EB;
+
+            overflow:hidden;
+
+            box-shadow:0 4px 15px rgba(0,0,0,.05);
+
+            transition:.25s;
+        }
+
+        .product-card:hover{
+
+            transform:translateY(-5px);
+
+            box-shadow:0 12px 25px rgba(0,0,0,.12);
+
         }
 
         .product-card img {
@@ -401,7 +789,7 @@
         }
 
         .price {
-            color: #2e7d32;
+            color: #0891B2;
             font-weight: bold;
             margin-bottom: 7px;
         }
@@ -416,14 +804,14 @@
             width: 100%;
             padding: 10px;
             border: none;
-            background-color: #2e7d32;
+            background-color: #06B6D4;
             color: white;
             border-radius: 6px;
             cursor: pointer;
         }
 
         .rent-button:hover {
-            background-color: #256428;
+            background-color: #0891B2;
         }
 
         /* FOOTER */
@@ -479,17 +867,20 @@
     >
     </div>
 
+        <div class="location-box">
+
+        <i data-lucide="map-pin"></i>
+
+        <span>Pune</span>
+
+        <i data-lucide="chevron-down"></i>
+
+    </div>
+
 
     <!-- SEARCH BAR -->
 
-    <div class="nav-search">
-
-        <span class="search-icon">
-        <img
-            src="images/search.png"
-            alt="Search"
-        >
-    </span>
+    <form class="nav-search" onsubmit="searchItems(); return false;">
 
         <input
             type="text"
@@ -497,23 +888,17 @@
             placeholder="Search items near you..."
         >
 
-        <div class="radius">
-            📍 Radius 4km
-        </div>
-
-        <button onclick="searchItems()">
-            Search
+        <button type="submit">
+            <i data-lucide="search"></i>
         </button>
 
-    </div>
+    </form>
 
     <!-- CART -->
 
     <div class="cart-container" onclick="openCart()">
 
-        <span class="cart-icon">
-            🛒
-        </span>
+        <i data-lucide="shopping-cart" class="cart-icon"></i>
 
         <span id="cartCount" class="cart-count">
             0
@@ -526,29 +911,55 @@
 
     <div class="nav-links">
 
-        <a href="index.html">
-            Home
+        <a href="help.html">
+            <i data-lucide="circle-help"></i>
+            <span>Help</span>
         </a>
 
-        <a href="#">
-            Browse
+        <a href="my_rentals.html">
+            <i data-lucide="package"></i>
+            <span>My Rentals</span>
         </a>
 
-        <a href="#">
-            List an Item
-        </a>
+        <button class="sell-btn">
+
+        <i data-lucide="plus"></i>
+
+        <span>List Item</span>
+
+        </button>
 
         <span id="userArea">
 
-            <a href="login.html">
-                Login
-            </a>
+        <a href="login.html" class="login-link">
 
-        </span>
+            <i data-lucide="user-round"></i>
+
+            <span>Login</span>
+
+        </a>
+
+    </span>
 
     </div>
 
 </nav>
+
+    <div class="category-bar">
+
+        <button class="category-chip">All Categories</button>
+
+        <button class="category-chip">Cameras</button>
+
+        <button class="category-chip">Tools</button>
+
+        <button class="category-chip">Gaming</button>
+
+        <button class="category-chip">Sports</button>
+
+        <button class="category-chip">Furniture</button>
+
+    </div>
 
 
     <div class="container">
@@ -801,6 +1212,76 @@
         }
 
     </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+        <script>
+            lucide.createIcons();
+
+        const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+        if (user) {
+                const displayName =
+                user.name.length > 8
+                    ? user.name.substring(0, 6) + "..."
+                    : user.name;
+
+            document.getElementById("userArea").innerHTML = `
+                <div class="profile-container">
+
+                    <button class="profile-btn" id="profileBtn">
+                        <i data-lucide="user-round"></i>
+                        <span>${displayName}</span>
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+
+                    <div class="profile-dropdown" id="profileDropdown">
+
+                        <div class="profile-header">
+                            <i data-lucide="circle-user-round"></i>
+
+                            <div>
+                                <h4>${user.name}</h4>
+                                <p>Welcome back!</p>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <a href="profile.html">My Profile</a>
+                        <a href="my_rentals.html">My Rentals</a>
+
+                        <hr>
+
+                        <a href="#" class="logout" id="logoutBtn">Logout</a>
+
+                    </div>
+
+                </div>
+            `;
+
+            lucide.createIcons();
+
+            const profileBtn = document.getElementById("profileBtn");
+            const profileDropdown = document.getElementById("profileDropdown");
+
+            profileBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                profileDropdown.style.display =
+                    profileDropdown.style.display === "block" ? "none" : "block";
+            });
+
+            document.addEventListener("click", function () {
+                profileDropdown.style.display = "none";
+            });
+
+            document.getElementById("logoutBtn").addEventListener("click", function (e) {
+                e.preventDefault();
+                localStorage.removeItem("loggedInUser");
+                window.location.reload();
+            });
+        }
+        </script>
 
 </body>
 
