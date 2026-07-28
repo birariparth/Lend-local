@@ -41,12 +41,14 @@ app.post('/api/login', async (req, res) => {    //api post for creating login fo
     console.log(">>> LOGIN ROUTE EXECUTED");
     console.log(user);
     res.json({
-      message: 'Login successful',
-      user: {
-          name: user.name,
-          email: user.email
-      }
-  });
+    message: "Login successful",
+    user: {
+        name: user.name,
+        email: user.email
+    }
+});
+
+
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });
