@@ -24,20 +24,11 @@ document.getElementById('registerForm').addEventListener('submit', async (e) => 
     const data = await response.json();
 
     if (response.ok) {
-
-        messageEl.style.color = "green";
-        messageEl.textContent = data.message;
-
-        // Save logged in user
-        localStorage.setItem(
-            "loggedInUser",
-            JSON.stringify(data.user)
-        );
-
-        setTimeout(() => {
-            window.location.href = "/index.html";
-        },1000);
-        
+      messageEl.style.color = 'green';
+      messageEl.textContent = data.message;
+      setTimeout(() => {
+        window.location.href = '/login.html';
+      }, 1000);
     } else {
       messageEl.style.color = 'red';
       messageEl.textContent = data.message;
