@@ -16,10 +16,13 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
 
     if (response.ok) 
     {
-        // Save the logged-in user
-        localStorage.setItem("loggedInUser", JSON.stringify({
-            name: "AshutoshBapat"
-        }));
+         // Save the actual logged-in user's details
+            localStorage.setItem("loggedInUser", JSON.stringify({
+                id: data.id,
+                name: data.name,
+                email: data.email,
+                phone: data.phone
+            }));
 
         messageEl.style.color = 'green';
         messageEl.textContent = data.message;

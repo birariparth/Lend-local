@@ -8,7 +8,6 @@ const PORT = 3000;
 app.use(express.json());
 app.use(express.static('Public'));
 
-// ---------- LOGIN ----------
 app.post('/api/login', async (req, res) => {    //api post for creating login for new memb
   const { email, password } = req.body;
 
@@ -19,21 +18,27 @@ app.post('/api/login', async (req, res) => {    //api post for creating login fo
       return res.status(401).json({ message: 'Invalid email or password' });
     }
 
-    const user = rows[0];
+    const user = rows[0]; 
     const match = await bcrypt.compare(password, user.password);
 
     if (!match) {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
 
-    res.json({ message: 'Login successful', email: user.email });
+    res.json({
+    message: 'Login successful',
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    phone: user.phone
+});
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });
   }
 });
 
-// ---------- REGISTER ----------
+//Register
 app.post('/api/register', async (req, res) => {     // api post for creating new member in db
   const { name, email, phone, password } = req.body;
 
@@ -57,8 +62,8 @@ app.post('/api/register', async (req, res) => {     // api post for creating new
   }
 });
 
-// ---------- ITEMS ----------
-app.get('/items', async (req, res) => {   //api get to fetch items(members) from db 
+//ITEM
+/*app.get('/items', async (req, res) => {   //api get to fetch items(members) from db 
   try {
     const [items] = await pool.query('SELECT * FROM items');
     res.json(items);
@@ -123,7 +128,7 @@ app.delete('/items/:id', async (req, res) => {
     console.error(err);
     res.status(500).json({ message: 'Server error' });
   }
-});
+});*/
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

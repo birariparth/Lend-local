@@ -1,7 +1,8 @@
 CREATE DATABASE IF NOT EXISTS lendlocal;
+
 USE lendlocal;
 
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
   email VARCHAR(100) UNIQUE NOT NULL,
@@ -9,13 +10,24 @@ CREATE TABLE users (
   password VARCHAR(255) NOT NULL
 );
 
-CREATE TABLE items (
+CREATE TABLE IF NOT EXISTS items (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
   owner VARCHAR(100) NOT NULL
 );
 
-INSERT INTO items (name, owner) VALUES
-('Drill Machine', 'Parth'),
-('Camping Tent', 'Ishan');
-SELECT * FROM users;
+ALTER TABLE items ADD COLUMN price DECIMAL(10,2) DEFAULT 0;
+ALTER TABLE items ADD COLUMN image_url VARCHAR(255);
+ALTER TABLE items ADD COLUMN category VARCHAR(50);
+
+DELETE FROM items;
+
+INSERT INTO items (name, owner, price, image_url, category) VALUES
+('Canon DSLR Camera', 'Parth', 500, 'https://placehold.co/400x250?text=Camera', 'Cameras'),
+('Bosch Drill Machine', 'Ishan', 200, 'https://placehold.co/400x250?text=Drill', 'Tools'),
+('Acoustic Guitar', 'Eshan', 300, 'https://placehold.co/400x250?text=Guitar', 'Instruments'),
+('PlayStation 5', 'Parth', 700, 'https://placehold.co/400x250?text=PS5', 'Gaming'),
+('Camping Tent', 'Ishan', 150, 'https://placehold.co/400x250?text=Tent', 'Camping'),
+('Office Chair', 'Eshan', 100, 'https://placehold.co/400x250?text=Chair', 'Furniture');
+
+SELECT * FROM items;
