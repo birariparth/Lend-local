@@ -3,17 +3,17 @@ CREATE DATABASE IF NOT EXISTS lendlocal;
 USE lendlocal;
 
 CREATE TABLE IF NOT EXISTS users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(100) NOT NULL,
-  email VARCHAR(100) UNIQUE NOT NULL,
-  phone VARCHAR(20) NOT NULL,
-  password VARCHAR(255) NOT NULL
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    password VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS items (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(100) NOT NULL,
-  owner VARCHAR(100) NOT NULL
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    owner VARCHAR(100) NOT NULL
 );
 
 ALTER TABLE items ADD COLUMN price DECIMAL(10,2) DEFAULT 0;
@@ -29,5 +29,4 @@ INSERT INTO items (name, owner, price, image_url, category) VALUES
 ('PlayStation 5', 'Parth', 700, 'https://placehold.co/400x250?text=PS5', 'Gaming'),
 ('Camping Tent', 'Ishan', 150, 'https://placehold.co/400x250?text=Tent', 'Camping'),
 ('Office Chair', 'Eshan', 100, 'https://placehold.co/400x250?text=Chair', 'Furniture');
-
 SELECT * FROM items;
