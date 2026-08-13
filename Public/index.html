@@ -426,7 +426,7 @@
         }
 
         .category:hover {
-            transform: translateY(-2px);
+            transform: translateY(-4px);
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
         }
 
@@ -477,7 +477,7 @@
         }
 
         .product-card:hover {
-            transform: translateY(-2px);
+            transform: translateY(-5px);
             box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
         }
 
@@ -554,257 +554,159 @@
 
     </style>
 
-    </head>
+</head>
 
-    <body>
+<body>
 
-        <!-- Navigation -->
+    <!-- Navigation -->
 
-        <nav>
+    <nav>
 
-            <div class="logo">
-                <img src="images/logo.jpeg" alt="LendLocal Logo">
-            </div>
-
-            <div class="location-box">
-                <i data-lucide="map-pin"></i>
-                <span>Pune</span>
-                <i data-lucide="chevron-down"></i>
-            </div>
-
-            <form class="nav-search" onsubmit="searchItems(); return false;">
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Search items near you..."
-                >
-
-                <button type="submit">
-                    <i data-lucide="search"></i>
-                </button>
-            </form>
-
-            <div class="cart-container" onclick="openCart()">
-                <i data-lucide="shopping-cart" class="cart-icon"></i>
-                <span id="cartCount" class="cart-count">0</span>
-            </div>
-
-            <div class="nav-links">
-
-                <a href="help.html">
-                    <i data-lucide="circle-help"></i>
-                    <span>Help</span>
-                </a>
-
-                <a href="my_rentals.html">
-                    <i data-lucide="package"></i>
-                    <span>My Rentals</span>
-                </a>
-
-                <button class="sell-btn">
-                    <i data-lucide="plus"></i>
-                    <span>List Item</span>
-                </button>
-
-                <span id="userArea">
-                    <a href="login.html" class="login-link">
-                        <i data-lucide="user-round"></i>
-                        <span>Login</span>
-                    </a>
-                </span>
-
-            </div>
-
-        </nav>
-
-        <div class="category-bar">
-            <button class="category-chip">All Categories</button>
-            <button class="category-chip">Cameras</button>
-            <button class="category-chip">Tools</button>
-            <button class="category-chip">Gaming</button>
-            <button class="category-chip">Sports</button>
-            <button class="category-chip">Furniture</button>
+        <div class="logo">
+            <img src="images/logo.jpeg" alt="LendLocal Logo">
         </div>
 
-        <div class="container">
+        <div class="location-box">
+            <i data-lucide="map-pin"></i>
+            <span>Pune</span>
+            <i data-lucide="chevron-down"></i>
+        </div>
 
-            <!-- Hero -->
+        <form class="nav-search" onsubmit="searchItems(); return false;">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search items near you..."
+            >
 
-            <section class="hero">
-                <h1>Borrow Nearby. Save Money.</h1>
+            <button type="submit">
+                <i data-lucide="search"></i>
+            </button>
+        </form>
 
-                <p>
-                    Rent useful items from people in your local community.
-                </p>
+        <div class="cart-container" onclick="openCart()">
+            <i data-lucide="shopping-cart" class="cart-icon"></i>
+            <span id="cartCount" class="cart-count">0</span>
+        </div>
 
-                <div class="location">
-                    📍 Showing items within 4 km of your location
-                </div>
-            </section>
+        <div class="nav-links">
 
-            <!-- Categories -->
+            <a href="help.html">
+                <i data-lucide="circle-help"></i>
+                <span>Help</span>
+            </a>
 
-            <h2 class="section-title">Browse Categories</h2>
+            <a href="my_rentals.html">
+                <i data-lucide="package"></i>
+                <span>My Rentals</span>
+            </a>
 
-            <div class="categories">
+            <button class="sell-btn">
+                <i data-lucide="plus"></i>
+                <span>List Item</span>
+            </button>
 
-                <div class="category">
-                    <div class="icon">📷</div>
-                    Cameras
-                </div>
-
-                <div class="category">
-                    <div class="icon">🎸</div>
-                    Instruments
-                </div>
-
-                <div class="category">
-                    <div class="icon">🔧</div>
-                    Tools
-                </div>
-
-                <div class="category">
-                    <div class="icon">🎮</div>
-                    Gaming
-                </div>
-
-                <div class="category">
-                    <div class="icon">🏕️</div>
-                    Camping
-                </div>
-
-            </div>
-
-            <!-- Available products -->
-
-            <h2 class="section-title">Available Near You</h2>
-
-            <div class="products">
-
-                <div class="product-card">
-                    <img
-                        src="https://placehold.co/400x250?text=Camera"
-                        alt="Camera"
-                    >
-
-                    <div class="product-info">
-                        <h3>Canon DSLR Camera</h3>
-
-                        <div class="price">
-                            ₹500 / day
-                        </div>
-
-                        <div class="distance">
-                            📍 1.2 km away
-                        </div>
-
-                        <button
-                            class="rent-button"
-                            onclick="viewItem('camera')"
-                        >
-                            View Item
-                        </button>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <img
-                        src="https://placehold.co/400x250?text=Drill"
-                        alt="Drill"
-                    >
-
-                    <div class="product-info">
-                        <h3>Bosch Drill Machine</h3>
-
-                        <div class="price">
-                            ₹200 / day
-                        </div>
-
-                        <div class="distance">
-                            📍 2.1 km away
-                        </div>
-
-                        <button
-                            class="rent-button"
-                            onclick="viewItem('drill')"
-                        >
-                            View Item
-                        </button>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <img
-                        src="https://placehold.co/400x250?text=Guitar"
-                        alt="Guitar"
-                    >
-
-                    <div class="product-info">
-                        <h3>Acoustic Guitar</h3>
-
-                        <div class="price">
-                            ₹300 / day
-                        </div>
-
-                        <div class="distance">
-                            📍 3.4 km away
-                        </div>
-
-                        <button
-                            class="rent-button"
-                            onclick="viewItem('guitar')"
-                        >
-                            View Item
-                        </button>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <img
-                        src="https://placehold.co/400x250?text=PS5"
-                        alt="PlayStation"
-                    >
-
-                    <div class="product-info">
-                        <h3>PlayStation 5</h3>
-
-                        <div class="price">
-                            ₹700 / day
-                        </div>
-
-                        <div class="distance">
-                            📍 3.8 km away
-                        </div>
-
-                        <button
-                            class="rent-button"
-                            onclick="viewItem('ps5')"
-                        >
-                            View Item
-                        </button>
-                    </div>
-                </div>
-
-            </div>
+            <span id="userArea">
+                <a href="login.html" class="login-link">
+                    <i data-lucide="user-round"></i>
+                    <span>Login</span>
+                </a>
+            </span>
 
         </div>
 
-        <!-- Footer -->
+    </nav>
 
-        <footer>
-            <h3>LendLocal</h3>
+    <div class="category-bar">
+        <button class="category-chip">All Categories</button>
+        <button class="category-chip">Cameras</button>
+        <button class="category-chip">Tools</button>
+        <button class="category-chip">Gaming</button>
+        <button class="category-chip">Sports</button>
+        <button class="category-chip">Furniture</button>
+    </div>
+
+    <div class="container">
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+            <h1>Borrow Nearby. Save Money.</h1>
 
             <p>
-                Rent locally. Save money. Share resources.
+                Rent useful items from people in your local community.
             </p>
-        </footer>
+
+            <div class="location">
+                📍 Showing items within 4 km of your location
+            </div>
+
+        </section>
+
+        <!-- Categories -->
+
+        <h2 class="section-title">Browse Categories</h2>
+
+        <div class="categories">
+
+            <div class="category">
+                <div class="icon">📷</div>
+                Cameras
+            </div>
+
+            <div class="category">
+                <div class="icon">🎸</div>
+                Instruments
+            </div>
+
+            <div class="category">
+                <div class="icon">🔧</div>
+                Tools
+            </div>
+
+            <div class="category">
+                <div class="icon">🎮</div>
+                Gaming
+            </div>
+
+            <div class="category">
+                <div class="icon">🏕️</div>
+                Camping
+            </div>
+
+        </div>
+
+        <!-- Available products -->
+
+        <h2 class="section-title">Available Near You</h2>
+
+        <!-- PRODUCTS WILL BE LOADED FROM MYSQL -->
+        <div class="products" id="productsContainer"></div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>LendLocal</h3>
+
+        <p>
+            Rent locally. Save money. Share resources.
+        </p>
+
+    </footer>
+
 
     <!-- JavaScript -->
 
     <script>
 
         function searchItems() {
-            const search = document.getElementById("searchInput").value;
+
+            const search =
+                document.getElementById("searchInput").value;
 
             if (search === "") {
                 return;
@@ -813,23 +715,209 @@
             console.log("Searching for: " + search);
         }
 
+
         function updateCartCount() {
-            const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-            document.getElementById("cartCount").textContent = cart.length;
+            const cart =
+                JSON.parse(localStorage.getItem("cart")) || [];
+
+            document.getElementById("cartCount").textContent =
+                cart.length;
         }
 
-        function viewItem(itemId) {
-            window.location.href = "item-details.html?id=" + itemId;
+
+        // ADD ITEM TO CART
+
+        async function addToCart(itemId) {
+
+            try {
+
+                const response =
+                    await fetch(`/items/${itemId}`);
+
+                if (!response.ok) {
+                    throw new Error("Item not found");
+                }
+
+                const item = await response.json();
+
+                let cart =
+                    JSON.parse(localStorage.getItem("cart")) || [];
+
+
+                // Check if item already exists
+
+                const existingItem =
+                    cart.find(cartItem => cartItem.id === item.id);
+
+
+                if (existingItem) {
+
+                    alert(
+                        item.name + " is already in your cart."
+                    );
+
+                    return;
+                }
+
+
+                // Add item
+
+                cart.push({
+
+                    id: item.id,
+
+                    name: item.name,
+
+                    owner: item.owner,
+
+                    price: Number(item.price),
+
+                    image_url: item.image_url,
+
+                    category: item.category
+
+                });
+
+
+                localStorage.setItem(
+                    "cart",
+                    JSON.stringify(cart)
+                );
+
+
+                updateCartCount();
+
+
+                alert(
+                    item.name + " added to cart!"
+                );
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "Could not add item to cart."
+                );
+
+            }
+
         }
+
+
+        // LOAD PRODUCTS FROM MYSQL
+
+        async function loadProducts() {
+
+            try {
+
+                const response =
+                    await fetch("/items");
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Failed to fetch items"
+                    );
+
+                }
+
+
+                const items =
+                    await response.json();
+
+
+                const container =
+                    document.getElementById(
+                        "productsContainer"
+                    );
+
+
+                container.innerHTML = "";
+
+
+                items.forEach(item => {
+
+                    const card =
+                        document.createElement("div");
+
+
+                    card.className =
+                        "product-card";
+
+
+                    card.innerHTML = `
+
+                        <img
+                            src="${item.image_url}"
+                            alt="${item.name}"
+                        >
+
+                        <div class="product-info">
+
+                            <h3>
+                                ${item.name}
+                            </h3>
+
+                            <div class="price">
+                                ₹${Number(item.price)} / day
+                            </div>
+
+                            <div class="distance">
+                                Owner: ${item.owner}
+                            </div>
+
+                            <button
+                                class="rent-button"
+                                onclick="addToCart(${item.id})"
+                            >
+                                Add to Cart
+                            </button>
+
+                        </div>
+
+                    `;
+
+
+                    container.appendChild(card);
+
+                });
+
+
+            } catch (error) {
+
+                console.error(error);
+
+
+                document.getElementById(
+                    "productsContainer"
+                ).innerHTML =
+                    "<p>Could not load items.</p>";
+
+            }
+
+        }
+
 
         function openCart() {
-            window.location.href = "cart.html";
+
+            window.location.href =
+                "cart.html";
+
         }
+
+
+        // Initial loading
 
         updateCartCount();
 
+        loadProducts();
+
     </script>
+
 
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -837,88 +925,175 @@
 
         lucide.createIcons();
 
-        const storedUser = localStorage.getItem("loggedInUser");
+
+        const storedUser =
+            localStorage.getItem("loggedInUser");
+
         let user = null;
 
-        if (storedUser && storedUser !== "undefined") {
+
+        if (
+            storedUser &&
+            storedUser !== "undefined"
+        ) {
+
             user = JSON.parse(storedUser);
+
         }
+
 
         if (user) {
 
-            const displayName = user.name.length > 8
-                ? user.name.substring(0, 6) + "..."
-                : user.name;
+            const displayName =
+                user.name.length > 8
+                    ? user.name.substring(0, 6) + "..."
+                    : user.name;
 
-            document.getElementById("userArea").innerHTML = `
+
+            document.getElementById(
+                "userArea"
+            ).innerHTML = `
+
                 <div class="profile-container">
 
-                    <button class="profile-btn" id="profileBtn">
+                    <button
+                        class="profile-btn"
+                        id="profileBtn"
+                    >
+
                         <i data-lucide="user-round"></i>
-                        <span>${displayName}</span>
+
+                        <span>
+                            ${displayName}
+                        </span>
+
                         <i data-lucide="chevron-down"></i>
+
                     </button>
 
-                    <div class="profile-dropdown" id="profileDropdown">
+
+                    <div
+                        class="profile-dropdown"
+                        id="profileDropdown"
+                    >
 
                         <div class="profile-header">
+
                             <i data-lucide="circle-user-round"></i>
 
                             <div>
-                                <h4>${user.name}</h4>
-                                <p>Welcome back!</p>
+
+                                <h4>
+                                    ${user.name}
+                                </h4>
+
+                                <p>
+                                    Welcome back!
+                                </p>
+
                             </div>
+
                         </div>
 
-                        <hr>
-
-                        <a href="profile.html">My Profile</a>
-
-                        <a href="my_rentals.html">My Rentals</a>
-
-                        <a href="my_listings.html">My Listings</a>
 
                         <hr>
 
-                        <a href="#" class="logout" id="logoutBtn">
+
+                        <a href="profile.html">
+                            My Profile
+                        </a>
+
+
+                        <a href="my_rentals.html">
+                            My Rentals
+                        </a>
+
+
+                        <a href="my_listings.html">
+                            My Listings
+                        </a>
+
+
+                        <hr>
+
+
+                        <a
+                            href="#"
+                            class="logout"
+                            id="logoutBtn"
+                        >
                             Logout
                         </a>
 
                     </div>
 
                 </div>
+
             `;
+
 
             lucide.createIcons();
 
-            const profileBtn = document.getElementById("profileBtn");
-            const profileDropdown = document.getElementById("profileDropdown");
 
-            profileBtn.addEventListener("click", function (e) {
-                e.stopPropagation();
+            const profileBtn =
+                document.getElementById(
+                    "profileBtn"
+                );
 
-                profileDropdown.style.display =
-                    profileDropdown.style.display === "block"
-                        ? "none"
-                        : "block";
-            });
 
-            document.addEventListener("click", function () {
-                profileDropdown.style.display = "none";
-            });
+            const profileDropdown =
+                document.getElementById(
+                    "profileDropdown"
+                );
 
-            document.getElementById("logoutBtn").addEventListener("click", function (e) {
-                e.preventDefault();
 
-                localStorage.removeItem("loggedInUser");
-                window.location.reload();
-            });
+            profileBtn.addEventListener(
+                "click",
+                function (e) {
+
+                    e.stopPropagation();
+
+                    profileDropdown.style.display =
+                        profileDropdown.style.display === "block"
+                            ? "none"
+                            : "block";
+
+                }
+            );
+
+
+            document.addEventListener(
+                "click",
+                function () {
+
+                    profileDropdown.style.display =
+                        "none";
+
+                }
+            );
+
+
+            document
+                .getElementById("logoutBtn")
+                .addEventListener(
+                    "click",
+                    function (e) {
+
+                        e.preventDefault();
+
+                        localStorage.removeItem(
+                            "loggedInUser"
+                        );
+
+                        window.location.reload();
+
+                    }
+                );
+
         }
 
     </script>
 
-    </body>
+</body>
 
 </html>
-index.html
-Displaying index.html.

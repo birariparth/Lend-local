@@ -63,7 +63,7 @@ app.post('/api/register', async (req, res) => {     // api post for creating new
 });
 
 //ITEM
-/*app.get('/items', async (req, res) => {   //api get to fetch items(members) from db 
+app.get('/items', async (req, res) => {   //api get to fetch items(members) from db 
   try {
     const [items] = await pool.query('SELECT * FROM items');
     res.json(items);
@@ -128,7 +128,7 @@ app.delete('/items/:id', async (req, res) => {
     console.error(err);
     res.status(500).json({ message: 'Server error' });
   }
-});*/
+});
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
