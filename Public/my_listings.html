@@ -9,9 +9,20 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* ===========================
-           GLOBAL & BASE STYLES
-           =========================== */
+
+        html {
+            scrollbar-gutter: stable;
+            scrollbar-width: none;
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -549,40 +560,6 @@
         }
 
         /* ===========================
-           FLOATING BUTTONS
-           =========================== */
-        .floating-btn {
-            position: fixed;
-            bottom: 30px;
-            width: 50px;
-            height: 50px;
-            border: none;
-            border-radius: 50%;
-            background: #2563EB;
-            color: white;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-            transition: 0.2s ease;
-            z-index: 999;
-        }
-
-        .floating-add { right: 30px; }
-
-        .scroll-top-btn {
-            right: 90px;
-            background: white;
-            color: #111827;
-            border: 1px solid #E5E7EB;
-        }
-
-        .floating-btn:hover {
-            transform: scale(1.08);
-        }
-
-        /* ===========================
            TOAST NOTIFICATION
            =========================== */
         .toast {
@@ -805,15 +782,6 @@
         </div>
 
     </main>
-
-    <!-- FLOATING BUTTONS -->
-    <button class="floating-btn scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()">
-        <i data-lucide="arrow-up"></i>
-    </button>
-
-    <button class="floating-btn floating-add">
-        <i data-lucide="plus"></i>
-    </button>
 
     <!-- JAVASCRIPT -->
         <script>

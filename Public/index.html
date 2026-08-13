@@ -8,16 +8,25 @@
     <title>LendLocal - Rent Nearby</title>
 
     <style>
+
+        html {
+            scrollbar-gutter: stable;
+            scrollbar-width: none;
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: Arial, sans-serif;
-        }
-
-        body {
-            background-color: #F3F4F6;
-            color: #1F2937;
         }
 
         nav{
@@ -712,7 +721,7 @@
                     </div>
                     <button
                         class="rent-button"
-                        onclick="rentItem('Canon DSLR Camera')"
+                        onclick="viewItem('camera')"
                     >
                         View Item
                     </button>
@@ -736,7 +745,7 @@
                     </div>
                     <button
                         class="rent-button"
-                        onclick="rentItem('Bosch Drill Machine')"
+                        onclick="viewItem('drill')"
                     >
                         View Item
                     </button>
@@ -760,7 +769,7 @@
                     </div>
                     <button
                         class="rent-button"
-                        onclick="rentItem('Acoustic Guitar')"
+                        onclick="viewItem('guitar')"
                     >
                         View Item
                     </button>
@@ -784,7 +793,7 @@
                     </div>
                     <button
                         class="rent-button"
-                        onclick="rentItem('PlayStation 5')"
+                        onclick="viewItem('ps5')"
                     >
                         View Item
                     </button>
@@ -807,101 +816,162 @@
     <!-- JAVASCRIPT -->
 
     <script>
+
         function searchItems() {
-            const search =
-                document.getElementById("searchInput").value;
+            const search = document.getElementById("searchInput").value;
 
             if (search === "") {
-                alert("Please enter an item to search.");
-            } else {
-                alert("Searching for: " + search);
+                return;
             }
+
+            console.log("Searching for: " + search);
         }
+
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            document.getElementById("cartCount").textContent = cart.length;
+        }
+
+
+        function viewItem(itemId) {
+            window.location.href = "item-details.html?id=" + itemId;
+        }
+
+
         function openCart() {
-            alert("Your rental cart is currently empty.");
-}
-
-        function rentItem(itemName) {
-            alert(
-                "You selected: " + itemName
-            );
+            window.location.href = "cart.html";
         }
 
+
+        updateCartCount();
     </script>
 
+
     <script src="https://unpkg.com/lucide@latest"></script>
-        <script>
-            lucide.createIcons();
+
+    <script>
+        lucide.createIcons();
+
 
         const storedUser = localStorage.getItem("loggedInUser");
         let user = null;
 
+
         if (storedUser && storedUser !== "undefined") {
             user = JSON.parse(storedUser);
         }
+
+
         if (user) {
-                const displayName =
+
+            const displayName =
                 user.name.length > 8
                     ? user.name.substring(0, 6) + "..."
                     : user.name;
+
 
             document.getElementById("userArea").innerHTML = `
                 <div class="profile-container">
 
                     <button class="profile-btn" id="profileBtn">
+
                         <i data-lucide="user-round"></i>
+
                         <span>${displayName}</span>
+
                         <i data-lucide="chevron-down"></i>
+
                     </button>
+
 
                     <div class="profile-dropdown" id="profileDropdown">
 
                         <div class="profile-header">
+
                             <i data-lucide="circle-user-round"></i>
 
                             <div>
                                 <h4>${user.name}</h4>
                                 <p>Welcome back!</p>
                             </div>
+
                         </div>
 
-                        <hr>
-
-                        <a href="profile.html">My Profile</a>
-                        <a href="my_rentals.html">My Rentals</a>
-                        <a href="my_listings.html">My Listings</a>
 
                         <hr>
 
-                        <a href="#" class="logout" id="logoutBtn">Logout</a>
+
+                        <a href="profile.html">
+                            My Profile
+                        </a>
+
+                        <a href="my_rentals.html">
+                            My Rentals
+                        </a>
+
+                        <a href="my_listings.html">
+                            My Listings
+                        </a>
+
+
+                        <hr>
+
+
+                        <a href="#" class="logout" id="logoutBtn">
+                            Logout
+                        </a>
 
                     </div>
 
                 </div>
             `;
 
+
             lucide.createIcons();
 
-            const profileBtn = document.getElementById("profileBtn");
-            const profileDropdown = document.getElementById("profileDropdown");
 
-            profileBtn.addEventListener("click", function (e) {
+            const profileBtn =
+                document.getElementById("profileBtn");
+
+            const profileDropdown =
+                document.getElementById("profileDropdown");
+
+
+            profileBtn.addEventListener("click", function(e) {
+
                 e.stopPropagation();
+
                 profileDropdown.style.display =
-                    profileDropdown.style.display === "block" ? "none" : "block";
+                    profileDropdown.style.display === "block"
+                        ? "none"
+                        : "block";
+
             });
 
-            document.addEventListener("click", function () {
+
+            document.addEventListener("click", function() {
+
                 profileDropdown.style.display = "none";
+
             });
 
-            document.getElementById("logoutBtn").addEventListener("click", function (e) {
-                e.preventDefault();
-                localStorage.removeItem("loggedInUser");
-                window.location.reload();
-            });
+
+            document
+                .getElementById("logoutBtn")
+                .addEventListener("click", function(e) {
+
+                    e.preventDefault();
+
+                    localStorage.removeItem("loggedInUser");
+
+                    window.location.reload();
+
+                });
+
         }
-        </script>
+    </script>
 
 </body>
 

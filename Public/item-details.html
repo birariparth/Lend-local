@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Item Details - LendLocal</title>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+
+        html {
+            scrollbar-gutter: stable;
+            scrollbar-width: none;
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F3F4F6;
+            color: #1F2937;
+        }
+
+        /* NAVBAR */
+
+        nav{
+            background:#FFFFFF;
+            height:80px;
+            padding:0 30px;
+            border-bottom:1px solid #E5E7EB;
+            display:flex;
+            align-items:center;
+            box-shadow:0 2px 10px rgba(0,0,0,.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .location-box{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            padding:0 18px;
+            height:50px;
+            margin-left:30px;
+            background:white;
+            border:1px solid #D1D5DB;
+            border-radius:999px;
+            cursor:pointer;
+            font-weight:500;
+            color:#111827;
+        }
+
+        .nav-search{
+            display:flex;
+            align-items:center;
+            flex:1;
+            max-width:550px;
+            margin-right:15px;
+            height:50px;
+            margin-left:15px;
+            background:white;
+            border:1px solid #D1D5DB;
+            border-radius:999px;
+            overflow:hidden;
+        }
+
+        .search-icon {
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .search-icon img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .nav-search>*{
+            height:100%;
+            display:flex;
+            align-items:center;
+        }
+
+        .nav-search input{
+            flex: 1;
+            min-width:0;
+            height: 100%;
+            border: none;
+            outline: none;
+            padding: 0 20px;
+            font-size: 16px;
+        }
+
+        .nav-search input:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+
+        .radius{
+            display:flex;
+            align-items:center;
+            gap:6px;
+            padding:0 14px;
+            height:100%;
+            border-left:1px solid #E5E7EB;
+            white-space:nowrap;
+            color:#111827;
+            font-size:15px;
+            font-weight:500;
+        }
+
+        .nav-search button{
+            width:46px;
+            height:46px;
+            border:none;
+            border-radius:100%;
+            background:#2563EB;
+            color:white;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            margin-right:2px;
+            cursor:pointer;
+        }
+
+        .nav-search button:hover {
+            background-color: #0891B2;
+        }
+
+        .cart-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: 12px;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .cart-container:hover {
+            background-color: rgba(6,182,212,.18);
+            transform: translateY(-2px);
+        }
+
+        .cart-icon{
+        color:#111827;
+        width:24px;
+        height:24px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #e53935;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            white-space: nowrap;
+        }
+
+        .nav-links a{
+            display:flex;
+            align-items:center;
+            gap:3px;
+            text-decoration:none;
+            color:#111827;
+            font-weight:500;
+            font-size:15px;
+            padding:10px 10px;
+            border-radius:6px;
+            transition:0.2s;
+        }
+
+        .nav-links a svg{
+            width:18px;
+            height:18px;
+        }
+
+        .sell-btn{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            background:#2563EB;
+            color:white;
+            border:none;
+            border-radius:50px;
+            padding:10px 20px;
+            margin-left: 15px;
+            margin-right: 15px;
+            font-size:15px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .sell-btn:hover{
+            background:#1D4ED8;
+        }
+
+        .nav-links a:hover {
+            background:#EFF6FF;
+            color:#2563EB;
+            transform: translateY(-1px);
+        }
+
+        #userArea {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-container{
+            position:relative;
+            margin-left:10px;
+        }
+
+        .profile-btn{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            background:white;
+            border:1px solid transparent;
+            border-radius:999px;
+            padding:10px 14px;
+            cursor:pointer;
+            transition:.2s;
+            font-size:15px;
+            font-weight:500;
+            color:#111827;
+        }
+
+        .profile-btn span{
+            max-width:60px;
+            overflow:hidden;
+            text-overflow:ellipsis;
+            white-space:nowrap;
+            display:inline-block;
+        }
+
+        .profile-btn:hover{
+            background:#EFF6FF;
+            color:#2563EB;
+        }
+
+        .profile-btn svg{
+            width:20px;
+            height:20px;
+        }
+
+        .profile-arrow{
+            width:16px;
+            height:16px;
+        }
+
+        .profile-dropdown{
+            position:absolute;
+            top:58px;
+            right:0;
+            width:260px;
+            background:white;
+            border:1px solid #E5E7EB;
+            border-radius:14px;
+            box-shadow:0 12px 28px rgba(0,0,0,.12);
+            display:none;
+            overflow:hidden;
+            z-index:1000;
+        }
+
+        .profile-header{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:18px;
+        }
+
+        .profile-header svg{
+            width:42px;
+            height:42px;
+            color:#2563EB;
+        }
+
+        .profile-header h4{
+            font-size:16px;
+            margin-bottom:3px;
+        }
+
+        .profile-header p{
+            font-size:13px;
+            color:#6B7280;
+        }
+
+        .profile-dropdown hr{
+            border:none;
+            border-top:1px solid #E5E7EB;
+        }
+
+        .profile-dropdown a{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:14px 18px;
+            text-decoration:none;
+            color:#111827;
+            transition:.2s;
+        }
+
+        .profile-dropdown a:hover{
+            background:#EFF6FF;
+            color:#2563EB;
+        }
+
+        .profile-dropdown a svg{
+            width:18px;
+            height:18px;
+        }
+
+        .logout{
+            color:#DC2626 !important;
+        }
+
+        .logout:hover{
+            background:#FEF2F2 !important;
+        }
+
+        .back {
+            width: 85%;
+            max-width: 1200px;
+            margin: 30px auto 20px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #2563EB;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 500;
+        }
+
+        .product-container {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+            margin-bottom: 50px;
+
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            border-radius: 15px;
+            background: #E5E7EB;
+        }
+
+        .category {
+            display: inline-block;
+            background: #EFF6FF;
+            color: #2563EB;
+            padding: 7px 12px;
+            border-radius: 50px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .rating {
+            color: #F59E0B;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0891B2;
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            font-size: 15px;
+            color: #6B7280;
+            font-weight: normal;
+        }
+
+        .description {
+            color: #6B7280;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .info {
+            border-top: 1px solid #E5E7EB;
+            border-bottom: 1px solid #E5E7EB;
+            padding: 20px 0;
+            margin-bottom: 25px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-row svg {
+            width: 19px;
+            color: #2563EB;
+        }
+
+        .owner {
+            margin-bottom: 25px;
+        }
+
+        .owner-name {
+            font-weight: bold;
+        }
+
+        .owner-text {
+            color: #6B7280;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .buttons button {
+            flex: 1;
+            padding: 14px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cart-btn {
+            background: white;
+            border: 1px solid #2563EB;
+            color: #2563EB;
+        }
+
+        .rent-btn {
+            background: #2563EB;
+            border: 1px solid #2563EB;
+            color: white;
+        }
+
+        .cart-btn:hover {
+            background: #EFF6FF;
+        }
+
+        .rent-btn:hover {
+            background: #1D4ED8;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 800px) {
+
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <nav>
+
+    <!-- LOGO -->
+    <div class="logo">
+        <img
+        src="images/logo.jpeg"
+        alt="LendLocal Logo"
+    >
+    </div>
+        <div class="location-box">
+        <i data-lucide="map-pin"></i>
+        <span>Pune</span>
+        <i data-lucide="chevron-down"></i>
+    </div>
+
+    <!-- SEARCH BAR -->
+
+    <form class="nav-search" onsubmit="searchItems(); return false;">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search items near you..."
+        >
+
+        <button type="submit">
+            <i data-lucide="search"></i>
+        </button>
+
+    </form>
+
+    <!-- CART -->
+
+    <div class="cart-container" onclick="openCart()">
+        <i data-lucide="shopping-cart" class="cart-icon"></i>
+        <span id="cartCount" class="cart-count">
+            0
+        </span>
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <div class="nav-links">
+        <a href="help.html">
+            <i data-lucide="circle-help"></i>
+            <span>Help</span>
+        </a>
+
+        <a href="my_rentals.html">
+            <i data-lucide="package"></i>
+            <span>My Rentals</span>
+        </a>
+
+        <button class="sell-btn">
+        <i data-lucide="plus"></i>
+        <span>List Item</span>
+        </button>
+
+        <span id="userArea">
+        <a href="login.html" class="login-link">
+            <i data-lucide="user-round"></i>
+            <span>Login</span>
+        </a>
+
+    </span>
+
+    </div>
+
+</nav>
+
+
+    <div class="back">
+
+        <a href="index.html">
+
+            <i data-lucide="arrow-left"></i>
+
+            Back to listings
+
+        </a>
+
+    </div>
+
+
+    <main class="product-container">
+
+        <img
+            id="productImage"
+            class="product-image"
+            src=""
+            alt="Product"
+        >
+
+
+        <div>
+
+            <span
+                id="productCategory"
+                class="category"
+            >
+                Category
+            </span>
+
+
+            <h1 id="productName">
+                Product
+            </h1>
+
+
+            <div class="rating">
+                ★★★★★ 4.9
+            </div>
+
+
+            <div class="price">
+
+                ₹<span id="productPrice">0</span>
+
+                <span>/ day</span>
+
+            </div>
+
+
+            <p
+                id="productDescription"
+                class="description"
+            >
+                Product description
+            </p>
+
+
+            <div class="info">
+
+                <div class="info-row">
+
+                    <i data-lucide="map-pin"></i>
+
+                    <span id="productDistance">
+                        Distance
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <i data-lucide="circle-check"></i>
+
+                    <span>
+                        Available for rental
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span>
+                        Flexible rental duration
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="owner">
+
+                <div class="owner-name" id="ownerName">
+                    Owner Name
+                </div>
+
+                <div class="owner-text">
+                    Item owner
+                </div>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button
+                    class="cart-btn"
+                    onclick="addToCart()"
+                >
+                    Add to Cart
+                </button>
+
+
+                <button
+                    class="rent-btn"
+                    onclick="rentNow()"
+                >
+                    Rent Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+        <h3>LendLocal</h3>
+
+        <p>
+            Rent locally. Save money. Share resources.
+        </p>
+
+    </footer>
+
+
+<script>
+
+    const products = {
+
+        camera: {
+            name: "Canon DSLR Camera",
+            category: "Cameras",
+            price: 500,
+            distance: "1.2 km away",
+            owner: "Rahul Patil",
+            image: "https://placehold.co/600x430?text=Camera",
+            description: "Canon DSLR camera in excellent condition. Perfect for photography, college projects, events and casual shooting. Includes camera body, lens and battery."
+        },
+
+        drill: {
+            name: "Bosch Drill Machine",
+            category: "Tools",
+            price: 200,
+            distance: "2.1 km away",
+            owner: "Amit Kulkarni",
+            image: "https://placehold.co/600x430?text=Drill",
+            description: "Bosch power drill suitable for home repairs, furniture work and DIY projects. Well maintained and ready to use."
+        },
+
+        guitar: {
+            name: "Acoustic Guitar",
+            category: "Instruments",
+            price: 300,
+            distance: "3.4 km away",
+            owner: "Rohan Joshi",
+            image: "https://placehold.co/600x430?text=Guitar",
+            description: "Well-maintained acoustic guitar suitable for beginners, practice sessions and small performances."
+        },
+
+        ps5: {
+            name: "PlayStation 5",
+            category: "Gaming",
+            price: 700,
+            distance: "3.8 km away",
+            owner: "Aditya Shah",
+            image: "https://placehold.co/600x430?text=PS5",
+            description: "PlayStation 5 available for short-term rental. Includes one controller and power cable."
+        }
+
+    };
+
+
+    const params =
+        new URLSearchParams(window.location.search);
+
+    const productId =
+        params.get("id");
+
+    const product =
+        products[productId];
+
+
+    if (product) {
+
+        document.getElementById("productImage").src =
+            product.image;
+
+        document.getElementById("productName").textContent =
+            product.name;
+
+        document.getElementById("productCategory").textContent =
+            product.category;
+
+        document.getElementById("productPrice").textContent =
+            product.price;
+
+        document.getElementById("productDescription").textContent =
+            product.description;
+
+        document.getElementById("productDistance").textContent =
+            product.distance;
+
+        document.getElementById("ownerName").textContent =
+            product.owner;
+
+    }
+
+
+    function updateCartCount() {
+
+        const cart =
+            JSON.parse(localStorage.getItem("cart")) || [];
+
+        document.getElementById("cartCount").textContent =
+            cart.length;
+
+    }
+
+
+    function addToCart() {
+
+        let cart =
+            JSON.parse(localStorage.getItem("cart")) || [];
+
+
+        const exists =
+            cart.some(item => item.id === productId);
+
+
+        if (exists) {
+
+            alert("This item is already in your cart.");
+
+            return;
+
+        }
+
+
+        cart.push({
+
+            id: productId,
+
+            name: product.name,
+
+            price: product.price
+
+        });
+
+
+        localStorage.setItem(
+            "cart",
+            JSON.stringify(cart)
+        );
+
+
+        updateCartCount();
+
+        alert(product.name + " added to cart.");
+
+    }
+
+
+    function rentNow() {
+
+        alert(
+            "Rental booking for " +
+            product.name +
+            " will be available soon."
+        );
+
+    }
+
+
+    function openCart() {
+        window.location.href = "cart.html";
+    }
+
+
+    function searchItems() {
+
+        const search =
+            document.getElementById("searchInput").value.trim();
+
+
+        if (search === "") {
+
+            alert("Please enter an item to search.");
+
+        } else {
+
+            alert("Searching for: " + search);
+
+        }
+
+    }
+
+
+    const storedUser =
+        localStorage.getItem("loggedInUser");
+
+
+    let user = null;
+
+
+    if (storedUser && storedUser !== "undefined") {
+
+        try {
+
+            user = JSON.parse(storedUser);
+
+        } catch (error) {
+
+            user = null;
+
+        }
+
+    }
+
+
+    if (user) {
+
+        const displayName =
+            user.name.length > 8
+                ? user.name.substring(0, 6) + "..."
+                : user.name;
+
+
+        document.getElementById("userArea").innerHTML = `
+
+            <div class="profile-container">
+
+                <button
+                    class="profile-btn"
+                    id="profileBtn"
+                >
+
+                    <i data-lucide="user-round"></i>
+
+                    <span id="profileName">
+                        ${displayName}
+                    </span>
+
+                    <i
+                        data-lucide="chevron-down"
+                        class="profile-arrow"
+                    ></i>
+
+                </button>
+
+
+                <div
+                    class="profile-dropdown"
+                    id="profileDropdown"
+                >
+
+                    <div class="profile-header">
+
+                        <i data-lucide="circle-user-round"></i>
+
+                        <div>
+
+                            <h4 id="dropdownName">
+                                ${user.name}
+                            </h4>
+
+                            <p id="dropdownEmail">
+                                Welcome back!
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <a href="profile.html">
+
+                        <i data-lucide="user"></i>
+
+                        <span>My Profile</span>
+
+                    </a>
+
+
+                    <a href="my_rentals.html">
+
+                        <i data-lucide="package"></i>
+
+                        <span>My Rentals</span>
+
+                    </a>
+
+
+                    <a href="my_listings.html">
+
+                        <i data-lucide="clipboard-list"></i>
+
+                        <span>My Listings</span>
+
+                    </a>
+
+
+                    <hr>
+
+
+                    <a
+                        href="#"
+                        class="logout"
+                        id="logoutBtn"
+                    >
+
+                        <i data-lucide="log-out"></i>
+
+                        <span>Logout</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        lucide.createIcons();
+
+
+        const profileBtn =
+            document.getElementById("profileBtn");
+
+        const profileDropdown =
+            document.getElementById("profileDropdown");
+
+
+        profileBtn.addEventListener(
+            "click",
+            function(e) {
+
+                e.stopPropagation();
+
+                profileDropdown.style.display =
+                    profileDropdown.style.display === "block"
+                        ? "none"
+                        : "block";
+
+            }
+        );
+
+
+        document.addEventListener(
+            "click",
+            function() {
+
+                profileDropdown.style.display =
+                    "none";
+
+            }
+        );
+
+
+        document
+            .getElementById("logoutBtn")
+            .addEventListener(
+                "click",
+                function(e) {
+
+                    e.preventDefault();
+
+                    localStorage.removeItem("loggedInUser");
+
+                    window.location.reload();
+
+                }
+            );
+
+    }
+
+
+    updateCartCount();
+
+    lucide.createIcons();
+
+</script>
+
+</body>
+
+</html>
