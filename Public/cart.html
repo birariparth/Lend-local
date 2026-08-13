@@ -623,97 +623,98 @@
     </style>
 
 </head>
-
 <body>
 
-<nav>
+    <!-- Navigation -->
 
-    <div class="logo">
-        <img src="images/logo.jpeg" alt="LendLocal Logo">
-    </div>
+    <nav>
 
-    <div class="location-box">
-        <i data-lucide="map-pin"></i>
-        <span>Pune</span>
-        <i data-lucide="chevron-down"></i>
-    </div>
+        <div class="logo">
+            <img src="images/logo.jpeg" alt="LendLocal Logo">
+        </div>
 
-    <form class="nav-search" onsubmit="searchItems(); return false;">
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search items near you..."
-        >
+        <div class="location-box">
+            <i data-lucide="map-pin"></i>
+            <span>Pune</span>
+            <i data-lucide="chevron-down"></i>
+        </div>
 
-        <button type="submit">
-            <i data-lucide="search"></i>
-        </button>
-    </form>
+        <form class="nav-search" onsubmit="searchItems(); return false;">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search items near you..."
+            >
 
-    <div class="cart-container" onclick="openCart()">
-        <i data-lucide="shopping-cart" class="cart-icon"></i>
-        <span id="cartCount" class="cart-count">0</span>
-    </div>
+            <button type="submit">
+                <i data-lucide="search"></i>
+            </button>
+        </form>
 
-    <div class="nav-links">
+        <div class="cart-container" onclick="openCart()">
+            <i data-lucide="shopping-cart" class="cart-icon"></i>
+            <span id="cartCount" class="cart-count">0</span>
+        </div>
 
-        <a href="help.html">
-            <i data-lucide="circle-help"></i>
-            <span>Help</span>
-        </a>
+        <div class="nav-links">
 
-        <a href="my_rentals.html">
-            <i data-lucide="package"></i>
-            <span>My Rentals</span>
-        </a>
-
-        <button class="sell-btn">
-            <i data-lucide="plus"></i>
-            <span>List Item</span>
-        </button>
-
-        <span id="userArea">
-
-            <a href="login.html">
-                <i data-lucide="user-round"></i>
-                <span>Login</span>
+            <a href="help.html">
+                <i data-lucide="circle-help"></i>
+                <span>Help</span>
             </a>
 
-        </span>
+            <a href="my_rentals.html">
+                <i data-lucide="package"></i>
+                <span>My Rentals</span>
+            </a>
+
+            <button class="sell-btn">
+                <i data-lucide="plus"></i>
+                <span>List Item</span>
+            </button>
+
+            <span id="userArea">
+
+                <a href="login.html">
+                    <i data-lucide="user-round"></i>
+                    <span>Login</span>
+                </a>
+
+            </span>
+
+        </div>
+
+    </nav>
+
+    <div class="page">
+
+        <div class="back">
+            <a href="index.html">
+                <i data-lucide="arrow-left"></i>
+                Back to listings
+            </a>
+        </div>
+
+        <div class="page-title">
+            <h1>My Cart</h1>
+            <p>Review the items you want to rent.</p>
+        </div>
+
+        <div id="cartContent"></div>
 
     </div>
 
-</nav>
+    <!-- Footer -->
 
+    <footer>
 
-<div class="page">
+        <h3>LendLocal</h3>
 
-    <div class="back">
-        <a href="index.html">
-            <i data-lucide="arrow-left"></i>
-            Back to listings
-        </a>
-    </div>
+        <p>
+            Rent locally. Save money. Share resources.
+        </p>
 
-    <div class="page-title">
-        <h1>My Cart</h1>
-        <p>Review the items you want to rent.</p>
-    </div>
-
-    <div id="cartContent"></div>
-
-</div>
-
-
-<footer>
-
-    <h3>LendLocal</h3>
-
-    <p>
-        Rent locally. Save money. Share resources.
-    </p>
-
-</footer>
+    </footer>
 
 
 <script>

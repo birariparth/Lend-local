@@ -544,88 +544,73 @@
 
 <body>
 
+    <!-- Navigation -->
+
     <nav>
 
-    <!-- LOGO -->
-    <div class="logo">
-        <img
-        src="images/logo.jpeg"
-        alt="LendLocal Logo"
-    >
-    </div>
+        <div class="logo">
+            <img src="images/logo.jpeg" alt="LendLocal Logo">
+        </div>
+
         <div class="location-box">
-        <i data-lucide="map-pin"></i>
-        <span>Pune</span>
-        <i data-lucide="chevron-down"></i>
-    </div>
+            <i data-lucide="map-pin"></i>
+            <span>Pune</span>
+            <i data-lucide="chevron-down"></i>
+        </div>
 
-    <!-- SEARCH BAR -->
+        <form class="nav-search" onsubmit="searchItems(); return false;">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search items near you..."
+            >
 
-    <form class="nav-search" onsubmit="searchItems(); return false;">
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search items near you..."
-        >
+            <button type="submit">
+                <i data-lucide="search"></i>
+            </button>
+        </form>
 
-        <button type="submit">
-            <i data-lucide="search"></i>
-        </button>
+        <div class="cart-container" onclick="openCart()">
+            <i data-lucide="shopping-cart" class="cart-icon"></i>
+            <span id="cartCount" class="cart-count">0</span>
+        </div>
 
-    </form>
+        <div class="nav-links">
 
-    <!-- CART -->
+            <a href="help.html">
+                <i data-lucide="circle-help"></i>
+                <span>Help</span>
+            </a>
 
-    <div class="cart-container" onclick="openCart()">
-        <i data-lucide="shopping-cart" class="cart-icon"></i>
-        <span id="cartCount" class="cart-count">
-            0
-        </span>
-    </div>
+            <a href="my_rentals.html">
+                <i data-lucide="package"></i>
+                <span>My Rentals</span>
+            </a>
 
-    <!-- NAVIGATION -->
+            <button class="sell-btn">
+                <i data-lucide="plus"></i>
+                <span>List Item</span>
+            </button>
 
-    <div class="nav-links">
-        <a href="help.html">
-            <i data-lucide="circle-help"></i>
-            <span>Help</span>
-        </a>
+            <span id="userArea">
+                <a href="login.html" class="login-link">
+                    <i data-lucide="user-round"></i>
+                    <span>Login</span>
+                </a>
+            </span>
 
-        <a href="my_rentals.html">
-            <i data-lucide="package"></i>
-            <span>My Rentals</span>
-        </a>
+        </div>
 
-        <button class="sell-btn">
-        <i data-lucide="plus"></i>
-        <span>List Item</span>
-        </button>
-
-        <span id="userArea">
-        <a href="login.html" class="login-link">
-            <i data-lucide="user-round"></i>
-            <span>Login</span>
-        </a>
-
-    </span>
-
-    </div>
-
-</nav>
-
+    </nav>
 
     <div class="back">
-
         <a href="index.html">
-
             <i data-lucide="arrow-left"></i>
-
             Back to listings
-
         </a>
-
     </div>
 
+    <!-- Product details -->
 
     <main class="product-container">
 
@@ -636,80 +621,45 @@
             alt="Product"
         >
 
-
         <div>
 
-            <span
-                id="productCategory"
-                class="category"
-            >
+            <span id="productCategory" class="category">
                 Category
             </span>
 
-
-            <h1 id="productName">
-                Product
-            </h1>
-
+            <h1 id="productName">Product</h1>
 
             <div class="rating">
                 ★★★★★ 4.9
             </div>
 
-
             <div class="price">
-
                 ₹<span id="productPrice">0</span>
-
                 <span>/ day</span>
-
             </div>
 
-
-            <p
-                id="productDescription"
-                class="description"
-            >
+            <p id="productDescription" class="description">
                 Product description
             </p>
-
 
             <div class="info">
 
                 <div class="info-row">
-
                     <i data-lucide="map-pin"></i>
-
-                    <span id="productDistance">
-                        Distance
-                    </span>
-
+                    <span id="productDistance">Distance</span>
                 </div>
 
-
                 <div class="info-row">
-
                     <i data-lucide="circle-check"></i>
-
-                    <span>
-                        Available for rental
-                    </span>
-
+                    <span>Available for rental</span>
                 </div>
 
-
                 <div class="info-row">
-
                     <i data-lucide="calendar-days"></i>
-
-                    <span>
-                        Flexible rental duration
-                    </span>
-
+                    <span>Flexible rental duration</span>
                 </div>
 
             </div>
-
 
             <div class="owner">
 
@@ -723,7 +673,6 @@
 
             </div>
 
-
             <div class="buttons">
 
                 <button
@@ -732,7 +681,6 @@
                 >
                     Add to Cart
                 </button>
-
 
                 <button
                     class="rent-btn"
@@ -747,6 +695,7 @@
 
     </main>
 
+    <!-- Footer -->
 
     <footer>
 
@@ -757,7 +706,6 @@
         </p>
 
     </footer>
-
 
 <script>
 

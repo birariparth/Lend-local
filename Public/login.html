@@ -213,107 +213,87 @@
 
 <body>
 
+    <nav>
 
-<nav>
+        <div class="logo">
+            <img src="images/logo.jpeg" alt="LendLocal Logo">
+        </div>
 
-    <div class="logo">
-        <img
-        src="images/logo.jpeg"
-        alt="LendLocal Logo"
-    >
-    </div>
+        <a href="index.html" class="home-link">
+            Home
+        </a>
 
-    <a
-        href="index.html"
-        class="home-link"
-    >
-        Home
-    </a>
+    </nav>
 
-</nav>
+    <div class="login-container">
 
+        <div class="login-card">
 
-<div class="login-container">
+            <h1>Welcome Back</h1>
 
-    <div class="login-card">
+            <p class="subtitle">
+                Login to continue to LendLocal
+            </p>
 
-        <h1>
-            Welcome Back
-        </h1>
+            <form id="loginForm">
 
-        <p class="subtitle">
-            Login to continue to LendLocal
-        </p>
+                <div class="form-group">
 
+                    <label for="email">Email</label>
 
-        <form id="loginForm">
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
 
-            <div class="form-group">
-                <label for="email">
-                    Email
-                </label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    autocomplete="email"
-                    required
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+                <div class="forgot">
+                    <a href="forgot_password.html">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <button
+                    type="submit"
+                    class="login-button"
                 >
+                    Login
+                </button>
 
+                <p id="message"></p>
+
+            </form>
+
+            <div class="register">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
             </div>
-
-            <div class="form-group">
-
-                <label for="password">
-                    Password
-                </label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Enter your password"
-                    autocomplete="current-password"
-                    required
-                >
-
-            </div>
-
-            <div class="forgot">
-
-                <a href="forgot_password.html">
-                    Forgot password?
-                </a>
-
-            </div>
-
-            <button
-                type="submit"
-                class="login-button"
-            >
-                Login
-            </button>
-
-            <p id="message"></p>
-
-        </form>
-
-        <div class="register">
-
-            Don't have an account?
-
-            <a href="register.html">
-                Create Account
-            </a>
 
         </div>
 
     </div>
 
-</div>
-
-
-<script src="js/login.js"></script>
+    <script src="js/login.js"></script>
 
 </body>
 

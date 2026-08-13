@@ -199,132 +199,126 @@
 
 <body>
 
+    <nav>
 
-<nav>
+        <div class="logo">
+            <img src="images/logo.jpeg" alt="LendLocal Logo">
+        </div>
 
-    <div class="logo">
-        <img
-        src="images/logo.jpeg"
-        alt="LendLocal Logo"
-    >
-    </div>
+        <a href="index.html" class="home-link">
+            Home
+        </a>
 
-    <a
-        href="index.html"
-        class="home-link"
-    >
-        Home
-    </a>
+    </nav>
 
-</nav>
+    <div class="register-container">
 
-<div class="register-container">
+        <div class="register-card">
 
-    <div class="register-card">
+            <h1>Create Account</h1>
 
-        <h1>
-            Create Account
-        </h1>
+            <p class="subtitle">
+                Join the LendLocal community
+            </p>
 
-        <p class="subtitle">
-            Join the LendLocal community
-        </p>
+            <form id="registerForm">
 
-        <form id="registerForm">
+                <div class="form-group">
 
-            <div class="form-group">
-                <label for="name">
-                    Full Name
-                </label>
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Enter your full name"
-                    autocomplete="name"
-                    required
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="phone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Confirm password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="register-btn"
                 >
+                    Create Account
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <div class="login-link">
+                Already have an account?
+                <a href="login.html">Login</a>
             </div>
 
-            <div class="form-group">
-                <label for="email">
-                    Email
-                </label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    autocomplete="email"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="phone">
-                    Phone Number
-                </label>
-                <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    placeholder="Enter your phone number"
-                    autocomplete="tel"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="password">
-                    Password
-                </label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Create password"
-                    autocomplete="new-password"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="confirmPassword">
-                    Confirm Password
-                </label>
-                <input
-                    type="password"
-                    id="confirmPassword"
-                    name="confirmPassword"
-                    placeholder="Confirm password"
-                    autocomplete="new-password"
-                    required
-                >
-            </div>
-
-            <button
-                type="submit"
-                class="register-btn"
-            >
-                Create Account
-            </button>
-
-            <p id="message"></p>
-
-        </form>
-
-        <div class="login-link">
-            Already have an account?
-            <a href="login.html">
-                Login
-            </a>
         </div>
 
     </div>
 
-</div>
-
-<script src="js/register.js"></script>
+    <script src="js/register.js"></script>
 
 </body>
 

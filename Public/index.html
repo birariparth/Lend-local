@@ -29,14 +29,15 @@
             font-family: Arial, sans-serif;
         }
 
-        nav{
-            background:#FFFFFF;
-            height:80px;
-            padding:0 30px;
-            border-bottom:1px solid #E5E7EB;
-            display:flex;
-            align-items:center;
-            box-shadow:0 2px 10px rgba(0,0,0,.05);
+        /* Navbar */
+        nav {
+            height: 80px;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
         }
 
         .logo {
@@ -52,101 +53,88 @@
             object-fit: contain;
         }
 
-        .location-box{
-            display:flex;
-            align-items:center;
-            gap:8px;
-            padding:0 18px;
-            height:50px;
-            margin-left:30px;
-            background:white;
-            border:1px solid #D1D5DB;
-            border-radius:999px;
-            cursor:pointer;
-            font-weight:500;
-            color:#111827;
+        .location-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 50px;
+            margin-left: 30px;
+            padding: 0 18px;
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 999px;
+            color: #111827;
+            font-weight: 500;
+            cursor: pointer;
         }
 
-        .nav-search{
-            display:flex;
-            align-items:center;
-            flex:1;
-            max-width:550px;
-            margin-right:15px;
-            height:50px;
-            margin-left:15px;
-            background:white;
-            border:1px solid #D1D5DB;
-            border-radius:999px;
-            overflow:hidden;
+        .nav-search {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            max-width: 550px;
+            height: 50px;
+            margin: 0 15px;
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 999px;
+            overflow: hidden;
         }
 
         .search-icon {
-            padding-left: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding-left: 15px;
             flex-shrink: 0;
         }
 
         .search-icon img {
             width: 20px;
             height: 20px;
-            object-fit: contain;
             display: block;
+            object-fit: contain;
         }
 
-        .nav-search>*{
-            height:100%;
-            display:flex;
-            align-items:center;
-        }
-
-        .nav-search input{
+        .nav-search input {
             flex: 1;
-            min-width:0;
+            min-width: 0;
             height: 100%;
+            padding: 0 20px;
             border: none;
             outline: none;
-            padding: 0 20px;
             font-size: 16px;
         }
 
-        .nav-search input:focus {
-            outline: none;
-            box-shadow: none;
+        .radius {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 100%;
+            padding: 0 14px;
+            border-left: 1px solid #e5e7eb;
+            white-space: nowrap;
+            color: #111827;
+            font-size: 15px;
+            font-weight: 500;
         }
 
-
-        .radius{
-            display:flex;
-            align-items:center;
-            gap:6px;
-            padding:0 14px;
-            height:100%;
-            border-left:1px solid #E5E7EB;
-            white-space:nowrap;
-            color:#111827;
-            font-size:15px;
-            font-weight:500;
-        }
-
-        .nav-search button{
-            width:46px;
-            height:46px;
-            border:none;
-            border-radius:100%;
-            background:#2563EB;
-            color:white;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            margin-right:2px;
-            cursor:pointer;
+        .nav-search button {
+            width: 46px;
+            height: 46px;
+            margin-right: 2px;
+            border: none;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
         }
 
         .nav-search button:hover {
-            background-color: #0891B2;
+            background: #0891b2;
         }
 
         .cart-container {
@@ -157,37 +145,37 @@
             margin-left: auto;
             margin-right: 12px;
             padding: 8px;
-            cursor: pointer;
             border-radius: 8px;
-            transition: all 0.2s ease;
+            cursor: pointer;
+            transition: 0.2s;
         }
 
         .cart-container:hover {
-            background-color: rgba(6,182,212,.18);
+            background: rgba(6, 182, 212, 0.18);
             transform: translateY(-2px);
         }
 
-        .cart-icon{
-        color:#111827;
-        width:24px;
-        height:24px;
+        .cart-icon {
+            width: 24px;
+            height: 24px;
+            color: #111827;
         }
 
         .cart-count {
             position: absolute;
             top: 0;
             right: 0;
-            background-color: #e53935;
-            color: white;
-            font-size: 11px;
-            font-weight: bold;
             min-width: 18px;
             height: 18px;
             padding: 0 5px;
-            border-radius: 50px;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: #e53935;
+            color: #fff;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: bold;
         }
 
         .nav-links {
@@ -197,169 +185,170 @@
             white-space: nowrap;
         }
 
-        .nav-links a{
-            display:flex;
-            align-items:center;
-            gap:3px;
-            text-decoration:none;
-            color:#111827;
-            font-weight:500;
-            font-size:15px;
-            padding:10px 10px;
-            border-radius:6px;
-            transition:0.2s;
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            padding: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #111827;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.2s;
         }
 
-        .nav-links a svg{
-            width:18px;
-            height:18px;
-        }
-
-        .sell-btn{
-            display:flex;
-            align-items:center;
-            gap:8px;
-            background:#2563EB;
-            color:white;
-            border:none;
-            border-radius:50px;
-            padding:10px 20px;
-            margin-left: 15px;
-            margin-right: 15px;
-            font-size:15px;
-            font-weight:600;
-            cursor:pointer;
-            transition:0.3s;
-        }
-
-        .sell-btn:hover{
-            background:#1D4ED8;
+        .nav-links a svg {
+            width: 18px;
+            height: 18px;
         }
 
         .nav-links a:hover {
-            background:#EFF6FF;
-            color:#2563EB;
+            background: #eff6ff;
+            color: #2563eb;
             transform: translateY(-1px);
         }
 
+        .sell-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            background: #2563eb;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .sell-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Profile menu */
         #userArea {
             display: flex;
             align-items: center;
         }
 
-        .profile-container{
-            position:relative;
-            margin-left:10px;
+        .profile-container {
+            position: relative;
+            margin-left: 10px;
         }
 
-        .profile-btn{
-            display:flex;
-            align-items:center;
-            gap:8px;
-            background:white;
-            border:1px solid transparent;
-            border-radius:999px;
-            padding:10px 14px;
-            cursor:pointer;
-            transition:.2s;
-            font-size:15px;
-            font-weight:500;
-            color:#111827;
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: #fff;
+            color: #111827;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
         }
 
-        .profile-btn span{
-            max-width:60px;
-            overflow:hidden;
-            text-overflow:ellipsis;
-            white-space:nowrap;
-            display:inline-block;
+        .profile-btn span {
+            display: inline-block;
+            max-width: 60px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        .profile-btn:hover{
-            background:#EFF6FF;
-            color:#2563EB;
+        .profile-btn:hover {
+            background: #eff6ff;
+            color: #2563eb;
         }
 
-        .profile-btn svg{
-            width:20px;
-            height:20px;
+        .profile-btn svg {
+            width: 20px;
+            height: 20px;
         }
 
-        .profile-arrow{
-            width:16px;
-            height:16px;
+        .profile-arrow {
+            width: 16px;
+            height: 16px;
         }
 
-        .profile-dropdown{
-            position:absolute;
-            top:58px;
-            right:0;
-            width:260px;
-            background:white;
-            border:1px solid #E5E7EB;
-            border-radius:14px;
-            box-shadow:0 12px 28px rgba(0,0,0,.12);
-            display:none;
-            overflow:hidden;
-            z-index:1000;
+        .profile-dropdown {
+            position: absolute;
+            top: 58px;
+            right: 0;
+            z-index: 1000;
+            width: 260px;
+            display: none;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
         }
 
-        .profile-header{
-            display:flex;
-            align-items:center;
-            gap:12px;
-            padding:18px;
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px;
         }
 
-        .profile-header svg{
-            width:42px;
-            height:42px;
-            color:#2563EB;
+        .profile-header svg {
+            width: 42px;
+            height: 42px;
+            color: #2563eb;
         }
 
-        .profile-header h4{
-            font-size:16px;
-            margin-bottom:3px;
+        .profile-header h4 {
+            margin-bottom: 3px;
+            font-size: 16px;
         }
 
-        .profile-header p{
-            font-size:13px;
-            color:#6B7280;
+        .profile-header p {
+            color: #6b7280;
+            font-size: 13px;
         }
 
-        .profile-dropdown hr{
-            border:none;
-            border-top:1px solid #E5E7EB;
+        .profile-dropdown hr {
+            border: none;
+            border-top: 1px solid #e5e7eb;
         }
 
-        .profile-dropdown a{
-            display:flex;
-            align-items:center;
-            gap:12px;
-            padding:14px 18px;
-            text-decoration:none;
-            color:#111827;
-            transition:.2s;
+        .profile-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            text-decoration: none;
+            color: #111827;
+            transition: 0.2s;
         }
 
-        .profile-dropdown a:hover{
-            background:#EFF6FF;
-            color:#2563EB;
+        .profile-dropdown a:hover {
+            background: #eff6ff;
+            color: #2563eb;
         }
 
-        .profile-dropdown a svg{
-            width:18px;
-            height:18px;
+        .profile-dropdown a svg {
+            width: 18px;
+            height: 18px;
         }
 
-        .logout{
-            color:#DC2626 !important;
+        .logout {
+            color: #dc2626 !important;
         }
 
-        .logout:hover{
-            background:#FEF2F2 !important;
+        .logout:hover {
+            background: #fef2f2 !important;
         }
 
+        /* Main content */
         .container {
             width: 85%;
             max-width: 1200px;
@@ -367,30 +356,30 @@
         }
 
         .hero {
-            text-align: center;
             padding: 60px 20px 30px;
+            text-align: center;
         }
 
         .hero h1 {
-            font-size: 38px;
             margin-bottom: 10px;
+            font-size: 38px;
         }
 
         .hero p {
-            color:#6B7280;
+            color: #6b7280;
             font-size: 18px;
         }
 
         .location {
             margin-top: 20px;
-            color: #0891B2;
+            color: #0891b2;
             font-weight: bold;
         }
 
         .search-box {
-            margin: 30px auto;
             display: flex;
             max-width: 700px;
+            margin: 30px auto;
         }
 
         .search-box input {
@@ -404,14 +393,14 @@
         .search-box button {
             padding: 15px 25px;
             border: none;
-            background-color: #06B6D4;
-            color: white;
-            cursor: pointer;
             border-radius: 0 8px 8px 0;
+            background: #06b6d4;
+            color: #fff;
+            cursor: pointer;
         }
 
-        .search-box button:hover{
-            background:#0891B2;
+        .search-box button:hover {
+            background: #0891b2;
         }
 
         .section-title {
@@ -424,51 +413,51 @@
             flex-wrap: wrap;
         }
 
-        .category{
-            background:white;
-            border:1px solid #E5E7EB;
-            padding:18px;
-            border-radius:12px;
-            width:140px;
-            text-align:center;
-            cursor:pointer;
-            transition:.25s;
-            box-shadow:0 4px 10px rgba(0,0,0,.04);
+        .category {
+            width: 140px;
+            padding: 18px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+            transition: 0.25s;
         }
 
-        .category:hover{
-            transform:translateY(-4px);
-            box-shadow:0 8px 20px rgba(0,0,0,.08);
+        .category:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
         }
 
         .category .icon {
-            font-size: 30px;
             margin-bottom: 8px;
+            font-size: 30px;
         }
 
-        .category-bar{
-            display:flex;
-            gap:15px;
-            align-items:center;
-            padding:15px 30px;
-            background:white;
-            border-bottom:1px solid #E5E7EB;
-            overflow-x:auto;
+        .category-bar {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 30px;
+            background: #fff;
+            border-bottom: 1px solid #e5e7eb;
+            overflow-x: auto;
         }
 
-        .category-chip{
-            padding:10px 18px;
-            border:1px solid #D1D5DB;
-            border-radius:50px;
-            background:white;
-            cursor:pointer;
-            transition:.2s;
+        .category-chip {
+            padding: 10px 18px;
+            border: 1px solid #d1d5db;
+            border-radius: 50px;
+            background: #fff;
+            cursor: pointer;
+            transition: 0.2s;
         }
 
-        .category-chip:hover{
-            background:#EFF6FF;
-            border-color:#2563EB;
-            color:#2563EB;
+        .category-chip:hover {
+            background: #eff6ff;
+            border-color: #2563eb;
+            color: #2563eb;
         }
 
         .products {
@@ -478,18 +467,18 @@
             margin-bottom: 80px;
         }
 
-        .product-card{
-            background:#FFFFFF;
-            border-radius:12px;
-            border:1px solid #E5E7EB;
-            overflow:hidden;
-            box-shadow:0 4px 15px rgba(0,0,0,.05);
-            transition:.25s;
+        .product-card {
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: 0.25s;
         }
 
-        .product-card:hover{
-            transform:translateY(-5px);
-            box-shadow:0 12px 25px rgba(0,0,0,.12);
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
         }
 
         .product-card img {
@@ -507,9 +496,9 @@
         }
 
         .price {
-            color: #0891B2;
-            font-weight: bold;
             margin-bottom: 7px;
+            color: #0891b2;
+            font-weight: bold;
         }
 
         .distance {
@@ -518,25 +507,25 @@
         }
 
         .rent-button {
-            margin-top: 15px;
             width: 100%;
+            margin-top: 15px;
             padding: 10px;
             border: none;
-            background-color: #06B6D4;
-            color: white;
             border-radius: 6px;
+            background: #06b6d4;
+            color: #fff;
             cursor: pointer;
         }
 
         .rent-button:hover {
-            background-color: #0891B2;
+            background: #0891b2;
         }
 
         footer {
-            background-color: #222;
-            color: white;
-            text-align: center;
             padding: 25px;
+            background: #222;
+            color: #fff;
+            text-align: center;
         }
 
         @media (max-width: 600px) {
@@ -565,255 +554,252 @@
 
     </style>
 
-</head>
+    </head>
 
-<body>
+    <body>
 
-    <!-- NAVIGATION BAR -->
+        <!-- Navigation -->
 
-    <nav>
+        <nav>
 
-    <!-- LOGO -->
-    <div class="logo">
-        <img
-        src="images/logo.jpeg"
-        alt="LendLocal Logo"
-    >
-    </div>
-        <div class="location-box">
-        <i data-lucide="map-pin"></i>
-        <span>Pune</span>
-        <i data-lucide="chevron-down"></i>
-    </div>
+            <div class="logo">
+                <img src="images/logo.jpeg" alt="LendLocal Logo">
+            </div>
 
-    <!-- SEARCH BAR -->
+            <div class="location-box">
+                <i data-lucide="map-pin"></i>
+                <span>Pune</span>
+                <i data-lucide="chevron-down"></i>
+            </div>
 
-    <form class="nav-search" onsubmit="searchItems(); return false;">
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search items near you..."
-        >
+            <form class="nav-search" onsubmit="searchItems(); return false;">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search items near you..."
+                >
 
-        <button type="submit">
-            <i data-lucide="search"></i>
-        </button>
+                <button type="submit">
+                    <i data-lucide="search"></i>
+                </button>
+            </form>
 
-    </form>
+            <div class="cart-container" onclick="openCart()">
+                <i data-lucide="shopping-cart" class="cart-icon"></i>
+                <span id="cartCount" class="cart-count">0</span>
+            </div>
 
-    <!-- CART -->
+            <div class="nav-links">
 
-    <div class="cart-container" onclick="openCart()">
-        <i data-lucide="shopping-cart" class="cart-icon"></i>
-        <span id="cartCount" class="cart-count">
-            0
-        </span>
-    </div>
+                <a href="help.html">
+                    <i data-lucide="circle-help"></i>
+                    <span>Help</span>
+                </a>
 
-    <!-- NAVIGATION -->
+                <a href="my_rentals.html">
+                    <i data-lucide="package"></i>
+                    <span>My Rentals</span>
+                </a>
 
-    <div class="nav-links">
-        <a href="help.html">
-            <i data-lucide="circle-help"></i>
-            <span>Help</span>
-        </a>
+                <button class="sell-btn">
+                    <i data-lucide="plus"></i>
+                    <span>List Item</span>
+                </button>
 
-        <a href="my_rentals.html">
-            <i data-lucide="package"></i>
-            <span>My Rentals</span>
-        </a>
+                <span id="userArea">
+                    <a href="login.html" class="login-link">
+                        <i data-lucide="user-round"></i>
+                        <span>Login</span>
+                    </a>
+                </span>
 
-        <button class="sell-btn">
-        <i data-lucide="plus"></i>
-        <span>List Item</span>
-        </button>
+            </div>
 
-        <span id="userArea">
-        <a href="login.html" class="login-link">
-            <i data-lucide="user-round"></i>
-            <span>Login</span>
-        </a>
+        </nav>
 
-    </span>
+        <div class="category-bar">
+            <button class="category-chip">All Categories</button>
+            <button class="category-chip">Cameras</button>
+            <button class="category-chip">Tools</button>
+            <button class="category-chip">Gaming</button>
+            <button class="category-chip">Sports</button>
+            <button class="category-chip">Furniture</button>
+        </div>
 
-    </div>
+        <div class="container">
 
-</nav>
+            <!-- Hero -->
 
-    <div class="category-bar">
-        <button class="category-chip">All Categories</button>
-        <button class="category-chip">Cameras</button>
-        <button class="category-chip">Tools</button>
-        <button class="category-chip">Gaming</button>
-        <button class="category-chip">Sports</button>
-        <button class="category-chip">Furniture</button>
-    </div>
+            <section class="hero">
+                <h1>Borrow Nearby. Save Money.</h1>
 
-    <div class="container">
+                <p>
+                    Rent useful items from people in your local community.
+                </p>
 
-        <!-- HERO SECTION -->
+                <div class="location">
+                    📍 Showing items within 4 km of your location
+                </div>
+            </section>
 
-        <section class="hero">
-            <h1>Borrow Nearby. Save Money.</h1>
+            <!-- Categories -->
+
+            <h2 class="section-title">Browse Categories</h2>
+
+            <div class="categories">
+
+                <div class="category">
+                    <div class="icon">📷</div>
+                    Cameras
+                </div>
+
+                <div class="category">
+                    <div class="icon">🎸</div>
+                    Instruments
+                </div>
+
+                <div class="category">
+                    <div class="icon">🔧</div>
+                    Tools
+                </div>
+
+                <div class="category">
+                    <div class="icon">🎮</div>
+                    Gaming
+                </div>
+
+                <div class="category">
+                    <div class="icon">🏕️</div>
+                    Camping
+                </div>
+
+            </div>
+
+            <!-- Available products -->
+
+            <h2 class="section-title">Available Near You</h2>
+
+            <div class="products">
+
+                <div class="product-card">
+                    <img
+                        src="https://placehold.co/400x250?text=Camera"
+                        alt="Camera"
+                    >
+
+                    <div class="product-info">
+                        <h3>Canon DSLR Camera</h3>
+
+                        <div class="price">
+                            ₹500 / day
+                        </div>
+
+                        <div class="distance">
+                            📍 1.2 km away
+                        </div>
+
+                        <button
+                            class="rent-button"
+                            onclick="viewItem('camera')"
+                        >
+                            View Item
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img
+                        src="https://placehold.co/400x250?text=Drill"
+                        alt="Drill"
+                    >
+
+                    <div class="product-info">
+                        <h3>Bosch Drill Machine</h3>
+
+                        <div class="price">
+                            ₹200 / day
+                        </div>
+
+                        <div class="distance">
+                            📍 2.1 km away
+                        </div>
+
+                        <button
+                            class="rent-button"
+                            onclick="viewItem('drill')"
+                        >
+                            View Item
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img
+                        src="https://placehold.co/400x250?text=Guitar"
+                        alt="Guitar"
+                    >
+
+                    <div class="product-info">
+                        <h3>Acoustic Guitar</h3>
+
+                        <div class="price">
+                            ₹300 / day
+                        </div>
+
+                        <div class="distance">
+                            📍 3.4 km away
+                        </div>
+
+                        <button
+                            class="rent-button"
+                            onclick="viewItem('guitar')"
+                        >
+                            View Item
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img
+                        src="https://placehold.co/400x250?text=PS5"
+                        alt="PlayStation"
+                    >
+
+                    <div class="product-info">
+                        <h3>PlayStation 5</h3>
+
+                        <div class="price">
+                            ₹700 / day
+                        </div>
+
+                        <div class="distance">
+                            📍 3.8 km away
+                        </div>
+
+                        <button
+                            class="rent-button"
+                            onclick="viewItem('ps5')"
+                        >
+                            View Item
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+
+        <footer>
+            <h3>LendLocal</h3>
+
             <p>
-                Rent useful items from people in your local community.
+                Rent locally. Save money. Share resources.
             </p>
-            <div class="location">
-                📍 Showing items within 4 km of your location
-            </div>
-        </section>
+        </footer>
 
-        <!-- CATEGORIES -->
-
-        <h2 class="section-title">
-            Browse Categories
-        </h2>
-        <div class="categories">
-            <div class="category">
-                <div class="icon">📷</div>
-                Cameras
-            </div>
-
-            <div class="category">
-                <div class="icon">🎸</div>
-                Instruments
-            </div>
-
-            <div class="category">
-                <div class="icon">🔧</div>
-                Tools
-            </div>
-
-            <div class="category">
-                <div class="icon">🎮</div>
-                Gaming
-            </div>
-
-            <div class="category">
-                <div class="icon">🏕️</div>
-                Camping
-            </div>
-
-        </div>
-
-        <!-- PRODUCTS -->
-
-        <h2 class="section-title">
-            Available Near You
-        </h2>
-
-        <div class="products">
-
-            <!-- PRODUCT 1 -->
-
-            <div class="product-card">
-                <img
-                    src="https://placehold.co/400x250?text=Camera"
-                    alt="Camera"
-                >
-                <div class="product-info">
-                    <h3>Canon DSLR Camera</h3>
-                    <div class="price">
-                        ₹500 / day
-                    </div>
-                    <div class="distance">
-                        📍 1.2 km away
-                    </div>
-                    <button
-                        class="rent-button"
-                        onclick="viewItem('camera')"
-                    >
-                        View Item
-                    </button>
-                </div>
-            </div>
-
-            <!-- PRODUCT 2 -->
-
-            <div class="product-card">
-                <img
-                    src="https://placehold.co/400x250?text=Drill"
-                    alt="Drill"
-                >
-                <div class="product-info">
-                    <h3>Bosch Drill Machine</h3>
-                    <div class="price">
-                        ₹200 / day
-                    </div>
-                    <div class="distance">
-                        📍 2.1 km away
-                    </div>
-                    <button
-                        class="rent-button"
-                        onclick="viewItem('drill')"
-                    >
-                        View Item
-                    </button>
-                </div>
-            </div>
-
-            <!-- PRODUCT 3 -->
-
-            <div class="product-card">
-                <img
-                    src="https://placehold.co/400x250?text=Guitar"
-                    alt="Guitar"
-                >
-                <div class="product-info">
-                    <h3>Acoustic Guitar</h3>
-                    <div class="price">
-                        ₹300 / day
-                    </div>
-                    <div class="distance">
-                        📍 3.4 km away
-                    </div>
-                    <button
-                        class="rent-button"
-                        onclick="viewItem('guitar')"
-                    >
-                        View Item
-                    </button>
-                </div>
-            </div>
-
-            <!-- PRODUCT 4 -->
-
-            <div class="product-card">
-                <img
-                    src="https://placehold.co/400x250?text=PS5"
-                    alt="PlayStation"
-                >
-                <div class="product-info">
-                    <h3>PlayStation 5</h3>
-                    <div class="price">
-                        ₹700 / day
-                    </div>
-                    <div class="distance">
-                        📍 3.8 km away
-                    </div>
-                    <button
-                        class="rent-button"
-                        onclick="viewItem('ps5')"
-                    >
-                        View Item
-                    </button>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- FOOTER -->
-
-    <footer>
-        <h3>LendLocal</h3>
-        <p>
-            Rent locally. Save money. Share resources.
-        </p>
-    </footer>
-
-    <!-- JAVASCRIPT -->
+    <!-- JavaScript -->
 
     <script>
 
@@ -827,97 +813,72 @@
             console.log("Searching for: " + search);
         }
 
-
         function updateCartCount() {
             const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
             document.getElementById("cartCount").textContent = cart.length;
         }
 
-
         function viewItem(itemId) {
             window.location.href = "item-details.html?id=" + itemId;
         }
-
 
         function openCart() {
             window.location.href = "cart.html";
         }
 
-
         updateCartCount();
-    </script>
 
+    </script>
 
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
-        lucide.createIcons();
 
+        lucide.createIcons();
 
         const storedUser = localStorage.getItem("loggedInUser");
         let user = null;
-
 
         if (storedUser && storedUser !== "undefined") {
             user = JSON.parse(storedUser);
         }
 
-
         if (user) {
 
-            const displayName =
-                user.name.length > 8
-                    ? user.name.substring(0, 6) + "..."
-                    : user.name;
-
+            const displayName = user.name.length > 8
+                ? user.name.substring(0, 6) + "..."
+                : user.name;
 
             document.getElementById("userArea").innerHTML = `
                 <div class="profile-container">
 
                     <button class="profile-btn" id="profileBtn">
-
                         <i data-lucide="user-round"></i>
-
                         <span>${displayName}</span>
-
                         <i data-lucide="chevron-down"></i>
-
                     </button>
-
 
                     <div class="profile-dropdown" id="profileDropdown">
 
                         <div class="profile-header">
-
                             <i data-lucide="circle-user-round"></i>
 
                             <div>
                                 <h4>${user.name}</h4>
                                 <p>Welcome back!</p>
                             </div>
-
                         </div>
 
-
                         <hr>
 
+                        <a href="profile.html">My Profile</a>
 
-                        <a href="profile.html">
-                            My Profile
-                        </a>
+                        <a href="my_rentals.html">My Rentals</a>
 
-                        <a href="my_rentals.html">
-                            My Rentals
-                        </a>
-
-                        <a href="my_listings.html">
-                            My Listings
-                        </a>
-
+                        <a href="my_listings.html">My Listings</a>
 
                         <hr>
-
 
                         <a href="#" class="logout" id="logoutBtn">
                             Logout
@@ -928,52 +889,35 @@
                 </div>
             `;
 
-
             lucide.createIcons();
 
+            const profileBtn = document.getElementById("profileBtn");
+            const profileDropdown = document.getElementById("profileDropdown");
 
-            const profileBtn =
-                document.getElementById("profileBtn");
-
-            const profileDropdown =
-                document.getElementById("profileDropdown");
-
-
-            profileBtn.addEventListener("click", function(e) {
-
+            profileBtn.addEventListener("click", function (e) {
                 e.stopPropagation();
 
                 profileDropdown.style.display =
                     profileDropdown.style.display === "block"
                         ? "none"
                         : "block";
-
             });
 
-
-            document.addEventListener("click", function() {
-
+            document.addEventListener("click", function () {
                 profileDropdown.style.display = "none";
-
             });
 
+            document.getElementById("logoutBtn").addEventListener("click", function (e) {
+                e.preventDefault();
 
-            document
-                .getElementById("logoutBtn")
-                .addEventListener("click", function(e) {
-
-                    e.preventDefault();
-
-                    localStorage.removeItem("loggedInUser");
-
-                    window.location.reload();
-
-                });
-
+                localStorage.removeItem("loggedInUser");
+                window.location.reload();
+            });
         }
+
     </script>
 
-</body>
+    </body>
 
 </html>
 index.html
