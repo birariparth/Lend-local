@@ -52,10 +52,12 @@
         .logo {
             display: flex;
             align-items: center;
+            flex-shrink: 0;
+            text-decoration: none;
         }
 
         .logo img {
-            height: 58px;
+            height: 70px;
             width: auto;
             display: block;
             object-fit: contain;
@@ -215,9 +217,9 @@
 
     <nav>
 
-        <div class="logo">
+        <a href="index.html" class="logo">
             <img src="images/logo.jpeg" alt="LendLocal Logo">
-        </div>
+        </a>
 
         <a href="index.html" class="home-link">
             Home
