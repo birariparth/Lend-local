@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Help - LendLocal</title>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+
+        html {
+            scrollbar-gutter: stable;
+            scrollbar-width: none;
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            background: #F3F4F6;
+            color: #1F2937;
+            overflow-x: hidden;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        nav {
+            height: 80px;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .location-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 50px;
+            margin-left: 30px;
+            padding: 0 18px;
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 999px;
+            color: #111827;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav-search {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            max-width: 550px;
+            height: 50px;
+            margin: 0 15px;
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .nav-search input {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            padding: 0 20px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .nav-search button {
+            width: 46px;
+            height: 46px;
+            margin-right: 2px;
+            border: none;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .nav-search button:hover {
+            background: #0891b2;
+        }
+
+        .cart-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cart-container:hover {
+            background: rgba(6, 182, 212, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .cart-icon {
+            width: 24px;
+            height: 24px;
+            color: #111827;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e53935;
+            color: #fff;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            white-space: nowrap;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            padding: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #111827;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .nav-links a:hover {
+            background: #eff6ff;
+            color: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        .sell-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            background: #2563eb;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .sell-btn:hover {
+            background: #1d4ed8;
+        }
+
+        #userArea {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-container {
+            position: relative;
+            margin-left: 10px;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: #fff;
+            color: #111827;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .profile-btn span {
+            display: inline-block;
+            max-width: 60px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .profile-btn:hover {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .profile-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .profile-arrow {
+            width: 16px !important;
+            height: 16px !important;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 58px;
+            right: 0;
+            z-index: 1000;
+            width: 260px;
+            display: none;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px;
+        }
+
+        .profile-header > svg {
+            width: 40px;
+            height: 40px;
+            color: #2563eb;
+        }
+
+        .profile-header h4 {
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+
+        .profile-header p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .profile-dropdown hr {
+            border: none;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .profile-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            text-decoration: none;
+            color: #111827;
+            transition: .2s;
+        }
+
+        .profile-dropdown a:hover {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .profile-dropdown a svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .logout {
+            color: #dc2626 !important;
+        }
+
+        .logout:hover {
+            background: #fef2f2 !important;
+        }
+
+        .help-page {
+            width: 85%;
+            max-width: 1000px;
+            margin: 35px auto 60px;
+        }
+
+        .back {
+            margin-bottom: 28px;
+        }
+
+        .back a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 18px;
+            height: 46px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            color: #1d4ed8;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .06);
+            transition: .2s;
+        }
+
+        .back a:hover {
+            background: #f8fafc;
+            border-color: #d1d5db;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, .08);
+        }
+
+        .back a svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .help-title {
+            margin-bottom: 25px;
+        }
+
+        .help-title h1 {
+            font-size: 30px;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .help-title p {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .help-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .06);
+            overflow: hidden;
+        }
+
+        .help-section {
+            padding: 30px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .help-section:last-child {
+            border-bottom: none;
+        }
+
+        .help-section h2 {
+            font-size: 20px;
+            color: #111827;
+            margin-bottom: 18px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .faq-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 17px;
+            background: #fff;
+            border: none;
+            color: #111827;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .faq-question:hover {
+            background: #f8faff;
+            color: #2563eb;
+        }
+
+        .faq-question svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            transition: .2s;
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 17px 17px;
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question svg {
+            transform: rotate(180deg);
+        }
+
+        .help-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .help-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 18px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            text-decoration: none;
+            color: #111827;
+            transition: .2s;
+        }
+
+        .help-link:hover {
+            border-color: #bfdbfe;
+            background: #f8faff;
+            transform: translateY(-1px);
+        }
+
+        .help-link-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .help-link-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .help-link-text strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .help-link-text span {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .contact-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+        }
+
+        .contact-text h3 {
+            font-size: 17px;
+            color: #111827;
+            margin-bottom: 5px;
+        }
+
+        .contact-text p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 18px;
+            background: #2563eb;
+            color: #fff;
+            border: 1px solid #2563eb;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: .2s;
+        }
+
+        .contact-btn:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer h3 {
+            margin-bottom: 3px;
+        }
+
+        @media (max-width: 1000px) {
+
+            .location-box {
+                margin-left: 15px;
+            }
+
+            .nav-search {
+                max-width: 400px;
+            }
+
+            .nav-links a span,
+            .sell-btn span {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            nav {
+                padding: 0 15px;
+            }
+
+            .logo img {
+                height: 60px;
+            }
+
+            .location-box {
+                display: none;
+            }
+
+            .nav-search {
+                margin-left: 15px;
+                max-width: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .help-page {
+                width: 92%;
+            }
+
+            .help-section {
+                padding: 25px;
+            }
+
+            .help-links {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .contact-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav>
+
+        <a href="index.html" class="logo">
+            <img src="images/logo.jpeg" alt="LendLocal Logo">
+        </a>
+
+        <div class="location-box">
+
+            <i data-lucide="map-pin"></i>
+
+            <span>Pune</span>
+
+            <i data-lucide="chevron-down"></i>
+
+        </div>
+
+        <form
+            class="nav-search"
+            onsubmit="searchItems(); return false;"
+        >
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search items near you..."
+            >
+
+            <button type="submit">
+
+                <i data-lucide="search"></i>
+
+            </button>
+
+        </form>
+
+        <div
+            class="cart-container"
+            onclick="openCart()"
+        >
+
+            <i
+                data-lucide="shopping-cart"
+                class="cart-icon"
+            ></i>
+
+            <span
+                id="cartCount"
+                class="cart-count"
+            >
+                0
+            </span>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="help.html">
+
+                <i data-lucide="circle-help"></i>
+
+                <span>Help</span>
+
+            </a>
+
+            <a href="my_rentals.html">
+
+                <i data-lucide="package"></i>
+
+                <span>My Rentals</span>
+
+            </a>
+
+            <button
+                class="sell-btn"
+                onclick="window.location.href='list_item.html'"
+            >
+
+                <i data-lucide="plus"></i>
+
+                <span>List Item</span>
+
+            </button>
+
+            <span id="userArea">
+
+                <a href="login.html">
+
+                    <i data-lucide="user-round"></i>
+
+                    <span>Login</span>
+
+                </a>
+
+            </span>
+
+        </div>
+
+    </nav>
+
+
+    <main class="help-page">
+
+        <div class="back">
+
+            <a href="index.html">
+
+                <i data-lucide="arrow-left"></i>
+
+                Back to Home
+
+            </a>
+
+        </div>
+
+
+        <div class="help-title">
+
+            <h1>Help & Support</h1>
+
+            <p>
+                Find answers to common questions about LendLocal.
+            </p>
+
+        </div>
+
+
+        <div class="help-card">
+
+            <section class="help-section">
+
+                <h2>Frequently Asked Questions</h2>
+
+
+                <div class="faq-list">
+
+                    <div class="faq-item">
+
+                        <button
+                            class="faq-question"
+                            onclick="toggleFaq(this)"
+                        >
+
+                            <span>
+                                How does LendLocal work?
+                            </span>
+
+                            <i data-lucide="chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            LendLocal helps you find useful items
+                            available for rent from people near
+                            your location. Search for an item,
+                            check its details and rent it when
+                            you find what you need.
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <button
+                            class="faq-question"
+                            onclick="toggleFaq(this)"
+                        >
+
+                            <span>
+                                How do I search for an item?
+                            </span>
+
+                            <i data-lucide="chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            Use the search bar in the navigation
+                            bar and enter the item you are looking
+                            for. LendLocal will show relevant items
+                            available nearby.
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <button
+                            class="faq-question"
+                            onclick="toggleFaq(this)"
+                        >
+
+                            <span>
+                                How can I rent an item?
+                            </span>
+
+                            <i data-lucide="chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            Open an item's details page, review
+                            the rental information and choose the
+                            available rental option to continue.
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <button
+                            class="faq-question"
+                            onclick="toggleFaq(this)"
+                        >
+
+                            <span>
+                                How can I list my item?
+                            </span>
+
+                            <i data-lucide="chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            Click the List Item button in the
+                            navigation bar and provide the required
+                            details about the item you want to
+                            make available for rent.
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <button
+                            class="faq-question"
+                            onclick="toggleFaq(this)"
+                        >
+
+                            <span>
+                                Where can I see my rentals?
+                            </span>
+
+                            <i data-lucide="chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            You can view your rented items by
+                            opening My Rentals from the navigation
+                            bar or from your profile menu.
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <button
+                            class="faq-question"
+                            onclick="toggleFaq(this)"
+                        >
+
+                            <span>
+                                Where can I manage my listings?
+                            </span>
+
+                            <i data-lucide="chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            Open your profile menu and select
+                            My Listings to view and manage the
+                            items you have listed.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="help-section">
+
+                <h2>Quick Links</h2>
+
+
+                <div class="help-links">
+
+                    <a
+                        href="my_rentals.html"
+                        class="help-link"
+                    >
+
+                        <div class="help-link-icon">
+
+                            <i data-lucide="package"></i>
+
+                        </div>
+
+                        <div class="help-link-text">
+
+                            <strong>My Rentals</strong>
+
+                            <span>
+                                View your rented items
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <a
+                        href="my_listings.html"
+                        class="help-link"
+                    >
+
+                        <div class="help-link-icon">
+
+                            <i data-lucide="clipboard-list"></i>
+
+                        </div>
+
+                        <div class="help-link-text">
+
+                            <strong>My Listings</strong>
+
+                            <span>
+                                Manage your listed items
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <a
+                        href="profile.html"
+                        class="help-link"
+                    >
+
+                        <div class="help-link-icon">
+
+                            <i data-lucide="user-round"></i>
+
+                        </div>
+
+                        <div class="help-link-text">
+
+                            <strong>My Profile</strong>
+
+                            <span>
+                                Manage your account
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <a
+                        href="index.html"
+                        class="help-link"
+                    >
+
+                        <div class="help-link-icon">
+
+                            <i data-lucide="search"></i>
+
+                        </div>
+
+                        <div class="help-link-text">
+
+                            <strong>Browse Items</strong>
+
+                            <span>
+                                Find items near you
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <section class="help-section">
+
+                <div class="contact-box">
+
+                    <div class="contact-text">
+
+                        <h3>Still need help?</h3>
+
+                        <p>
+                            If you have a question that isn't
+                            answered here, contact the LendLocal
+                            support team.
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="mailto:support@lendlocal.com"
+                        class="contact-btn"
+                    >
+
+                        <i data-lucide="mail"></i>
+
+                        Contact Support
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+        <h3>LendLocal</h3>
+
+        <p>
+            Rent locally. Save money. Share resources.
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        const storedUser =
+            localStorage.getItem("loggedInUser");
+
+        let user = null;
+
+
+        if (storedUser) {
+
+            try {
+
+                user = JSON.parse(storedUser);
+
+            } catch (error) {
+
+                user = null;
+
+            }
+
+        }
+
+
+        if (!user) {
+
+            window.location.href = "login.html";
+
+        }
+
+
+        if (user) {
+
+            const displayName =
+                user.name && user.name.length > 8
+                    ? user.name.substring(0, 6) + "..."
+                    : user.name;
+
+
+            document.getElementById("userArea").innerHTML = `
+
+                <div class="profile-container">
+
+                    <button
+                        class="profile-btn"
+                        id="profileBtn"
+                    >
+
+                        <i data-lucide="user-round"></i>
+
+                        <span>${displayName}</span>
+
+                        <i
+                            data-lucide="chevron-down"
+                            class="profile-arrow"
+                        ></i>
+
+                    </button>
+
+
+                    <div
+                        class="profile-dropdown"
+                        id="profileDropdown"
+                    >
+
+                        <div class="profile-header">
+
+                            <i data-lucide="circle-user-round"></i>
+
+                            <div>
+
+                                <h4>${user.name}</h4>
+
+                                <p>Welcome back!</p>
+
+                            </div>
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <a href="profile.html">
+
+                            <i data-lucide="user"></i>
+
+                            <span>My Profile</span>
+
+                        </a>
+
+
+                        <a href="my_rentals.html">
+
+                            <i data-lucide="package"></i>
+
+                            <span>My Rentals</span>
+
+                        </a>
+
+
+                        <a href="my_listings.html">
+
+                            <i data-lucide="clipboard-list"></i>
+
+                            <span>My Listings</span>
+
+                        </a>
+
+
+                        <hr>
+
+
+                        <a
+                            href="#"
+                            class="logout"
+                            id="logoutBtn"
+                        >
+
+                            <i data-lucide="log-out"></i>
+
+                            <span>Logout</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            lucide.createIcons();
+
+
+            const profileBtn =
+                document.getElementById("profileBtn");
+
+            const profileDropdown =
+                document.getElementById("profileDropdown");
+
+
+            profileBtn.addEventListener(
+                "click",
+                function (e) {
+
+                    e.stopPropagation();
+
+                    profileDropdown.style.display =
+                        profileDropdown.style.display === "block"
+                            ? "none"
+                            : "block";
+
+                }
+            );
+
+
+            document.addEventListener(
+                "click",
+                function () {
+
+                    profileDropdown.style.display =
+                        "none";
+
+                }
+            );
+
+
+            document
+                .getElementById("logoutBtn")
+                .addEventListener(
+                    "click",
+                    function (e) {
+
+                        e.preventDefault();
+
+                        localStorage.removeItem(
+                            "loggedInUser"
+                        );
+
+                        window.location.href =
+                            "login.html";
+
+                    }
+                );
+
+        }
+
+
+        function updateCartCount() {
+
+            const cart =
+                JSON.parse(
+                    localStorage.getItem("cart")
+                ) || [];
+
+            document.getElementById(
+                "cartCount"
+            ).textContent = cart.length;
+
+        }
+
+
+        function openCart() {
+
+            window.location.href =
+                "cart.html";
+
+        }
+
+
+        function searchItems() {
+
+            const search =
+                document
+                    .getElementById("searchInput")
+                    .value
+                    .trim();
+
+            if (!search) return;
+
+            window.location.href =
+                "index.html?search=" +
+                encodeURIComponent(search);
+
+        }
+
+
+        function toggleFaq(button) {
+
+            const item =
+                button.closest(".faq-item");
+
+            item.classList.toggle("active");
+
+        }
+
+
+        updateCartCount();
+
+        lucide.createIcons();
+
+    </script>
+
+</body>
+
+</html>
