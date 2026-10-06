@@ -520,6 +520,23 @@
             background: #1D4ED8;
         }
 
+        .rent-btn:disabled {
+            background: #9CA3AF;
+            border-color: #9CA3AF;
+            cursor: not-allowed;
+        }
+
+        .return-btn {
+            display: none;
+            background: #FEF2F2;
+            border: 1px solid #DC2626;
+            color: #DC2626;
+        }
+
+        .return-btn:hover {
+            background: #FEE2E2;
+        }
+
         footer {
             background: #222;
             color: white;
@@ -588,7 +605,7 @@
                 <span>My Rentals</span>
             </a>
 
-            <button class="sell-btn">
+            <button class="sell-btn" onclick="window.location.href='list-item.html'">
                 <i data-lucide="plus"></i>
                 <span>List Item</span>
             </button>
@@ -652,7 +669,7 @@
 
                 <div class="info-row">
                     <i data-lucide="circle-check"></i>
-                    <span>Available for rental</span>
+                    <span id="availabilityText">Available for rental</span>
                 </div>
 
                 <div class="info-row">
@@ -676,18 +693,16 @@
 
             <div class="buttons">
 
-                <button
-                    class="cart-btn"
-                    onclick="addToCart()"
-                >
+                <button class="cart-btn" onclick="addToCart()">
                     Add to Cart
                 </button>
 
-                <button
-                    class="rent-btn"
-                    onclick="rentNow()"
-                >
+                <button class="rent-btn" id="rentBtn" onclick="rentNow()">
                     Rent Now
+                </button>
+
+                <button class="return-btn" id="returnBtn" onclick="returnItem()">
+                    Return Item
                 </button>
 
             </div>
@@ -710,6 +725,7 @@
 
 <script>
 
+    // Fake demo items (used when the URL id is camera, drill, guitar or ps5)
     const products = {
 
         camera: {
@@ -755,39 +771,75 @@
     };
 
 
-    const params =
-        new URLSearchParams(window.location.search);
-
-    const productId =
-        params.get("id");
-
-    const product =
-        products[productId];
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get("id");
+    let product = null;
 
 
-    if (product) {
+    async function loadItem() {
+        if (!productId) {
+            document.getElementById("productName").textContent = "No item selected";
+            return;
+        }
 
-        document.getElementById("productImage").src =
-            product.image;
+        // Fake item? Use the hardcoded data, no backend call
+        if (products[productId]) {
+            product = { ...products[productId], isFake: true, status: "active" };
+            renderItem();
+            return;
+        }
 
-        document.getElementById("productName").textContent =
-            product.name;
+        try {
+            const res = await fetch("/items/" + productId);
 
-        document.getElementById("productCategory").textContent =
-            product.category;
+            if (!res.ok) {
+                throw new Error("Item not found");
+            }
 
-        document.getElementById("productPrice").textContent =
-            product.price;
+            product = await res.json();
+            renderItem();
 
-        document.getElementById("productDescription").textContent =
-            product.description;
+        } catch (err) {
+            document.getElementById("productName").textContent = "Item not found";
+        }
+    }
 
-        document.getElementById("productDistance").textContent =
-            product.distance;
 
-        document.getElementById("ownerName").textContent =
-            product.owner;
+    function renderItem() {
+        document.getElementById("productImage").src = product.image;
+        document.getElementById("productName").textContent = product.name;
+        document.getElementById("productCategory").textContent = product.category;
+        document.getElementById("productPrice").textContent = product.price;
+        document.getElementById("productDescription").textContent = product.description;
+        document.getElementById("productDistance").textContent = product.distance || "Pune";
+        document.getElementById("ownerName").textContent = product.owner;
 
+        const availabilityText = document.getElementById("availabilityText");
+        const rentBtn = document.getElementById("rentBtn");
+        const returnBtn = document.getElementById("returnBtn");
+
+        const isOwner = user && Number(product.owner_id) === Number(user.id);
+        const isRenter = user && product.renter && user.name === product.renter;
+
+        returnBtn.style.display = "none";
+
+        if (product.status === "rented") {
+            availabilityText.textContent = "Currently rented by " + product.renter;
+            rentBtn.disabled = true;
+            rentBtn.textContent = "Rented";
+
+            if (isRenter) {
+                returnBtn.style.display = "block";
+            }
+        } else if (isOwner) {
+            availabilityText.textContent = "Available for rental";
+            rentBtn.disabled = true;
+            rentBtn.textContent = "This is your item";
+        } else {
+            availabilityText.textContent = "Available for rental";
+            rentBtn.disabled = false;
+            rentBtn.textContent = "Rent Now";
+        }
     }
 
 
@@ -803,56 +855,77 @@
 
 
     function addToCart() {
+        if (!product) return;
 
-        let cart =
-            JSON.parse(localStorage.getItem("cart")) || [];
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-
-        const exists =
-            cart.some(item => item.id === productId);
-
+        const exists = cart.some(item => item.id === productId);
 
         if (exists) {
-
             alert("This item is already in your cart.");
-
             return;
-
         }
 
-
         cart.push({
-
             id: productId,
-
             name: product.name,
-
             price: product.price
-
         });
 
-
-        localStorage.setItem(
-            "cart",
-            JSON.stringify(cart)
-        );
-
+        localStorage.setItem("cart", JSON.stringify(cart));
 
         updateCartCount();
 
         alert(product.name + " added to cart.");
-
     }
 
 
-    function rentNow() {
+    async function rentNow() {
+        if (product && product.isFake) {
+            alert("Rental booking for " + product.name + " will be available soon.");
+            return;
+        }
 
-        alert(
-            "Rental booking for " +
-            product.name +
-            " will be available soon."
-        );
+        if (!user) {
+            alert("Please log in to rent this item.");
+            window.location.href = "login.html";
+            return;
+        }
 
+        try {
+            const res = await fetch("/items/" + productId + "/rent", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ renter: user.name })
+            });
+
+            const data = await res.json();
+
+            alert(data.message);
+
+            loadItem();
+
+        } catch (err) {
+            alert("Something went wrong. Please try again.");
+        }
+    }
+
+
+    async function returnItem() {
+        try {
+            const res = await fetch("/items/" + productId + "/return", {
+                method: "POST"
+            });
+
+            const data = await res.json();
+
+            alert(data.message);
+
+            loadItem();
+
+        } catch (err) {
+            alert("Something went wrong. Please try again.");
+        }
     }
 
 
@@ -1066,6 +1139,8 @@
     updateCartCount();
 
     lucide.createIcons();
+
+    loadItem();
 
 </script>
 

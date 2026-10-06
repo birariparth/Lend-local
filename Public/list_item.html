@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List an Item - LendLocal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F3F4F6;
+            color: #1F2937;
+        }
+
+        nav {
+            background: #FFFFFF;
+            height: 80px;
+            padding: 0 30px;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,.05);
+        }
+
+        nav img {
+            height: 70px;
+            width: auto;
+            display: block;
+        }
+
+        .back {
+            width: 90%;
+            max-width: 650px;
+            margin: 30px auto 15px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #2563EB;
+            font-weight: 500;
+        }
+
+        .form-card {
+            width: 90%;
+            max-width: 650px;
+            margin: 0 auto 50px;
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .form-card h1 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .form-card p.sub {
+            color: #6B7280;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #D1D5DB;
+            border-radius: 10px;
+            font-size: 15px;
+            margin-bottom: 18px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2563EB;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1D4ED8;
+        }
+
+        button:disabled {
+            background: #9CA3AF;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .error { color: #DC2626; }
+        .success { color: #16A34A; }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">
+            <img src="images/logo.jpeg" alt="LendLocal Logo">
+        </a>
+    </nav>
+
+    <div class="back">
+        <a href="index.html">&larr; Back to home</a>
+    </div>
+
+    <main class="form-card">
+
+        <h1>List an Item</h1>
+        <p class="sub">Add something you want to rent out to people nearby.</p>
+
+        <label for="name">Item name</label>
+        <input type="text" id="name" placeholder="e.g. Canon DSLR Camera">
+
+        <label for="category">Category</label>
+        <select id="category">
+            <option value="Cameras">Cameras</option>
+            <option value="Gaming">Gaming</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Sports">Sports</option>
+            <option value="Tools">Tools</option>
+            <option value="Instruments">Instruments</option>
+        </select>
+
+        <label for="price">Price per day (₹)</label>
+        <input type="number" id="price" min="0" placeholder="e.g. 500">
+
+        <label for="description">Description</label>
+        <textarea id="description" placeholder="Describe the item and its condition"></textarea>
+
+        <label for="image">Image URL (optional)</label>
+        <input type="text" id="image" placeholder="https://...">
+
+        <button id="submitBtn" onclick="submitItem()">List Item</button>
+
+        <div id="message"></div>
+
+    </main>
+
+<script>
+
+    const storedUser = localStorage.getItem("loggedInUser");
+    let user = null;
+
+    if (storedUser && storedUser !== "undefined") {
+        try {
+            user = JSON.parse(storedUser);
+        } catch (e) {
+            user = null;
+        }
+    }
+
+    if (!user) {
+        alert("Please log in to list an item.");
+        window.location.href = "login.html";
+    }
+
+
+    function showMessage(text, type) {
+        const box = document.getElementById("message");
+        box.textContent = text;
+        box.className = type;
+    }
+
+
+    async function submitItem() {
+        const name = document.getElementById("name").value.trim();
+        const category = document.getElementById("category").value;
+        const price = document.getElementById("price").value;
+        const description = document.getElementById("description").value.trim();
+        const image = document.getElementById("image").value.trim();
+
+        if (!name) {
+            showMessage("Please enter an item name.", "error");
+            return;
+        }
+
+        if (price === "" || Number(price) < 0) {
+            showMessage("Please enter a valid price.", "error");
+            return;
+        }
+
+        const btn = document.getElementById("submitBtn");
+        btn.disabled = true;
+
+        try {
+            const res = await fetch("/items", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: name,
+                    owner: user.name,
+                    owner_id: user.id,
+                    category: category,
+                    price: Number(price),
+                    description: description,
+                    image: image
+                })
+            });
+
+            if (!res.ok) {
+                throw new Error("Request failed");
+            }
+
+            showMessage("Item listed! Redirecting...", "success");
+
+            setTimeout(() => {
+                window.location.href = "my_listings.html";
+            }, 800);
+
+        } catch (err) {
+            showMessage("Could not list item. Please try again.", "error");
+            btn.disabled = false;
+        }
+    }
+
+</script>
+
+</body>
+</html>

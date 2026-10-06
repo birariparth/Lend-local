@@ -475,6 +475,7 @@
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
             transition: 0.25s;
+            cursor: pointer;
         }
 
         .product-card:hover {
@@ -482,10 +483,35 @@
             box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
         }
 
+        .card-image-box {
+            position: relative;
+        }
+
         .product-card img {
             width: 100%;
             height: 180px;
             object-fit: cover;
+            display: block;
+            background: #e5e7eb;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .badge-rented {
+            background: #dc2626;
+        }
+
+        .badge-available {
+            background: #16a34a;
         }
 
         .product-info {
@@ -520,6 +546,11 @@
 
         .rent-button:hover {
             background: #0891b2;
+        }
+
+        .rent-button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
         }
 
         footer {
@@ -602,7 +633,7 @@
                 <span>My Rentals</span>
             </a>
 
-            <button class="sell-btn">
+            <button class="sell-btn" onclick="window.location.href='list-item.html'">
                 <i data-lucide="plus"></i>
                 <span>List Item</span>
             </button>
@@ -682,7 +713,7 @@
 
         <h2 class="section-title">Available Near You</h2>
 
-        <!-- PRODUCTS WILL BE LOADED FROM MYSQL -->
+        <!-- PRODUCTS ARE LOADED FROM MYSQL -->
         <div class="products" id="productsContainer"></div>
 
     </div>
@@ -774,7 +805,7 @@
 
                     price: Number(item.price),
 
-                    image_url: item.image_url,
+                    image_url: item.image,
 
                     category: item.category
 
@@ -840,7 +871,21 @@
                 container.innerHTML = "";
 
 
+                if (items.length === 0) {
+
+                    container.innerHTML =
+                        "<p>No items listed yet. Be the first to list one!</p>";
+
+                    return;
+
+                }
+
+
                 items.forEach(item => {
+
+                    const isRented =
+                        item.status === "rented";
+
 
                     const card =
                         document.createElement("div");
@@ -850,12 +895,31 @@
                         "product-card";
 
 
+                    // Clicking the card opens the details page
+
+                    card.addEventListener("click", function () {
+
+                        window.location.href =
+                            "item-details.html?id=" + item.id;
+
+                    });
+
+
                     card.innerHTML = `
 
-                        <img
-                            src="${item.image_url}"
-                            alt="${item.name}"
-                        >
+                        <div class="card-image-box">
+
+                            <span class="badge ${isRented ? "badge-rented" : "badge-available"}">
+                                ${isRented ? "Rented" : "Available"}
+                            </span>
+
+                            <img
+                                src="${item.image}"
+                                alt="${item.name}"
+                                onerror="this.src='https://placehold.co/600x430?text=Item'"
+                            >
+
+                        </div>
 
                         <div class="product-info">
 
@@ -873,9 +937,10 @@
 
                             <button
                                 class="rent-button"
-                                onclick="addToCart(${item.id})"
+                                ${isRented ? "disabled" : ""}
+                                onclick="event.stopPropagation(); addToCart(${item.id})"
                             >
-                                Add to Cart
+                                ${isRented ? "Currently Rented" : "Add to Cart"}
                             </button>
 
                         </div>

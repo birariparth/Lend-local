@@ -860,28 +860,50 @@
 
 
             async function loadListings() {
-                try {
-                    const response = await fetch("YOUR_BACKEND_LISTINGS_URL");
+            const storedUser = localStorage.getItem("loggedInUser");
 
-                    if (!response.ok) {
-                        throw new Error("Failed to load listings");
-                    }
-
-                    listings = await response.json();
-
-                    showListings();
-                    updateStats();
-
-                } catch (error) {
-                    console.log("Could not load listings");
-
-                    listings = [];
-
-                    showListings();
-                    updateStats();
-                }
+            if (!storedUser || storedUser === "undefined") {
+            window.location.href = "login.html";
+            return;
             }
 
+            const user = JSON.parse(storedUser);
+
+            try {
+            const response = await fetch("/items/mine/" + user.id);
+
+            if (!response.ok) {
+            throw new Error("Failed to load listings");
+            }
+
+            const items = await response.json();
+
+            listings = items.map(item => ({
+            id: item.id,
+            title: item.name,
+            image: item.image,
+            price: item.price,
+            category: item.category,
+            status: item.status,
+            views: 0,
+            wishlist: 0,
+            requests: 0,
+            earnings: 0,
+            rating: 0
+            }));
+
+        showListings();
+        updateStats();
+
+        } catch (error) {
+        console.log("Could not load listings", error);
+
+        listings = [];
+
+        showListings();
+        updateStats();
+    }
+}
 
             function showListings() {
                 const search = searchInput.value.toLowerCase().trim();
@@ -1033,7 +1055,7 @@
             searchInput.addEventListener("input", showListings);
 
 
-            listingsContainer.addEventListener("click", function(e) {
+            listingsContainer.addEventListener("click", async function(e) {
 
                 const editButton = e.target.closest(".edit-btn");
                 const analyticsButton = e.target.closest(".analytics-btn");
@@ -1062,29 +1084,37 @@
                     );
 
                     if (confirmed) {
+                    try {
+                    const res = await fetch("/items/" + id, { method: "DELETE" });
 
-                        listings = listings.filter(listing => {
-                            return String(listing.id) !== String(id);
-                        });
+                    if (!res.ok) {
+                    throw new Error("Delete failed");
+                    }
 
-                        updateStats();
-                        showListings();
+                    listings = listings.filter(listing => {
+                    return String(listing.id) !== String(id);
+                    });
 
-                        showToast("Listing deleted successfully.");
+                    updateStats();
+                    showListings();
+
+                    showToast("Listing deleted successfully.");
+                    } catch (err) {
+                    showToast("Could not delete listing.");
+                    }
                     }
                 }
-
             });
 
 
             const addListingButton =
-                document.querySelector(".add-listing-btn");
+            document.querySelector(".add-listing-btn");
 
             if (addListingButton) {
-                addListingButton.addEventListener("click", function() {
-                    showToast("Opening Add Listing page...");
-                });
-            }
+    addListingButton.addEventListener("click", function() {
+        window.location.href = "list-item.html";
+    });
+}
 
 
             function scrollToTop() {
