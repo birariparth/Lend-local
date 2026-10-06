@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Listings - Seller Dashboard</title>
 
-    <!-- Lucide Icons CDN -->
+    <title>My Listings - LendLocal</title>
+
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
@@ -27,175 +28,411 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: Arial, sans-serif;
         }
 
-        body {
-            background-color: #F9FAFB;
-            color: #1F2937;
-            padding-bottom: 60px;
+        nav {
+            height: 80px;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .location-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 50px;
+            margin-left: 30px;
+            padding: 0 18px;
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 999px;
+            color: #111827;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .location-box svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .location-box svg:last-child {
+            width: 17px;
+            height: 17px;
+        }
+
+        .nav-search {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            max-width: 550px;
+            height: 50px;
+            margin: 0 15px;
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .nav-search input {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            padding: 0 20px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .nav-search button {
+            width: 46px;
+            height: 46px;
+            margin-right: 2px;
+            border: none;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .nav-search button:hover {
+            background: #0891b2;
+        }
+
+        .nav-search button svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .cart-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cart-container:hover {
+            background: rgba(6, 182, 212, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .cart-icon {
+            width: 24px;
+            height: 24px;
+            color: #111827;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e53935;
+            color: #fff;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            white-space: nowrap;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            padding: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #111827;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .nav-links a:hover {
+            background: #eff6ff;
+            color: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        .sell-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            background: #2563eb;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .sell-btn:hover {
+            background: #1d4ed8;
+        }
+
+        #userArea {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-container {
+            position: relative;
+            margin-left: 10px;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: #fff;
+            color: #111827;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .profile-btn span {
+            display: inline-block;
+            max-width: 60px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .profile-btn:hover {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .profile-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 58px;
+            right: 0;
+            z-index: 1000;
+            width: 260px;
+            display: none;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px;
+        }
+
+        .profile-header svg {
+            width: 42px;
+            height: 42px;
+            color: #2563eb;
+        }
+
+        .profile-header h4 {
+            margin-bottom: 3px;
+            font-size: 16px;
+        }
+
+        .profile-header p {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .profile-dropdown hr {
+            border: none;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .profile-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            text-decoration: none;
+            color: #111827;
+            transition: 0.2s;
+        }
+
+        .profile-dropdown a:hover {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .logout {
+            color: #dc2626 !important;
+        }
+
+        .logout:hover {
+            background: #fef2f2 !important;
         }
 
         .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
         }
 
-        .section-title {
-            font-size: 22px;
-            font-weight: 700;
-            color: #111827;
-            margin-bottom: 15px;
-        }
-
-        /* ===========================
-           DASHBOARD HEADER
-           =========================== */
-        .dashboard-header {
+        .page-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin: 40px 0 30px;
-            background: white;
-            padding: 25px 30px;
-            border-radius: 16px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            border: 1px solid #E5E7EB;
+            padding: 45px 0 25px;
         }
 
-        .dashboard-header h1 {
-            font-size: 28px;
-            margin-bottom: 6px;
-            color: #111827;
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
         }
 
-        .dashboard-header p {
-            font-size: 15px;
-            color: #6B7280;
+        .page-header p {
+            color: #6b7280;
+            font-size: 16px;
         }
 
         .add-listing-btn {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 12px 20px;
-            background: #2563EB;
-            color: white;
+            padding: 11px 20px;
             border: none;
-            border-radius: 12px;
-            cursor: pointer;
+            border-radius: 50px;
+            background: #2563eb;
+            color: #fff;
             font-size: 15px;
             font-weight: 600;
-            transition: 0.2s ease;
+            cursor: pointer;
+            transition: 0.2s;
         }
 
         .add-listing-btn:hover {
-            background: #1D4ED8;
-            transform: translateY(-2px);
+            background: #1d4ed8;
         }
 
-        /* ===========================
-           STATISTICS CARDS
-           =========================== */
         .dashboard-stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 20px;
-            margin-bottom: 40px;
+            margin-bottom: 35px;
         }
 
-        .dashboard-stats .stat-card {
-            background: white;
-            padding: 24px;
-            border-radius: 16px;
-            text-align: left;
-            border: 1px solid #E5E7EB;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-            transition: 0.25s ease;
+        .stat-card {
+            background: #fff;
+            padding: 22px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: 0.25s;
         }
 
-        .dashboard-stats .stat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(37,99,235,0.1);
-            border-color: #BFDBFE;
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
         }
 
-        .dashboard-stats svg {
-            width: 32px;
-            height: 32px;
-            color: #2563EB;
+        .stat-card svg {
+            width: 25px;
+            height: 25px;
+            color: #2563eb;
             margin-bottom: 12px;
         }
 
-        .dashboard-stats h2 {
-            font-size: 30px;
-            color: #111827;
-            margin-bottom: 4px;
+        .stat-card h2 {
+            font-size: 28px;
+            margin-bottom: 5px;
         }
 
-        .dashboard-stats span {
-            color: #6B7280;
+        .stat-card span {
+            color: #6b7280;
             font-size: 14px;
-            font-weight: 500;
         }
-
-        .stat-growth {
-            font-size: 12px;
-            color: #16A34A;
-            font-weight: 600;
-            margin-top: 8px;
-            background: #DCFCE7;
-            display: inline-block;
-            padding: 3px 8px;
-            border-radius: 20px;
-        }
-
-        /* ===========================
-        SEARCH & FILTERS
-        =========================== */
 
         .listing-search {
-            width: 100%;
             display: grid;
             grid-template-columns: 1fr 200px 200px;
             gap: 15px;
-            margin-bottom: 35px;
-            align-items: center;
+            margin-bottom: 30px;
         }
 
-
-        /* SEARCH BOX */
-
         .listing-search-box {
-            height: 46px;
+            height: 48px;
             display: flex;
             align-items: center;
-            background: white;
-            border: 1px solid #D1D5DB;
-            border-radius: 12px;
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
             overflow: hidden;
-            transition: 0.2s ease;
         }
 
         .listing-search-box:focus-within {
-            border-color: #2563EB;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+            border-color: #2563eb;
         }
 
         .search-icon {
             width: 45px;
-            height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #6B7280;
-            flex-shrink: 0;
-        }
-
-        .search-icon svg {
-            width: 19px;
-            height: 19px;
+            color: #6b7280;
         }
 
         .listing-search-box input {
@@ -203,48 +440,26 @@
             height: 100%;
             border: none;
             outline: none;
-            box-shadow: none;
-            padding: 0 15px 0 0;
+            padding-right: 15px;
             font-size: 15px;
-            color: #111827;
-            background: transparent;
         }
-
-        .listing-search-box input::placeholder {
-            color: #9CA3AF;
-        }
-
-
-        /* CUSTOM DROPDOWN */
 
         .custom-select {
             position: relative;
-            width: 200px;
         }
 
         .select-button {
             width: 100%;
-            height: 46px;
+            height: 48px;
             padding: 0 14px;
-            border: 1px solid #D1D5DB;
-            border-radius: 12px;
-            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: #fff;
             color: #111827;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 15px;
             cursor: pointer;
-            transition: 0.2s ease;
-        }
-
-        .select-button:hover {
-            border-color: #9CA3AF;
-        }
-
-        .custom-select.open .select-button {
-            border-color: #2563EB;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
 
         .select-button-left {
@@ -255,102 +470,45 @@
 
         .select-button-left svg {
             width: 18px;
-            height: 18px;
-            color: #2563EB;
+            color: #2563eb;
         }
-
-        .select-button .arrow {
-            width: 17px;
-            height: 17px;
-            color: #6B7280;
-            transition: transform 0.2s ease;
-        }
-
-        .custom-select.open .arrow {
-            transform: rotate(180deg);
-        }
-
-
-        /* DROPDOWN MENU */
 
         .select-menu {
             position: absolute;
-            top: calc(100% + 8px);
+            top: 55px;
             left: 0;
             width: 100%;
-            min-width: 200px;
-            background: white;
-            border: 1px solid #E5E7EB;
-            border-radius: 12px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
             padding: 6px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
-
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-5px);
-
-            transition: 0.2s ease;
-
-            z-index: 1000;
+            display: none;
+            z-index: 100;
         }
 
         .custom-select.open .select-menu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
+            display: block;
         }
 
-
-        /* OPTIONS */
-
         .select-option {
-            width: 100%;
-            min-height: 42px;
-            padding: 9px 10px;
-            border-radius: 8px;
-
             display: flex;
             align-items: center;
             gap: 10px;
-
-            font-size: 14px;
-            color: #374151;
-
+            padding: 10px;
+            border-radius: 7px;
             cursor: pointer;
-            transition: 0.15s ease;
+            font-size: 14px;
         }
 
-        .select-option > svg:first-child {
-            width: 17px;
-            height: 17px;
-            color: #6B7280;
-            flex-shrink: 0;
-        }
-
-        .select-option:hover {
-            background: #EFF6FF;
-            color: #2563EB;
-        }
-
-        .select-option:hover > svg:first-child {
-            color: #2563EB;
-        }
-
+        .select-option:hover,
         .select-option.active {
-            background: #EFF6FF;
-            color: #2563EB;
-            font-weight: 600;
-        }
-
-        .select-option.active > svg:first-child {
-            color: #2563EB;
+            background: #eff6ff;
+            color: #2563eb;
         }
 
         .select-option .check {
-            width: 16px;
-            height: 16px;
             margin-left: auto;
-            color: #2563EB;
             display: none;
         }
 
@@ -358,113 +516,107 @@
             display: block;
         }
 
-        /* ===========================
-           PRODUCT CARDS
-           =========================== */
+        .section-title {
+            margin: 35px 0 20px;
+        }
+
         .products {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 25px;
-            margin-top: 20px;
-            margin-bottom: 60px;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-bottom: 80px;
         }
 
         .product-card {
-            background: white;
-            border-radius: 16px;
             overflow: hidden;
-            border: 1px solid #E5E7EB;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            transition: 0.25s ease;
-            display: flex;
-            flex-direction: column;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: 0.25s;
         }
 
         .product-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
         }
 
         .card-image-box {
             position: relative;
-            height: 190px;
-            overflow: hidden;
         }
 
         .product-card img {
             width: 100%;
-            height: 100%;
+            height: 180px;
             object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .product-card:hover img {
-            transform: scale(1.04);
         }
 
         .status {
             position: absolute;
             top: 12px;
             left: 12px;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            color: white;
             z-index: 2;
+            padding: 6px 12px;
+            border-radius: 50px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
         }
 
-        .active { background: #16A34A; }
-        .rented { background: #DC2626; }
-        .pending { background: #D97706; }
+        .active {
+            background: #16a34a;
+        }
+
+        .rented {
+            background: #dc2626;
+        }
+
+        .pending {
+            background: #d97706;
+        }
 
         .product-info {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
+            padding: 15px;
         }
 
         .card-header-row {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            gap: 10px;
             margin-bottom: 8px;
         }
 
         .product-info h3 {
             font-size: 18px;
-            color: #111827;
         }
 
         .rating {
-            font-size: 14px;
-            font-weight: bold;
-            color: #374151;
+            font-size: 13px;
+            white-space: nowrap;
         }
 
         .price {
-            font-size: 20px;
+            margin-bottom: 12px;
+            color: #0891b2;
             font-weight: bold;
-            color: #2563EB;
-            margin-bottom: 15px;
+            font-size: 18px;
         }
 
         .price small {
-            font-size: 13px;
-            color: #6B7280;
+            color: #777;
             font-weight: normal;
+            font-size: 13px;
         }
 
         .card-details-list {
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            font-size: 13px;
-            color: #6B7280;
-            margin-bottom: 20px;
-            border-top: 1px solid #F3F4F6;
+            gap: 7px;
             padding-top: 10px;
+            margin-bottom: 15px;
+            border-top: 1px solid #f3f4f6;
+            color: #777;
+            font-size: 13px;
         }
 
         .card-details-list span {
@@ -475,121 +627,151 @@
 
         .card-details-list svg {
             width: 15px;
-            height: 15px;
-            color: #2563EB;
+            color: #2563eb;
         }
 
-        /* ===========================
-           BUTTONS
-           =========================== */
         .listing-buttons {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-top: auto;
+            gap: 7px;
         }
 
         .edit-btn,
         .analytics-btn,
         .delete-btn {
-            padding: 9px;
+            padding: 9px 5px;
             border: none;
-            border-radius: 8px;
+            border-radius: 7px;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 5px;
-            transition: 0.2s ease;
+            gap: 4px;
         }
 
         .edit-btn {
-            background: #2563EB;
+            background: #2563eb;
             color: white;
         }
 
-        .edit-btn:hover { background: #1D4ED8; }
-
-        .analytics-btn {
-            background: #EFF6FF;
-            color: #2563EB;
+        .edit-btn:hover {
+            background: #1d4ed8;
         }
 
-        .analytics-btn:hover { background: #DBEAFE; }
+        .analytics-btn {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .analytics-btn:hover {
+            background: #dbeafe;
+        }
 
         .delete-btn {
-            background: #FEF2F2;
-            color: #DC2626;
+            background: #fef2f2;
+            color: #dc2626;
         }
 
         .delete-btn:hover {
-            background: #DC2626;
+            background: #dc2626;
             color: white;
         }
 
-        /* ===========================
-           EMPTY STATE
-           =========================== */
         .empty-state {
             text-align: center;
-            padding: 50px 20px;
-            background: white;
-            border-radius: 16px;
-            border: 1px dashed #D1D5DB;
-            margin-bottom: 50px;
+            padding: 55px 20px;
+            margin-bottom: 80px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
         }
 
         .empty-icon {
             width: 48px;
             height: 48px;
-            color: #9CA3AF;
-            margin-bottom: 10px;
+            color: #9ca3af;
+            margin-bottom: 12px;
         }
 
         .empty-state h3 {
-            font-size: 18px;
-            color: #111827;
-            margin-bottom: 4px;
+            font-size: 20px;
+            margin-bottom: 6px;
         }
 
         .empty-state p {
-            color: #6B7280;
+            color: #6b7280;
             font-size: 14px;
         }
 
-        /* ===========================
-           TOAST NOTIFICATION
-           =========================== */
-        .toast {
-            position: fixed;
-            bottom: -60px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #111827;
-            color: white;
-            padding: 12px 24px;
-            border-radius: 30px;
-            font-size: 14px;
-            font-weight: 500;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            transition: bottom 0.3s ease;
-            z-index: 1000;
+        footer {
+            padding: 25px;
+            background: #222;
+            color: #fff;
+            text-align: center;
         }
 
-        .toast.show {
-            bottom: 30px;
+        @media (max-width: 1000px) {
+
+            .location-box {
+                margin-left: 15px;
+            }
+
+            .nav-search {
+                max-width: 400px;
+            }
+
+            .nav-links a span,
+            .sell-btn span {
+                display: none;
+            }
+
+            .dashboard-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .listing-search {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .listing-search-box {
+                grid-column: 1 / -1;
+            }
+
         }
 
-        /* ===========================
-           RESPONSIVE DESIGN
-           =========================== */
-        @media (max-width: 850px) {
+        @media (max-width: 700px) {
 
-            .dashboard-header {
-                flex-direction: column;
+            nav {
+                padding: 0 15px;
+            }
+
+            .logo img {
+                height: 60px;
+            }
+
+            .location-box {
+                display: none;
+            }
+
+            .nav-search {
+                margin-left: 15px;
+                max-width: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .page-header {
                 align-items: flex-start;
+                flex-direction: column;
                 gap: 15px;
             }
 
@@ -597,225 +779,513 @@
                 grid-template-columns: 1fr;
             }
 
-            .custom-select {
-                width: 100%;
+            .listing-search-box {
+                grid-column: auto;
             }
 
-            .select-menu {
-                width: 100%;
-            }
         }
-        </style>
+
+        @media (max-width: 600px) {
+
+            .nav-search {
+                display: none;
+            }
+
+            .cart-container {
+                margin-left: auto;
+            }
+
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
 </head>
+
 <body>
 
-    <main class="container">
+<nav>
 
-        <!-- PAGE HEADER -->
-        <section class="dashboard-header">
-            <div class="header-text">
-                <h1>Seller Dashboard</h1>
-                <p>Manage, track, and edit your active rental listings from one place.</p>
-            </div>
-            <button class="add-listing-btn">
-                <i data-lucide="plus"></i>
-                <span>Add New Listing</span>
-            </button>
-        </section>
+    <a href="index.html" class="logo">
+        <img src="images/logo.jpeg" alt="LendLocal Logo">
+    </a>
 
-        <!-- DASHBOARD STATS -->
-        <section class="dashboard-stats">
-            <div class="stat-card">
-                <i data-lucide="package"></i>
-                <h2 id="totalListings">0</h2>
-                <span>Total Listings</span>
-                <p class="stat-growth" id="listingGrowth" style="display: none;"></p>
-            </div>
+    <div class="location-box">
+        <i data-lucide="map-pin"></i>
+        <span>Pune</span>
+        <i data-lucide="chevron-down"></i>
+    </div>
 
-            <div class="stat-card">
-                <i data-lucide="eye"></i>
-                <h2 id="totalViews">0</h2>
-                <span>Total Views</span>
-                <p class="stat-growth" id="viewsGrowth" style="display: none;"></p>
-            </div>
+    <form class="nav-search" onsubmit="searchItems(); return false;">
 
-            <div class="stat-card">
-                <i data-lucide="indian-rupee"></i>
-                <h2 id="totalEarnings">₹0</h2>
-                <span>Earnings</span>
-                <p class="stat-growth" id="earningsGrowth" style="display: none;"></p>
-            </div>
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search items near you..."
+        >
 
-            <div class="stat-card">
-                <i data-lucide="clipboard-list"></i>
-                <h2 id="totalRequests">0</h2>
-                <span>Rental Requests</span>
-                <p class="stat-growth" id="requestsGrowth" style="display: none;"></p>
-            </div>
+        <button type="submit">
+            <i data-lucide="search"></i>
+        </button>
 
-        </section>
+    </form>
 
-        <!-- SEARCH & FILTERS -->
-        <section class="listing-search">
+    <div class="cart-container" onclick="openCart()">
 
-            <div class="listing-search-box">
+        <i
+            data-lucide="shopping-cart"
+            class="cart-icon"
+        ></i>
 
-                <span class="search-icon">
-                    <i data-lucide="search"></i>
-                </span>
+        <span
+            id="cartCount"
+            class="cart-count"
+        >0</span>
 
-                <input
-                    type="text"
-                    id="listingSearchInput"
-                    placeholder="Search your listings by title..."
-                >
+    </div>
 
-            </div>
+    <div class="nav-links">
 
+        <a href="help.html">
+            <i data-lucide="circle-help"></i>
+            <span>Help</span>
+        </a>
 
-            <div class="custom-select" id="categoryDropdown">
+        <a href="my_rentals.html">
+            <i data-lucide="package"></i>
+            <span>My Rentals</span>
+        </a>
 
-                <button class="select-button">
+        <button
+            class="sell-btn"
+            onclick="window.location.href='add_listing.html'"
+        >
+            <i data-lucide="plus"></i>
+            <span>List Item</span>
+        </button>
 
-                    <span class="select-button-left">
-                        <i data-lucide="layers"></i>
-                        <span class="selected-text">All Categories</span>
-                    </span>
+        <span id="userArea">
 
-                    <i data-lucide="chevron-down" class="arrow"></i>
+            <a href="login.html">
+                <i data-lucide="user-round"></i>
+                <span>Login</span>
+            </a>
 
-                </button>
+        </span>
+
+    </div>
+
+</nav>
 
 
-                <div class="select-menu">
+<div class="container">
 
-                    <div class="select-option active" data-value="all categories">
-                        <i data-lucide="layers"></i>
-                        <span>All Categories</span>
-                        <i data-lucide="check" class="check"></i>
-                    </div>
+    <section class="page-header">
 
-                    <div class="select-option" data-value="cameras">
-                        <i data-lucide="camera"></i>
-                        <span>Cameras</span>
-                        <i data-lucide="check" class="check"></i>
-                    </div>
+        <div>
 
-                    <div class="select-option" data-value="gaming">
-                        <i data-lucide="gamepad-2"></i>
-                        <span>Gaming</span>
-                        <i data-lucide="check" class="check"></i>
-                    </div>
+            <h1>My Listings</h1>
 
-                    <div class="select-option" data-value="furniture">
-                        <i data-lucide="armchair"></i>
-                        <span>Furniture</span>
-                        <i data-lucide="check" class="check"></i>
-                    </div>
+            <p>
+                Manage, track, and edit your rental listings.
+            </p>
 
-                    <div class="select-option" data-value="sports">
-                        <i data-lucide="dumbbell"></i>
-                        <span>Sports</span>
-                        <i data-lucide="check" class="check"></i>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="custom-select" id="statusDropdown">
-
-                <button class="select-button">
-
-                    <span class="select-button-left">
-                        <i data-lucide="circle-dot"></i>
-                        <span class="selected-text">All Status</span>
-                    </span>
-
-                    <i data-lucide="chevron-down" class="arrow"></i>
-
-                </button>
-
-
-                <div class="select-menu">
-
-                    <div class="select-option active" data-value="all status">
-                        <i data-lucide="list-filter"></i>
-                        <span>All Status</span>
-                        <i data-lucide="check" class="check"></i>
-                    </div>
-
-                    <div class="select-option" data-value="active">
-                        <i data-lucide="circle-check"></i>
-                        <span>Active</span>
-                        <i data-lucide="check" class="check"></i>
-                    </div>
-
-                    <div class="select-option" data-value="rented">
-                        <i data-lucide="key-round"></i>
-                        <span>Rented</span>
-                        <i data-lucide="check" class="check"></i>
-                    </div>
-
-                    <div class="select-option" data-value="pending">
-                        <i data-lucide="clock-3"></i>
-                        <span>Pending</span>
-                        <i data-lucide="check" class="check"></i>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-        <!-- MY LISTINGS -->
-        <h2 class="section-title">Your Listings</h2>
-
-        <div class="products" id="listingsContainer"></div>
-
-        <!-- EMPTY STATE -->
-        <div class="empty-state" id="emptyState">
-            <i data-lucide="package" class="empty-icon"></i>
-            <h3>No Listings Yet</h3>
-            <p>You haven't added any listings yet.</p>
         </div>
 
-    </main>
+        <button
+            class="add-listing-btn"
+            onclick="window.location.href='add_listing.html'"
+        >
 
-    <!-- JAVASCRIPT -->
-        <script>
-            const searchInput = document.getElementById("listingSearchInput");
-            const categoryDropdown = document.getElementById("categoryDropdown");
-            const statusDropdown = document.getElementById("statusDropdown");
+            <i data-lucide="plus"></i>
 
-            const listingsContainer = document.getElementById("listingsContainer");
-            const emptyState = document.getElementById("emptyState");
+            Add New Listing
 
-            const totalListings = document.getElementById("totalListings");
-            const totalViews = document.getElementById("totalViews");
-            const totalEarnings = document.getElementById("totalEarnings");
-            const totalRequests = document.getElementById("totalRequests");
+        </button>
 
-            let selectedCategory = "all categories";
-            let selectedStatus = "all status";
-            let listings = [];
+    </section>
 
 
-            function setupDropdown(dropdown, type) {
-                const button = dropdown.querySelector(".select-button");
-                const options = dropdown.querySelectorAll(".select-option");
-                const selectedText = dropdown.querySelector(".selected-text");
+    <section class="dashboard-stats">
 
-                button.addEventListener("click", function(e) {
-                    e.stopPropagation();
+        <div class="stat-card">
 
-                    document.querySelectorAll(".custom-select").forEach(item => {
+            <i data-lucide="package"></i>
+
+            <h2 id="totalListings">0</h2>
+
+            <span>Total Listings</span>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <i data-lucide="eye"></i>
+
+            <h2 id="totalViews">0</h2>
+
+            <span>Total Views</span>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <i data-lucide="indian-rupee"></i>
+
+            <h2 id="totalEarnings">₹0</h2>
+
+            <span>Earnings</span>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <i data-lucide="clipboard-list"></i>
+
+            <h2 id="totalRequests">0</h2>
+
+            <span>Rental Requests</span>
+
+        </div>
+
+    </section>
+
+
+    <section class="listing-search">
+
+        <div class="listing-search-box">
+
+            <span class="search-icon">
+                <i data-lucide="search"></i>
+            </span>
+
+            <input
+                type="text"
+                id="listingSearchInput"
+                placeholder="Search your listings..."
+            >
+
+        </div>
+
+
+        <div
+            class="custom-select"
+            id="categoryDropdown"
+        >
+
+            <button class="select-button">
+
+                <span class="select-button-left">
+
+                    <i data-lucide="layers"></i>
+
+                    <span class="selected-text">
+                        All Categories
+                    </span>
+
+                </span>
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+            <div class="select-menu">
+
+                <div
+                    class="select-option active"
+                    data-value="all categories"
+                >
+                    <i data-lucide="layers"></i>
+                    <span>All Categories</span>
+                    <i data-lucide="check" class="check"></i>
+                </div>
+
+                <div
+                    class="select-option"
+                    data-value="cameras"
+                >
+                    <i data-lucide="camera"></i>
+                    <span>Cameras</span>
+                    <i data-lucide="check" class="check"></i>
+                </div>
+
+                <div
+                    class="select-option"
+                    data-value="tools"
+                >
+                    <i data-lucide="wrench"></i>
+                    <span>Tools</span>
+                    <i data-lucide="check" class="check"></i>
+                </div>
+
+                <div
+                    class="select-option"
+                    data-value="gaming"
+                >
+                    <i data-lucide="gamepad-2"></i>
+                    <span>Gaming</span>
+                    <i data-lucide="check" class="check"></i>
+                </div>
+
+                <div
+                    class="select-option"
+                    data-value="sports"
+                >
+                    <i data-lucide="dumbbell"></i>
+                    <span>Sports</span>
+                    <i data-lucide="check" class="check"></i>
+                </div>
+
+                <div
+                    class="select-option"
+                    data-value="furniture"
+                >
+                    <i data-lucide="armchair"></i>
+                    <span>Furniture</span>
+                    <i data-lucide="check" class="check"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="custom-select"
+            id="statusDropdown"
+        >
+
+            <button class="select-button">
+
+                <span class="select-button-left">
+
+                    <i data-lucide="circle-dot"></i>
+
+                    <span class="selected-text">
+                        All Status
+                    </span>
+
+                </span>
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+            <div class="select-menu">
+
+                <div
+                    class="select-option active"
+                    data-value="all status"
+                >
+                    <i data-lucide="list-filter"></i>
+                    <span>All Status</span>
+                    <i data-lucide="check" class="check"></i>
+                </div>
+
+                <div
+                    class="select-option"
+                    data-value="active"
+                >
+                    <i data-lucide="circle-check"></i>
+                    <span>Active</span>
+                    <i data-lucide="check" class="check"></i>
+                </div>
+
+                <div
+                    class="select-option"
+                    data-value="rented"
+                >
+                    <i data-lucide="key-round"></i>
+                    <span>Rented</span>
+                    <i data-lucide="check" class="check"></i>
+                </div>
+
+                <div
+                    class="select-option"
+                    data-value="pending"
+                >
+                    <i data-lucide="clock-3"></i>
+                    <span>Pending</span>
+                    <i data-lucide="check" class="check"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <h2 class="section-title">
+        Your Listings
+    </h2>
+
+
+    <div
+        class="products"
+        id="listingsContainer"
+    ></div>
+
+
+    <div
+        class="empty-state"
+        id="emptyState"
+    >
+
+        <i
+            data-lucide="package"
+            class="empty-icon"
+        ></i>
+
+        <h3>No Listings Yet</h3>
+
+        <p>
+            You haven't added any listings yet.
+        </p>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <h3>LendLocal</h3>
+
+    <p>
+        Rent locally. Save money. Share resources.
+    </p>
+
+</footer>
+
+
+<script>
+
+    const searchInput =
+        document.getElementById(
+            "listingSearchInput"
+        );
+
+    const categoryDropdown =
+        document.getElementById(
+            "categoryDropdown"
+        );
+
+    const statusDropdown =
+        document.getElementById(
+            "statusDropdown"
+        );
+
+    const listingsContainer =
+        document.getElementById(
+            "listingsContainer"
+        );
+
+    const emptyState =
+        document.getElementById(
+            "emptyState"
+        );
+
+    const totalListings =
+        document.getElementById(
+            "totalListings"
+        );
+
+    const totalViews =
+        document.getElementById(
+            "totalViews"
+        );
+
+    const totalEarnings =
+        document.getElementById(
+            "totalEarnings"
+        );
+
+    const totalRequests =
+        document.getElementById(
+            "totalRequests"
+        );
+
+
+    let selectedCategory =
+        "all categories";
+
+    let selectedStatus =
+        "all status";
+
+    let listings = [];
+
+
+    function setupDropdown(dropdown, type) {
+
+        const button =
+            dropdown.querySelector(
+                ".select-button"
+            );
+
+        const options =
+            dropdown.querySelectorAll(
+                ".select-option"
+            );
+
+        const selectedText =
+            dropdown.querySelector(
+                ".selected-text"
+            );
+
+
+        button.addEventListener(
+            "click",
+            function(e) {
+
+                e.stopPropagation();
+
+                document
+                    .querySelectorAll(
+                        ".custom-select"
+                    )
+                    .forEach(item => {
+
                         if (item !== dropdown) {
-                            item.classList.remove("open");
+                            item.classList.remove(
+                                "open"
+                            );
                         }
+
                     });
 
+                dropdown.classList.toggle(
+                    "open"
+                );
+
+            }
+        );
+
+
+        options.forEach(option => {
+
+            option.addEventListener(
+                "click",
+                function(e) {
+
+                    e.stopPropagation();
+
+                    options.forEach(item => {
+                        item.classList.remove(
+                            "active"
+                        );
+                    });
+
+<<<<<<< HEAD
                     dropdown.classList.toggle("open");
                 });
 
@@ -1102,8 +1572,36 @@
                     } catch (err) {
                     showToast("Could not delete listing.");
                     }
+=======
+                    option.classList.add(
+                        "active"
+                    );
+
+                    selectedText.textContent =
+                        option.querySelector(
+                            "span"
+                        ).textContent;
+
+
+                    if (type === "category") {
+                        selectedCategory =
+                            option.dataset.value;
+>>>>>>> 01d31e6c2b4fa8d0e9bf1518b266d3096093efc9
                     }
+
+                    if (type === "status") {
+                        selectedStatus =
+                            option.dataset.value;
+                    }
+
+                    dropdown.classList.remove(
+                        "open"
+                    );
+
+                    showListings();
+
                 }
+<<<<<<< HEAD
             });
 
 
@@ -1115,42 +1613,625 @@
         window.location.href = "list-item.html";
     });
 }
+=======
+            );
+
+        });
+
+    }
 
 
-            function scrollToTop() {
-                window.scrollTo({
-                    top: 0,
-                    behavior: "smooth"
+    setupDropdown(
+        categoryDropdown,
+        "category"
+    );
+
+    setupDropdown(
+        statusDropdown,
+        "status"
+    );
+
+
+    document.addEventListener(
+        "click",
+        function() {
+
+            document
+                .querySelectorAll(
+                    ".custom-select"
+                )
+                .forEach(dropdown => {
+
+                    dropdown.classList.remove(
+                        "open"
+                    );
+
                 });
+
+        }
+    );
+
+
+    async function loadListings() {
+
+        try {
+
+            const response =
+                await fetch(
+                    "YOUR_BACKEND_LISTINGS_URL"
+                );
+
+
+            if (!response.ok) {
+                throw new Error(
+                    "Failed to load listings"
+                );
             }
 
 
-            function showToast(message) {
-                const toast = document.createElement("div");
+            listings =
+                await response.json();
 
-                toast.className = "toast";
-                toast.innerText = message;
 
-                document.body.appendChild(toast);
+            showListings();
 
-                setTimeout(() => {
-                    toast.classList.add("show");
-                }, 100);
+            updateStats();
 
-                setTimeout(() => {
-                    toast.classList.remove("show");
 
-                    setTimeout(() => {
-                        toast.remove();
-                    }, 300);
+        } catch (error) {
 
-                }, 2500);
+            listings = [];
+
+            showListings();
+
+            updateStats();
+
+        }
+
+    }
+
+
+    function showListings() {
+
+        const search =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+
+        listingsContainer.innerHTML = "";
+
+
+        const filteredListings =
+            listings.filter(listing => {
+
+                const title =
+                    (
+                        listing.title ||
+                        ""
+                    ).toLowerCase();
+
+                const category =
+                    (
+                        listing.category ||
+                        ""
+                    ).toLowerCase();
+
+                const status =
+                    (
+                        listing.status ||
+                        ""
+                    ).toLowerCase();
+
+
+                const searchMatch =
+                    title.includes(search);
+
+
+                const categoryMatch =
+                    selectedCategory ===
+                        "all categories" ||
+                    category ===
+                        selectedCategory;
+
+
+                const statusMatch =
+                    selectedStatus ===
+                        "all status" ||
+                    status ===
+                        selectedStatus;
+
+
+                return (
+                    searchMatch &&
+                    categoryMatch &&
+                    statusMatch
+                );
+
+            });
+
+
+        if (
+            filteredListings.length === 0
+        ) {
+
+            emptyState.style.display =
+                "block";
+
+            return;
+
+        }
+
+
+        emptyState.style.display =
+            "none";
+
+
+        filteredListings.forEach(
+            listing => {
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "product-card";
+
+
+                card.innerHTML = `
+
+                    <div class="card-image-box">
+
+                        <span
+                            class="status ${listing.status || "active"}"
+                        >
+                            ${listing.status || "active"}
+                        </span>
+
+                        <img
+                            src="${listing.image || listing.image_url || "images/logo.jpeg"}"
+                            alt="${listing.title || "Listing"}"
+                        >
+
+                    </div>
+
+
+                    <div class="product-info">
+
+                        <div class="card-header-row">
+
+                            <h3>
+                                ${listing.title || "Untitled Item"}
+                            </h3>
+
+                            <span class="rating">
+                                ⭐ ${listing.rating || 0}
+                            </span>
+
+                        </div>
+
+
+                        <div class="price">
+                            ₹${listing.price || 0}
+                            <small>/ day</small>
+                        </div>
+
+
+                        <div class="card-details-list">
+
+                            <span>
+                                <i data-lucide="eye"></i>
+                                Views: ${listing.views || 0}
+                            </span>
+
+                            <span>
+                                <i data-lucide="heart"></i>
+                                Wishlist: ${listing.wishlist || 0}
+                            </span>
+
+                            <span>
+                                <i data-lucide="git-pull-request"></i>
+                                Requests: ${listing.requests || 0}
+                            </span>
+
+                        </div>
+
+
+                        <div class="listing-buttons">
+
+                            <button
+                                class="edit-btn"
+                                data-id="${listing.id}"
+                            >
+                                <i data-lucide="square-pen"></i>
+                                Edit
+                            </button>
+
+                            <button
+                                class="analytics-btn"
+                                data-id="${listing.id}"
+                            >
+                                <i data-lucide="bar-chart-3"></i>
+                                Analytics
+                            </button>
+
+                            <button
+                                class="delete-btn"
+                                data-id="${listing.id}"
+                            >
+                                <i data-lucide="trash-2"></i>
+                                Delete
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+
+                listingsContainer.appendChild(
+                    card
+                );
+
+            }
+        );
+
+
+        lucide.createIcons();
+
+    }
+
+
+    function updateStats() {
+
+        let views = 0;
+        let earnings = 0;
+        let requests = 0;
+
+
+        listings.forEach(listing => {
+
+            views += Number(
+                listing.views || 0
+            );
+
+            earnings += Number(
+                listing.earnings || 0
+            );
+
+            requests += Number(
+                listing.requests || 0
+            );
+
+        });
+
+
+        totalListings.textContent =
+            listings.length;
+
+        totalViews.textContent =
+            views;
+
+        totalEarnings.textContent =
+            "₹" + earnings;
+
+        totalRequests.textContent =
+            requests;
+
+    }
+
+
+    searchInput.addEventListener(
+        "input",
+        showListings
+    );
+
+
+    listingsContainer.addEventListener(
+        "click",
+        function(e) {
+
+            const editButton =
+                e.target.closest(
+                    ".edit-btn"
+                );
+
+            const analyticsButton =
+                e.target.closest(
+                    ".analytics-btn"
+                );
+
+            const deleteButton =
+                e.target.closest(
+                    ".delete-btn"
+                );
+
+
+            if (editButton) {
+
+                const id =
+                    editButton.dataset.id;
+
+                window.location.href =
+                    "edit_listing.html?id=" +
+                    encodeURIComponent(id);
+
+            }
+>>>>>>> 01d31e6c2b4fa8d0e9bf1518b266d3096093efc9
+
+
+            if (analyticsButton) {
+
+                alert(
+                    "Analytics feature coming soon."
+                );
+
             }
 
 
-            lucide.createIcons();
+            if (deleteButton) {
 
-            loadListings();
-        </script>
+                const id =
+                    deleteButton.dataset.id;
+
+
+                if (
+                    confirm(
+                        "Are you sure you want to delete this listing?"
+                    )
+                ) {
+
+                    listings =
+                        listings.filter(
+                            listing =>
+                                String(
+                                    listing.id
+                                ) !==
+                                String(id)
+                        );
+
+
+                    updateStats();
+                    showListings();
+
+                }
+
+            }
+
+        }
+    );
+
+
+    function searchItems() {
+
+        const search =
+            document.getElementById(
+                "searchInput"
+            ).value.trim();
+
+
+        if (search) {
+
+            window.location.href =
+                "index.html?search=" +
+                encodeURIComponent(search);
+
+        }
+
+    }
+
+
+    function openCart() {
+
+        window.location.href =
+            "cart.html";
+
+    }
+
+
+    function updateCartCount() {
+
+        const cart =
+            JSON.parse(
+                localStorage.getItem("cart")
+            ) || [];
+
+
+        document.getElementById(
+            "cartCount"
+        ).textContent =
+            cart.length;
+
+    }
+
+
+    const storedUser =
+        localStorage.getItem(
+            "loggedInUser"
+        );
+
+
+    let user = null;
+
+
+    if (
+        storedUser &&
+        storedUser !== "undefined"
+    ) {
+
+        user =
+            JSON.parse(
+                storedUser
+            );
+
+    }
+
+
+    if (user) {
+
+        const displayName =
+            user.name.length > 8
+                ? user.name.substring(
+                    0,
+                    6
+                ) + "..."
+                : user.name;
+
+
+        document.getElementById(
+            "userArea"
+        ).innerHTML = `
+
+            <div class="profile-container">
+
+                <button
+                    class="profile-btn"
+                    id="profileBtn"
+                >
+
+                    <i data-lucide="user-round"></i>
+
+                    <span>
+                        ${displayName}
+                    </span>
+
+                    <i data-lucide="chevron-down"></i>
+
+                </button>
+
+
+                <div
+                    class="profile-dropdown"
+                    id="profileDropdown"
+                >
+
+                    <div class="profile-header">
+
+                        <i data-lucide="circle-user-round"></i>
+
+                        <div>
+
+                            <h4>
+                                ${user.name}
+                            </h4>
+
+                            <p>
+                                Welcome back!
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <a href="profile.html">
+                        My Profile
+                    </a>
+
+
+                    <a href="my_rentals.html">
+                        My Rentals
+                    </a>
+
+
+                    <a href="my_listings.html">
+                        My Listings
+                    </a>
+
+
+                    <hr>
+
+
+                    <a
+                        href="#"
+                        class="logout"
+                        id="logoutBtn"
+                    >
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        lucide.createIcons();
+
+
+        const profileBtn =
+            document.getElementById(
+                "profileBtn"
+            );
+
+        const profileDropdown =
+            document.getElementById(
+                "profileDropdown"
+            );
+
+
+        profileBtn.addEventListener(
+            "click",
+            function(e) {
+
+                e.stopPropagation();
+
+                profileDropdown.style.display =
+                    profileDropdown.style.display ===
+                        "block"
+                        ? "none"
+                        : "block";
+
+            }
+        );
+
+
+        document.addEventListener(
+            "click",
+            function() {
+
+                profileDropdown.style.display =
+                    "none";
+
+            }
+        );
+
+
+        document
+            .getElementById("logoutBtn")
+            .addEventListener(
+                "click",
+                function(e) {
+
+                    e.preventDefault();
+
+                    localStorage.removeItem(
+                        "loggedInUser"
+                    );
+
+                    window.location.reload();
+
+                }
+            );
+
+    }
+
+
+    lucide.createIcons();
+
+    updateCartCount();
+
+    loadListings();
+
+</script>
+
 </body>
+
 </html>
