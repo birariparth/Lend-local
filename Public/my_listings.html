@@ -706,6 +706,26 @@
             font-size: 14px;
         }
 
+        .toast {
+            position: fixed;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #111827;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: bottom 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            bottom: 30px;
+        }
+
         footer {
             padding: 25px;
             background: #222;
@@ -823,31 +843,15 @@
     </div>
 
     <form class="nav-search" onsubmit="searchItems(); return false;">
-
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search items near you..."
-        >
-
+        <input type="text" id="searchInput" placeholder="Search items near you...">
         <button type="submit">
             <i data-lucide="search"></i>
         </button>
-
     </form>
 
     <div class="cart-container" onclick="openCart()">
-
-        <i
-            data-lucide="shopping-cart"
-            class="cart-icon"
-        ></i>
-
-        <span
-            id="cartCount"
-            class="cart-count"
-        >0</span>
-
+        <i data-lucide="shopping-cart" class="cart-icon"></i>
+        <span id="cartCount" class="cart-count">0</span>
     </div>
 
     <div class="nav-links">
@@ -862,21 +866,16 @@
             <span>My Rentals</span>
         </a>
 
-        <button
-            class="sell-btn"
-            onclick="window.location.href='add_listing.html'"
-        >
+        <button class="sell-btn" onclick="window.location.href='list_item.html'">
             <i data-lucide="plus"></i>
             <span>List Item</span>
         </button>
 
         <span id="userArea">
-
             <a href="login.html">
                 <i data-lucide="user-round"></i>
                 <span>Login</span>
             </a>
-
         </span>
 
     </div>
@@ -889,24 +888,13 @@
     <section class="page-header">
 
         <div>
-
             <h1>My Listings</h1>
-
-            <p>
-                Manage, track, and edit your rental listings.
-            </p>
-
+            <p>Manage, track, and edit your rental listings.</p>
         </div>
 
-        <button
-            class="add-listing-btn"
-            onclick="window.location.href='add_listing.html'"
-        >
-
+        <button class="add-listing-btn" onclick="window.location.href='list_item.html'">
             <i data-lucide="plus"></i>
-
             Add New Listing
-
         </button>
 
     </section>
@@ -915,46 +903,27 @@
     <section class="dashboard-stats">
 
         <div class="stat-card">
-
             <i data-lucide="package"></i>
-
             <h2 id="totalListings">0</h2>
-
             <span>Total Listings</span>
-
         </div>
 
-
         <div class="stat-card">
-
             <i data-lucide="eye"></i>
-
             <h2 id="totalViews">0</h2>
-
             <span>Total Views</span>
-
         </div>
 
-
         <div class="stat-card">
-
             <i data-lucide="indian-rupee"></i>
-
             <h2 id="totalEarnings">₹0</h2>
-
             <span>Earnings</span>
-
         </div>
 
-
         <div class="stat-card">
-
             <i data-lucide="clipboard-list"></i>
-
             <h2 id="totalRequests">0</h2>
-
             <span>Rental Requests</span>
-
         </div>
 
     </section>
@@ -963,92 +932,56 @@
     <section class="listing-search">
 
         <div class="listing-search-box">
-
             <span class="search-icon">
                 <i data-lucide="search"></i>
             </span>
-
-            <input
-                type="text"
-                id="listingSearchInput"
-                placeholder="Search your listings..."
-            >
-
+            <input type="text" id="listingSearchInput" placeholder="Search your listings...">
         </div>
 
 
-        <div
-            class="custom-select"
-            id="categoryDropdown"
-        >
+        <div class="custom-select" id="categoryDropdown">
 
             <button class="select-button">
-
                 <span class="select-button-left">
-
                     <i data-lucide="layers"></i>
-
-                    <span class="selected-text">
-                        All Categories
-                    </span>
-
+                    <span class="selected-text">All Categories</span>
                 </span>
-
                 <i data-lucide="chevron-down"></i>
-
             </button>
 
             <div class="select-menu">
 
-                <div
-                    class="select-option active"
-                    data-value="all categories"
-                >
+                <div class="select-option active" data-value="all categories">
                     <i data-lucide="layers"></i>
                     <span>All Categories</span>
                     <i data-lucide="check" class="check"></i>
                 </div>
 
-                <div
-                    class="select-option"
-                    data-value="cameras"
-                >
+                <div class="select-option" data-value="cameras">
                     <i data-lucide="camera"></i>
                     <span>Cameras</span>
                     <i data-lucide="check" class="check"></i>
                 </div>
 
-                <div
-                    class="select-option"
-                    data-value="tools"
-                >
+                <div class="select-option" data-value="tools">
                     <i data-lucide="wrench"></i>
                     <span>Tools</span>
                     <i data-lucide="check" class="check"></i>
                 </div>
 
-                <div
-                    class="select-option"
-                    data-value="gaming"
-                >
+                <div class="select-option" data-value="gaming">
                     <i data-lucide="gamepad-2"></i>
                     <span>Gaming</span>
                     <i data-lucide="check" class="check"></i>
                 </div>
 
-                <div
-                    class="select-option"
-                    data-value="sports"
-                >
+                <div class="select-option" data-value="sports">
                     <i data-lucide="dumbbell"></i>
                     <span>Sports</span>
                     <i data-lucide="check" class="check"></i>
                 </div>
 
-                <div
-                    class="select-option"
-                    data-value="furniture"
-                >
+                <div class="select-option" data-value="furniture">
                     <i data-lucide="armchair"></i>
                     <span>Furniture</span>
                     <i data-lucide="check" class="check"></i>
@@ -1059,60 +992,37 @@
         </div>
 
 
-        <div
-            class="custom-select"
-            id="statusDropdown"
-        >
+        <div class="custom-select" id="statusDropdown">
 
             <button class="select-button">
-
                 <span class="select-button-left">
-
                     <i data-lucide="circle-dot"></i>
-
-                    <span class="selected-text">
-                        All Status
-                    </span>
-
+                    <span class="selected-text">All Status</span>
                 </span>
-
                 <i data-lucide="chevron-down"></i>
-
             </button>
 
             <div class="select-menu">
 
-                <div
-                    class="select-option active"
-                    data-value="all status"
-                >
+                <div class="select-option active" data-value="all status">
                     <i data-lucide="list-filter"></i>
                     <span>All Status</span>
                     <i data-lucide="check" class="check"></i>
                 </div>
 
-                <div
-                    class="select-option"
-                    data-value="active"
-                >
+                <div class="select-option" data-value="active">
                     <i data-lucide="circle-check"></i>
                     <span>Active</span>
                     <i data-lucide="check" class="check"></i>
                 </div>
 
-                <div
-                    class="select-option"
-                    data-value="rented"
-                >
+                <div class="select-option" data-value="rented">
                     <i data-lucide="key-round"></i>
                     <span>Rented</span>
                     <i data-lucide="check" class="check"></i>
                 </div>
 
-                <div
-                    class="select-option"
-                    data-value="pending"
-                >
+                <div class="select-option" data-value="pending">
                     <i data-lucide="clock-3"></i>
                     <span>Pending</span>
                     <i data-lucide="check" class="check"></i>
@@ -1125,1036 +1035,351 @@
     </section>
 
 
-    <h2 class="section-title">
-        Your Listings
-    </h2>
+    <h2 class="section-title">Your Listings</h2>
 
+    <div class="products" id="listingsContainer"></div>
 
-    <div
-        class="products"
-        id="listingsContainer"
-    ></div>
-
-
-    <div
-        class="empty-state"
-        id="emptyState"
-    >
-
-        <i
-            data-lucide="package"
-            class="empty-icon"
-        ></i>
-
+    <div class="empty-state" id="emptyState">
+        <i data-lucide="package" class="empty-icon"></i>
         <h3>No Listings Yet</h3>
-
-        <p>
-            You haven't added any listings yet.
-        </p>
-
+        <p>You haven't added any listings yet.</p>
     </div>
 
 </div>
 
 
 <footer>
-
     <h3>LendLocal</h3>
-
-    <p>
-        Rent locally. Save money. Share resources.
-    </p>
-
+    <p>Rent locally. Save money. Share resources.</p>
 </footer>
 
 
 <script>
 
-    const searchInput =
-        document.getElementById(
-            "listingSearchInput"
-        );
+    const searchInput = document.getElementById("listingSearchInput");
+    const categoryDropdown = document.getElementById("categoryDropdown");
+    const statusDropdown = document.getElementById("statusDropdown");
+    const listingsContainer = document.getElementById("listingsContainer");
+    const emptyState = document.getElementById("emptyState");
+    const totalListings = document.getElementById("totalListings");
+    const totalViews = document.getElementById("totalViews");
+    const totalEarnings = document.getElementById("totalEarnings");
+    const totalRequests = document.getElementById("totalRequests");
 
-    const categoryDropdown =
-        document.getElementById(
-            "categoryDropdown"
-        );
-
-    const statusDropdown =
-        document.getElementById(
-            "statusDropdown"
-        );
-
-    const listingsContainer =
-        document.getElementById(
-            "listingsContainer"
-        );
-
-    const emptyState =
-        document.getElementById(
-            "emptyState"
-        );
-
-    const totalListings =
-        document.getElementById(
-            "totalListings"
-        );
-
-    const totalViews =
-        document.getElementById(
-            "totalViews"
-        );
-
-    const totalEarnings =
-        document.getElementById(
-            "totalEarnings"
-        );
-
-    const totalRequests =
-        document.getElementById(
-            "totalRequests"
-        );
-
-
-    let selectedCategory =
-        "all categories";
-
-    let selectedStatus =
-        "all status";
-
+    let selectedCategory = "all categories";
+    let selectedStatus = "all status";
     let listings = [];
 
 
     function setupDropdown(dropdown, type) {
+        const button = dropdown.querySelector(".select-button");
+        const options = dropdown.querySelectorAll(".select-option");
+        const selectedText = dropdown.querySelector(".selected-text");
 
-        const button =
-            dropdown.querySelector(
-                ".select-button"
-            );
+        button.addEventListener("click", function(e) {
+            e.stopPropagation();
 
-        const options =
-            dropdown.querySelectorAll(
-                ".select-option"
-            );
-
-        const selectedText =
-            dropdown.querySelector(
-                ".selected-text"
-            );
-
-
-        button.addEventListener(
-            "click",
-            function(e) {
-
-                e.stopPropagation();
-
-                document
-                    .querySelectorAll(
-                        ".custom-select"
-                    )
-                    .forEach(item => {
-
-                        if (item !== dropdown) {
-                            item.classList.remove(
-                                "open"
-                            );
-                        }
-
-                    });
-
-                dropdown.classList.toggle(
-                    "open"
-                );
-
-            }
-        );
-
-
-        options.forEach(option => {
-
-            option.addEventListener(
-                "click",
-                function(e) {
-
-                    e.stopPropagation();
-
-                    options.forEach(item => {
-                        item.classList.remove(
-                            "active"
-                        );
-                    });
-
-<<<<<<< HEAD
-                    dropdown.classList.toggle("open");
-                });
-
-                options.forEach(option => {
-                    option.addEventListener("click", function(e) {
-                        e.stopPropagation();
-
-                        options.forEach(item => {
-                            item.classList.remove("active");
-                        });
-
-                        option.classList.add("active");
-
-                        selectedText.textContent =
-                            option.querySelector("span").textContent;
-
-                        if (type === "category") {
-                            selectedCategory = option.dataset.value;
-                        }
-
-                        if (type === "status") {
-                            selectedStatus = option.dataset.value;
-                        }
-
-                        dropdown.classList.remove("open");
-
-                        showListings();
-                    });
-                });
-            }
-
-
-            setupDropdown(categoryDropdown, "category");
-            setupDropdown(statusDropdown, "status");
-
-
-            document.addEventListener("click", function() {
-                document.querySelectorAll(".custom-select").forEach(dropdown => {
-                    dropdown.classList.remove("open");
-                });
+            document.querySelectorAll(".custom-select").forEach(item => {
+                if (item !== dropdown) {
+                    item.classList.remove("open");
+                }
             });
 
+            dropdown.classList.toggle("open");
+        });
 
-            async function loadListings() {
-            const storedUser = localStorage.getItem("loggedInUser");
+        options.forEach(option => {
+            option.addEventListener("click", function(e) {
+                e.stopPropagation();
 
-            if (!storedUser || storedUser === "undefined") {
+                options.forEach(item => item.classList.remove("active"));
+                option.classList.add("active");
+
+                selectedText.textContent = option.querySelector("span").textContent;
+
+                if (type === "category") {
+                    selectedCategory = option.dataset.value;
+                }
+
+                if (type === "status") {
+                    selectedStatus = option.dataset.value;
+                }
+
+                dropdown.classList.remove("open");
+                showListings();
+            });
+        });
+    }
+
+    setupDropdown(categoryDropdown, "category");
+    setupDropdown(statusDropdown, "status");
+
+    document.addEventListener("click", function() {
+        document.querySelectorAll(".custom-select").forEach(dropdown => {
+            dropdown.classList.remove("open");
+        });
+    });
+
+
+    async function loadListings() {
+        const storedUser = localStorage.getItem("loggedInUser");
+
+        if (!storedUser || storedUser === "undefined") {
             window.location.href = "login.html";
             return;
-            }
+        }
 
-            const user = JSON.parse(storedUser);
+        const user = JSON.parse(storedUser);
 
-            try {
+        try {
             const response = await fetch("/items/mine/" + user.id);
 
             if (!response.ok) {
-            throw new Error("Failed to load listings");
+                throw new Error("Failed to load listings");
             }
 
             const items = await response.json();
 
             listings = items.map(item => ({
-            id: item.id,
-            title: item.name,
-            image: item.image,
-            price: item.price,
-            category: item.category,
-            status: item.status,
-            views: 0,
-            wishlist: 0,
-            requests: 0,
-            earnings: 0,
-            rating: 0
+                id: item.id,
+                title: item.name,
+                image: item.image,
+                price: item.price,
+                category: item.category,
+                status: item.status,
+                views: 0,
+                wishlist: 0,
+                requests: 0,
+                earnings: 0,
+                rating: 0
             }));
 
-        showListings();
-        updateStats();
-
-        } catch (error) {
-        console.log("Could not load listings", error);
-
-        listings = [];
-
-        showListings();
-        updateStats();
-    }
-}
-
-            function showListings() {
-                const search = searchInput.value.toLowerCase().trim();
-                const category = selectedCategory;
-                const status = selectedStatus;
-
-                listingsContainer.innerHTML = "";
-
-                const filteredListings = listings.filter(listing => {
-                    const title = (listing.title || "").toLowerCase();
-                    const itemCategory = (listing.category || "").toLowerCase();
-                    const itemStatus = (listing.status || "").toLowerCase();
-
-                    const searchMatch = title.includes(search);
-
-                    const categoryMatch =
-                        category === "all categories" ||
-                        itemCategory === category;
-
-                    const statusMatch =
-                        status === "all status" ||
-                        itemStatus === status;
-
-                    return searchMatch && categoryMatch && statusMatch;
-                });
-
-
-                if (filteredListings.length === 0) {
-                    emptyState.style.display = "block";
-                    return;
-                }
-
-                emptyState.style.display = "none";
-
-
-                filteredListings.forEach(listing => {
-                    const card = document.createElement("div");
-
-                    card.className = "product-card";
-
-                    card.innerHTML = `
-                        <div class="card-image-box">
-
-                            <span class="status ${listing.status}">
-                                ${listing.status}
-                            </span>
-
-                            <img
-                                src="${listing.image}"
-                                alt="${listing.title}"
-                            >
-
-                        </div>
-
-
-                        <div class="product-info">
-
-                            <div class="card-header-row">
-
-                                <h3>${listing.title}</h3>
-
-                                <span class="rating">
-                                    ⭐ ${listing.rating || 0}
-                                </span>
-
-                            </div>
-
-
-                            <div class="price">
-                                ₹${listing.price || 0}
-                                <small>/ day</small>
-                            </div>
-
-
-                            <div class="card-details-list">
-
-                                <span>
-                                    <i data-lucide="eye"></i>
-                                    Views: ${listing.views || 0}
-                                </span>
-
-                                <span>
-                                    <i data-lucide="heart"></i>
-                                    Wishlist: ${listing.wishlist || 0}
-                                </span>
-
-                                <span>
-                                    <i data-lucide="git-pull-request"></i>
-                                    Requests: ${listing.requests || 0}
-                                </span>
-
-                            </div>
-
-
-                            <div class="listing-buttons">
-
-                                <button
-                                    class="edit-btn"
-                                    data-id="${listing.id}">
-                                    <i data-lucide="square-pen"></i>
-                                    Edit
-                                </button>
-
-                                <button
-                                    class="analytics-btn"
-                                    data-id="${listing.id}">
-                                    <i data-lucide="bar-chart-3"></i>
-                                    Analytics
-                                </button>
-
-                                <button
-                                    class="delete-btn"
-                                    data-id="${listing.id}">
-                                    <i data-lucide="trash-2"></i>
-                                    Delete
-                                </button>
-
-                            </div>
-
-                        </div>
-                    `;
-
-                    listingsContainer.appendChild(card);
-                });
-
-
-                lucide.createIcons();
-            }
-
-
-            function updateStats() {
-                let views = 0;
-                let earnings = 0;
-                let requests = 0;
-
-                listings.forEach(listing => {
-                    views += Number(listing.views || 0);
-                    earnings += Number(listing.earnings || 0);
-                    requests += Number(listing.requests || 0);
-                });
-
-                totalListings.textContent = listings.length;
-                totalViews.textContent = views;
-                totalEarnings.textContent = "₹" + earnings;
-                totalRequests.textContent = requests;
-            }
-
-
-            searchInput.addEventListener("input", showListings);
-
-
-            listingsContainer.addEventListener("click", async function(e) {
-
-                const editButton = e.target.closest(".edit-btn");
-                const analyticsButton = e.target.closest(".analytics-btn");
-                const deleteButton = e.target.closest(".delete-btn");
-
-
-                if (editButton) {
-                    const id = editButton.dataset.id;
-
-                    showToast("Opening Edit Listing page...");
-                }
-
-
-                if (analyticsButton) {
-                    const id = analyticsButton.dataset.id;
-
-                    showToast("Analytics feature coming soon.");
-                }
-
-
-                if (deleteButton) {
-                    const id = deleteButton.dataset.id;
-
-                    const confirmed = confirm(
-                        "Are you sure you want to delete this listing?"
-                    );
-
-                    if (confirmed) {
-                    try {
-                    const res = await fetch("/items/" + id, { method: "DELETE" });
-
-                    if (!res.ok) {
-                    throw new Error("Delete failed");
-                    }
-
-                    listings = listings.filter(listing => {
-                    return String(listing.id) !== String(id);
-                    });
-
-                    updateStats();
-                    showListings();
-
-                    showToast("Listing deleted successfully.");
-                    } catch (err) {
-                    showToast("Could not delete listing.");
-                    }
-=======
-                    option.classList.add(
-                        "active"
-                    );
-
-                    selectedText.textContent =
-                        option.querySelector(
-                            "span"
-                        ).textContent;
-
-
-                    if (type === "category") {
-                        selectedCategory =
-                            option.dataset.value;
->>>>>>> 01d31e6c2b4fa8d0e9bf1518b266d3096093efc9
-                    }
-
-                    if (type === "status") {
-                        selectedStatus =
-                            option.dataset.value;
-                    }
-
-                    dropdown.classList.remove(
-                        "open"
-                    );
-
-                    showListings();
-
-                }
-<<<<<<< HEAD
-            });
-
-
-            const addListingButton =
-            document.querySelector(".add-listing-btn");
-
-            if (addListingButton) {
-    addListingButton.addEventListener("click", function() {
-        window.location.href = "list-item.html";
-    });
-}
-=======
-            );
-
-        });
-
-    }
-
-
-    setupDropdown(
-        categoryDropdown,
-        "category"
-    );
-
-    setupDropdown(
-        statusDropdown,
-        "status"
-    );
-
-
-    document.addEventListener(
-        "click",
-        function() {
-
-            document
-                .querySelectorAll(
-                    ".custom-select"
-                )
-                .forEach(dropdown => {
-
-                    dropdown.classList.remove(
-                        "open"
-                    );
-
-                });
-
-        }
-    );
-
-
-    async function loadListings() {
-
-        try {
-
-            const response =
-                await fetch(
-                    "YOUR_BACKEND_LISTINGS_URL"
-                );
-
-
-            if (!response.ok) {
-                throw new Error(
-                    "Failed to load listings"
-                );
-            }
-
-
-            listings =
-                await response.json();
-
-
             showListings();
-
             updateStats();
 
-
         } catch (error) {
-
+            console.log("Could not load listings", error);
             listings = [];
-
             showListings();
-
             updateStats();
-
         }
-
     }
 
 
     function showListings() {
-
-        const search =
-            searchInput.value
-                .toLowerCase()
-                .trim();
-
+        const search = searchInput.value.toLowerCase().trim();
+        const category = selectedCategory;
+        const status = selectedStatus;
 
         listingsContainer.innerHTML = "";
 
+        const filteredListings = listings.filter(listing => {
+            const title = (listing.title || "").toLowerCase();
+            const itemCategory = (listing.category || "").toLowerCase();
+            const itemStatus = (listing.status || "").toLowerCase();
 
-        const filteredListings =
-            listings.filter(listing => {
+            const searchMatch = title.includes(search);
+            const categoryMatch = category === "all categories" || itemCategory === category;
+            const statusMatch = status === "all status" || itemStatus === status;
 
-                const title =
-                    (
-                        listing.title ||
-                        ""
-                    ).toLowerCase();
+            return searchMatch && categoryMatch && statusMatch;
+        });
 
-                const category =
-                    (
-                        listing.category ||
-                        ""
-                    ).toLowerCase();
-
-                const status =
-                    (
-                        listing.status ||
-                        ""
-                    ).toLowerCase();
-
-
-                const searchMatch =
-                    title.includes(search);
-
-
-                const categoryMatch =
-                    selectedCategory ===
-                        "all categories" ||
-                    category ===
-                        selectedCategory;
-
-
-                const statusMatch =
-                    selectedStatus ===
-                        "all status" ||
-                    status ===
-                        selectedStatus;
-
-
-                return (
-                    searchMatch &&
-                    categoryMatch &&
-                    statusMatch
-                );
-
-            });
-
-
-        if (
-            filteredListings.length === 0
-        ) {
-
-            emptyState.style.display =
-                "block";
-
+        if (filteredListings.length === 0) {
+            emptyState.style.display = "block";
             return;
-
         }
 
+        emptyState.style.display = "none";
 
-        emptyState.style.display =
-            "none";
+        filteredListings.forEach(listing => {
+            const card = document.createElement("div");
+            card.className = "product-card";
 
+            card.innerHTML = `
+                <div class="card-image-box">
+                    <span class="status ${listing.status}">${listing.status}</span>
+                    <img src="${listing.image}" alt="${listing.title}">
+                </div>
 
-        filteredListings.forEach(
-            listing => {
+                <div class="product-info">
 
-                const card =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                card.className =
-                    "product-card";
-
-
-                card.innerHTML = `
-
-                    <div class="card-image-box">
-
-                        <span
-                            class="status ${listing.status || "active"}"
-                        >
-                            ${listing.status || "active"}
-                        </span>
-
-                        <img
-                            src="${listing.image || listing.image_url || "images/logo.jpeg"}"
-                            alt="${listing.title || "Listing"}"
-                        >
-
+                    <div class="card-header-row">
+                        <h3>${listing.title}</h3>
+                        <span class="rating">⭐ ${listing.rating || 0}</span>
                     </div>
 
-
-                    <div class="product-info">
-
-                        <div class="card-header-row">
-
-                            <h3>
-                                ${listing.title || "Untitled Item"}
-                            </h3>
-
-                            <span class="rating">
-                                ⭐ ${listing.rating || 0}
-                            </span>
-
-                        </div>
-
-
-                        <div class="price">
-                            ₹${listing.price || 0}
-                            <small>/ day</small>
-                        </div>
-
-
-                        <div class="card-details-list">
-
-                            <span>
-                                <i data-lucide="eye"></i>
-                                Views: ${listing.views || 0}
-                            </span>
-
-                            <span>
-                                <i data-lucide="heart"></i>
-                                Wishlist: ${listing.wishlist || 0}
-                            </span>
-
-                            <span>
-                                <i data-lucide="git-pull-request"></i>
-                                Requests: ${listing.requests || 0}
-                            </span>
-
-                        </div>
-
-
-                        <div class="listing-buttons">
-
-                            <button
-                                class="edit-btn"
-                                data-id="${listing.id}"
-                            >
-                                <i data-lucide="square-pen"></i>
-                                Edit
-                            </button>
-
-                            <button
-                                class="analytics-btn"
-                                data-id="${listing.id}"
-                            >
-                                <i data-lucide="bar-chart-3"></i>
-                                Analytics
-                            </button>
-
-                            <button
-                                class="delete-btn"
-                                data-id="${listing.id}"
-                            >
-                                <i data-lucide="trash-2"></i>
-                                Delete
-                            </button>
-
-                        </div>
-
+                    <div class="price">
+                        ₹${listing.price || 0}
+                        <small>/ day</small>
                     </div>
 
-                `;
+                    <div class="card-details-list">
+                        <span><i data-lucide="eye"></i> Views: ${listing.views || 0}</span>
+                        <span><i data-lucide="heart"></i> Wishlist: ${listing.wishlist || 0}</span>
+                        <span><i data-lucide="git-pull-request"></i> Requests: ${listing.requests || 0}</span>
+                    </div>
 
+                    <div class="listing-buttons">
+                        <button class="edit-btn" data-id="${listing.id}">
+                            <i data-lucide="square-pen"></i> Edit
+                        </button>
+                        <button class="analytics-btn" data-id="${listing.id}">
+                            <i data-lucide="bar-chart-3"></i> Analytics
+                        </button>
+                        <button class="delete-btn" data-id="${listing.id}">
+                            <i data-lucide="trash-2"></i> Delete
+                        </button>
+                    </div>
 
-                listingsContainer.appendChild(
-                    card
-                );
+                </div>
+            `;
 
-            }
-        );
-
+            listingsContainer.appendChild(card);
+        });
 
         lucide.createIcons();
-
     }
 
 
     function updateStats() {
-
         let views = 0;
         let earnings = 0;
         let requests = 0;
 
-
         listings.forEach(listing => {
-
-            views += Number(
-                listing.views || 0
-            );
-
-            earnings += Number(
-                listing.earnings || 0
-            );
-
-            requests += Number(
-                listing.requests || 0
-            );
-
+            views += Number(listing.views || 0);
+            earnings += Number(listing.earnings || 0);
+            requests += Number(listing.requests || 0);
         });
 
-
-        totalListings.textContent =
-            listings.length;
-
-        totalViews.textContent =
-            views;
-
-        totalEarnings.textContent =
-            "₹" + earnings;
-
-        totalRequests.textContent =
-            requests;
-
+        totalListings.textContent = listings.length;
+        totalViews.textContent = views;
+        totalEarnings.textContent = "₹" + earnings;
+        totalRequests.textContent = requests;
     }
 
 
-    searchInput.addEventListener(
-        "input",
-        showListings
-    );
+    searchInput.addEventListener("input", showListings);
 
 
-    listingsContainer.addEventListener(
-        "click",
-        function(e) {
+    listingsContainer.addEventListener("click", async function(e) {
 
-            const editButton =
-                e.target.closest(
-                    ".edit-btn"
-                );
+        const editButton = e.target.closest(".edit-btn");
+        const analyticsButton = e.target.closest(".analytics-btn");
+        const deleteButton = e.target.closest(".delete-btn");
 
-            const analyticsButton =
-                e.target.closest(
-                    ".analytics-btn"
-                );
+        if (editButton) {
+            showToast("Edit listing feature coming soon.");
+        }
 
-            const deleteButton =
-                e.target.closest(
-                    ".delete-btn"
-                );
+        if (analyticsButton) {
+            showToast("Analytics feature coming soon.");
+        }
 
+        if (deleteButton) {
+            const id = deleteButton.dataset.id;
+            const confirmed = confirm("Are you sure you want to delete this listing?");
 
-            if (editButton) {
+            if (confirmed) {
+                try {
+                    const res = await fetch("/items/" + id, { method: "DELETE" });
 
-                const id =
-                    editButton.dataset.id;
+                    if (!res.ok) {
+                        throw new Error("Delete failed");
+                    }
 
-                window.location.href =
-                    "edit_listing.html?id=" +
-                    encodeURIComponent(id);
-
-            }
->>>>>>> 01d31e6c2b4fa8d0e9bf1518b266d3096093efc9
-
-
-            if (analyticsButton) {
-
-                alert(
-                    "Analytics feature coming soon."
-                );
-
-            }
-
-
-            if (deleteButton) {
-
-                const id =
-                    deleteButton.dataset.id;
-
-
-                if (
-                    confirm(
-                        "Are you sure you want to delete this listing?"
-                    )
-                ) {
-
-                    listings =
-                        listings.filter(
-                            listing =>
-                                String(
-                                    listing.id
-                                ) !==
-                                String(id)
-                        );
-
-
+                    listings = listings.filter(listing => String(listing.id) !== String(id));
                     updateStats();
                     showListings();
+                    showToast("Listing deleted successfully.");
 
+                } catch (err) {
+                    showToast("Could not delete listing.");
                 }
-
             }
-
         }
-    );
+
+    });
+
+
+    function showToast(message) {
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.innerText = message;
+        document.body.appendChild(toast);
+
+        setTimeout(() => toast.classList.add("show"), 100);
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+            setTimeout(() => toast.remove(), 300);
+        }, 2500);
+    }
 
 
     function searchItems() {
-
-        const search =
-            document.getElementById(
-                "searchInput"
-            ).value.trim();
-
+        const search = document.getElementById("searchInput").value.trim();
 
         if (search) {
-
-            window.location.href =
-                "index.html?search=" +
-                encodeURIComponent(search);
-
+            window.location.href = "index.html?search=" + encodeURIComponent(search);
         }
-
     }
 
 
     function openCart() {
-
-        window.location.href =
-            "cart.html";
-
+        window.location.href = "cart.html";
     }
 
 
     function updateCartCount() {
-
-        const cart =
-            JSON.parse(
-                localStorage.getItem("cart")
-            ) || [];
-
-
-        document.getElementById(
-            "cartCount"
-        ).textContent =
-            cart.length;
-
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        document.getElementById("cartCount").textContent = cart.length;
     }
 
 
-    const storedUser =
-        localStorage.getItem(
-            "loggedInUser"
-        );
-
-
+    const storedUser = localStorage.getItem("loggedInUser");
     let user = null;
 
-
-    if (
-        storedUser &&
-        storedUser !== "undefined"
-    ) {
-
-        user =
-            JSON.parse(
-                storedUser
-            );
-
+    if (storedUser && storedUser !== "undefined") {
+        user = JSON.parse(storedUser);
     }
-
 
     if (user) {
 
-        const displayName =
-            user.name.length > 8
-                ? user.name.substring(
-                    0,
-                    6
-                ) + "..."
-                : user.name;
+        const displayName = user.name.length > 8
+            ? user.name.substring(0, 6) + "..."
+            : user.name;
 
-
-        document.getElementById(
-            "userArea"
-        ).innerHTML = `
+        document.getElementById("userArea").innerHTML = `
 
             <div class="profile-container">
 
-                <button
-                    class="profile-btn"
-                    id="profileBtn"
-                >
-
+                <button class="profile-btn" id="profileBtn">
                     <i data-lucide="user-round"></i>
-
-                    <span>
-                        ${displayName}
-                    </span>
-
+                    <span>${displayName}</span>
                     <i data-lucide="chevron-down"></i>
-
                 </button>
 
-
-                <div
-                    class="profile-dropdown"
-                    id="profileDropdown"
-                >
+                <div class="profile-dropdown" id="profileDropdown">
 
                     <div class="profile-header">
-
                         <i data-lucide="circle-user-round"></i>
-
                         <div>
-
-                            <h4>
-                                ${user.name}
-                            </h4>
-
-                            <p>
-                                Welcome back!
-                            </p>
-
+                            <h4>${user.name}</h4>
+                            <p>Welcome back!</p>
                         </div>
-
                     </div>
 
+                    <hr>
+
+                    <a href="profile.html">My Profile</a>
+                    <a href="my_rentals.html">My Rentals</a>
+                    <a href="my_listings.html">My Listings</a>
 
                     <hr>
 
-
-                    <a href="profile.html">
-                        My Profile
-                    </a>
-
-
-                    <a href="my_rentals.html">
-                        My Rentals
-                    </a>
-
-
-                    <a href="my_listings.html">
-                        My Listings
-                    </a>
-
-
-                    <hr>
-
-
-                    <a
-                        href="#"
-                        class="logout"
-                        id="logoutBtn"
-                    >
-                        Logout
-                    </a>
+                    <a href="#" class="logout" id="logoutBtn">Logout</a>
 
                 </div>
 
@@ -2162,72 +1387,31 @@
 
         `;
 
-
         lucide.createIcons();
 
+        const profileBtn = document.getElementById("profileBtn");
+        const profileDropdown = document.getElementById("profileDropdown");
 
-        const profileBtn =
-            document.getElementById(
-                "profileBtn"
-            );
+        profileBtn.addEventListener("click", function(e) {
+            e.stopPropagation();
+            profileDropdown.style.display = profileDropdown.style.display === "block" ? "none" : "block";
+        });
 
-        const profileDropdown =
-            document.getElementById(
-                "profileDropdown"
-            );
+        document.addEventListener("click", function() {
+            profileDropdown.style.display = "none";
+        });
 
-
-        profileBtn.addEventListener(
-            "click",
-            function(e) {
-
-                e.stopPropagation();
-
-                profileDropdown.style.display =
-                    profileDropdown.style.display ===
-                        "block"
-                        ? "none"
-                        : "block";
-
-            }
-        );
-
-
-        document.addEventListener(
-            "click",
-            function() {
-
-                profileDropdown.style.display =
-                    "none";
-
-            }
-        );
-
-
-        document
-            .getElementById("logoutBtn")
-            .addEventListener(
-                "click",
-                function(e) {
-
-                    e.preventDefault();
-
-                    localStorage.removeItem(
-                        "loggedInUser"
-                    );
-
-                    window.location.reload();
-
-                }
-            );
+        document.getElementById("logoutBtn").addEventListener("click", function(e) {
+            e.preventDefault();
+            localStorage.removeItem("loggedInUser");
+            window.location.reload();
+        });
 
     }
 
 
     lucide.createIcons();
-
     updateCartCount();
-
     loadListings();
 
 </script>

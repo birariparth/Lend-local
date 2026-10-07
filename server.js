@@ -1,6 +1,6 @@
 const express = require('express');
-const pool = require('./db'); 
-const bcrypt = require('bcrypt'); // for storing encrypted pswd
+const pool = require('./db');
+const bcrypt = require('bcrypt');
 
 const app = express();
 const PORT = 3000;
@@ -8,7 +8,8 @@ const PORT = 3000;
 app.use(express.json());
 app.use(express.static('Public'));
 
-app.post('/api/login', async (req, res) => {    //api post for creating login for new memb
+// ---------- LOGIN ----------
+app.post('/api/login', async (req, res) => {
   const { email, password } = req.body;
 
   try {
@@ -18,7 +19,7 @@ app.post('/api/login', async (req, res) => {    //api post for creating login fo
       return res.status(401).json({ message: 'Invalid email or password' });
     }
 
-    const user = rows[0]; 
+    const user = rows[0];
     const match = await bcrypt.compare(password, user.password);
 
     if (!match) {
@@ -26,20 +27,20 @@ app.post('/api/login', async (req, res) => {    //api post for creating login fo
     }
 
     res.json({
-    message: 'Login successful',
-    id: user.id,
-    name: user.name,
-    email: user.email,
-    phone: user.phone
-});
+      message: 'Login successful',
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      phone: user.phone
+    });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });
   }
 });
 
-//Register
-app.post('/api/register', async (req, res) => {     // api post for creating new member in db
+// ---------- REGISTER ----------
+app.post('/api/register', async (req, res) => {
   const { name, email, phone, password } = req.body;
 
   try {
@@ -62,8 +63,10 @@ app.post('/api/register', async (req, res) => {     // api post for creating new
   }
 });
 
-//ITEM
-app.get('/items', async (req, res) => {   //api get to fetch items(members) from db 
+// ---------- ITEMS ----------
+
+// GET all items (browse page)
+app.get('/items', async (req, res) => {
   try {
     const [items] = await pool.query('SELECT * FROM items');
     res.json(items);
@@ -73,6 +76,18 @@ app.get('/items', async (req, res) => {   //api get to fetch items(members) from
   }
 });
 
+// GET items belonging to one user (My Listings page)
+app.get('/items/mine/:ownerId', async (req, res) => {
+  try {
+    const [items] = await pool.query('SELECT * FROM items WHERE owner_id = ?', [req.params.ownerId]);
+    res.json(items);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// GET single item (item details page)
 app.get('/items/:id', async (req, res) => {
   try {
     const [rows] = await pool.query('SELECT * FROM items WHERE id = ?', [req.params.id]);
@@ -84,12 +99,22 @@ app.get('/items/:id', async (req, res) => {
   }
 });
 
-app.post('/items', async (req, res) => { //api post to add new item (member) to db
-  const { name, owner } = req.body;
+// CREATE item (list-item.html)
+app.post('/items', async (req, res) => {
+  const { name, owner, owner_id, category, price, description, image } = req.body;
   try {
     const [result] = await pool.query(
-      'INSERT INTO items (name, owner) VALUES (?, ?)',
-      [name, owner]
+      `INSERT INTO items (name, owner, owner_id, category, price, description, image)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [
+        name,
+        owner,
+        owner_id,
+        category || 'general',
+        price || 0,
+        description || '',
+        image || 'https://placehold.co/600x430?text=Item'
+      ]
     );
     res.status(201).json({ id: result.insertId, name, owner });
   } catch (err) {
@@ -98,32 +123,75 @@ app.post('/items', async (req, res) => { //api post to add new item (member) to 
   }
 });
 
+// UPDATE item
 app.put('/items/:id', async (req, res) => {
-  const { name, owner } = req.body;
+  const { name, price, description, category, image } = req.body;
   try {
     const [rows] = await pool.query('SELECT * FROM items WHERE id = ?', [req.params.id]);
     if (rows.length === 0) return res.status(404).json({ message: 'Item not found' });
 
     const item = rows[0];
-    const updatedName = name ?? item.name;
-    const updatedOwner = owner ?? item.owner;
-
     await pool.query(
-      'UPDATE items SET name = ?, owner = ? WHERE id = ?',
-      [updatedName, updatedOwner, req.params.id]
+      `UPDATE items SET name=?, price=?, description=?, category=?, image=? WHERE id=?`,
+      [
+        name ?? item.name,
+        price ?? item.price,
+        description ?? item.description,
+        category ?? item.category,
+        image ?? item.image,
+        req.params.id
+      ]
     );
-
-    res.json({ id: item.id, name: updatedName, owner: updatedOwner });
+    res.json({ message: 'Item updated' });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });
   }
 });
 
+// DELETE item
 app.delete('/items/:id', async (req, res) => {
   try {
     await pool.query('DELETE FROM items WHERE id = ?', [req.params.id]);
     res.json({ message: 'Item deleted' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// RENT an item
+app.post('/items/:id/rent', async (req, res) => {
+  const { renter } = req.body;
+  try {
+    const [rows] = await pool.query('SELECT * FROM items WHERE id = ?', [req.params.id]);
+    if (rows.length === 0) return res.status(404).json({ message: 'Item not found' });
+
+    const item = rows[0];
+    if (item.status === 'rented') {
+      return res.status(409).json({ message: 'Item is already rented' });
+    }
+
+    await pool.query(
+      'UPDATE items SET status = ?, renter = ? WHERE id = ?',
+      ['rented', renter, req.params.id]
+    );
+
+    res.json({ message: 'Item rented successfully' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// RETURN an item
+app.post('/items/:id/return', async (req, res) => {
+  try {
+    await pool.query(
+      'UPDATE items SET status = ?, renter = NULL WHERE id = ?',
+      ['active', req.params.id]
+    );
+    res.json({ message: 'Item returned successfully' });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });
