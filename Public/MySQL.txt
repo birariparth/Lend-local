@@ -1,5 +1,3 @@
-CREATE DATABASE IF NOT EXISTS lendlocal;
-
 USE lendlocal;
 
 CREATE TABLE IF NOT EXISTS users (
@@ -20,7 +18,9 @@ ALTER TABLE items ADD COLUMN price DECIMAL(10,2) DEFAULT 0;
 ALTER TABLE items ADD COLUMN image_url VARCHAR(255);
 ALTER TABLE items ADD COLUMN category VARCHAR(50);
 
+SET SQL_SAFE_UPDATES = 0;
 DELETE FROM items;
+SET SQL_SAFE_UPDATES = 1;
 
 INSERT INTO items (name, owner, price, image_url, category) VALUES
 ('Canon DSLR Camera', 'Parth', 500, 'https://placehold.co/400x250?text=Camera', 'Cameras'),
@@ -29,4 +29,17 @@ INSERT INTO items (name, owner, price, image_url, category) VALUES
 ('PlayStation 5', 'Parth', 700, 'https://placehold.co/400x250?text=PS5', 'Gaming'),
 ('Camping Tent', 'Ishan', 150, 'https://placehold.co/400x250?text=Tent', 'Camping'),
 ('Office Chair', 'Eshan', 100, 'https://placehold.co/400x250?text=Chair', 'Furniture');
+SELECT * FROM items;
+
+USE lendlocal;
+SELECT * FROM users;
+USE lendlocal;
+
+ALTER TABLE items ADD COLUMN owner_id INT;
+ALTER TABLE items ADD COLUMN description TEXT;
+ALTER TABLE items ADD COLUMN image VARCHAR(255);
+ALTER TABLE items ADD COLUMN status VARCHAR(20) DEFAULT 'active';
+ALTER TABLE items ADD COLUMN renter VARCHAR(100);
+
+DESCRIBE items;
 SELECT * FROM items;
