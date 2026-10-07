@@ -1,3 +1,4 @@
 node_modules/
 Sj.env
 sqlbackend.js
+.env
