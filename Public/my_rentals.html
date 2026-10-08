@@ -465,6 +465,21 @@
             color: #6b7280;
         }
 
+        .rental-status.waiting {
+            background: #fffbeb;
+            color: #b45309;
+        }
+
+        .return-btn {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #dc2626;
+        }
+
+        .return-btn:hover {
+            background: #fee2e2;
+        }
+
         .rental-content h3 {
             font-size: 19px;
             color: #111827;
@@ -844,33 +859,28 @@
     </footer>
 
 
-    <script>
+        <script>
 
-        const storedUser =
-            localStorage.getItem("loggedInUser");
-
+        const storedUser = localStorage.getItem("loggedInUser");
         let user = null;
 
-
-        if (storedUser) {
-
+        if (storedUser && storedUser !== "undefined") {
             try {
-
                 user = JSON.parse(storedUser);
-
             } catch (error) {
-
                 user = null;
-
             }
+        }
 
+        if (!user) {
+            window.location.href = "login.html";
         }
 
 
-        if (!user) {
-
-            window.location.href = "login.html";
-
+        function esc(value) {
+            return String(value ?? "").replace(/[&<>"']/g, function (c) {
+                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+            });
         }
 
 
@@ -881,91 +891,48 @@
                     ? user.name.substring(0, 6) + "..."
                     : user.name;
 
-
             document.getElementById("userArea").innerHTML = `
 
                 <div class="profile-container">
 
-                    <button
-                        class="profile-btn"
-                        id="profileBtn"
-                    >
-
+                    <button class="profile-btn" id="profileBtn">
                         <i data-lucide="user-round"></i>
-
-                        <span>${displayName}</span>
-
-                        <i
-                            data-lucide="chevron-down"
-                            class="profile-arrow"
-                        ></i>
-
+                        <span>${esc(displayName)}</span>
+                        <i data-lucide="chevron-down" class="profile-arrow"></i>
                     </button>
 
-
-                    <div
-                        class="profile-dropdown"
-                        id="profileDropdown"
-                    >
+                    <div class="profile-dropdown" id="profileDropdown">
 
                         <div class="profile-header">
-
                             <i data-lucide="circle-user-round"></i>
-
                             <div>
-
-                                <h4>${user.name}</h4>
-
+                                <h4>${esc(user.name)}</h4>
                                 <p>Welcome back!</p>
-
                             </div>
-
                         </div>
 
-
                         <hr>
-
 
                         <a href="profile.html">
-
                             <i data-lucide="user"></i>
-
                             <span>My Profile</span>
-
                         </a>
-
 
                         <a href="my_rentals.html">
-
                             <i data-lucide="package"></i>
-
                             <span>My Rentals</span>
-
                         </a>
-
 
                         <a href="my_listings.html">
-
                             <i data-lucide="clipboard-list"></i>
-
                             <span>My Listings</span>
-
                         </a>
-
 
                         <hr>
 
-
-                        <a
-                            href="#"
-                            class="logout"
-                            id="logoutBtn"
-                        >
-
+                        <a href="#" class="logout" id="logoutBtn">
                             <i data-lucide="log-out"></i>
-
                             <span>Logout</span>
-
                         </a>
 
                     </div>
@@ -974,145 +941,125 @@
 
             `;
 
-
             lucide.createIcons();
 
+            const profileBtn = document.getElementById("profileBtn");
+            const profileDropdown = document.getElementById("profileDropdown");
 
-            const profileBtn =
-                document.getElementById("profileBtn");
+            profileBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                profileDropdown.style.display =
+                    profileDropdown.style.display === "block" ? "none" : "block";
+            });
 
-            const profileDropdown =
-                document.getElementById("profileDropdown");
+            document.addEventListener("click", function () {
+                profileDropdown.style.display = "none";
+            });
 
-
-            profileBtn.addEventListener(
-                "click",
-                function (e) {
-
-                    e.stopPropagation();
-
-                    profileDropdown.style.display =
-                        profileDropdown.style.display === "block"
-                            ? "none"
-                            : "block";
-
-                }
-            );
-
-
-            document.addEventListener(
-                "click",
-                function () {
-
-                    profileDropdown.style.display =
-                        "none";
-
-                }
-            );
-
-
-            document
-                .getElementById("logoutBtn")
-                .addEventListener(
-                    "click",
-                    function (e) {
-
-                        e.preventDefault();
-
-                        localStorage.removeItem(
-                            "loggedInUser"
-                        );
-
-                        window.location.href =
-                            "login.html";
-
-                    }
-                );
+            document.getElementById("logoutBtn").addEventListener("click", function (e) {
+                e.preventDefault();
+                localStorage.removeItem("loggedInUser");
+                window.location.href = "login.html";
+            });
 
         }
 
 
         function updateCartCount() {
-
-            const cart =
-                JSON.parse(
-                    localStorage.getItem("cart")
-                ) || [];
-
-            document.getElementById(
-                "cartCount"
-            ).textContent = cart.length;
-
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            document.getElementById("cartCount").textContent = cart.length;
         }
 
 
         function openCart() {
-
-            window.location.href =
-                "cart.html";
-
+            window.location.href = "cart.html";
         }
 
 
         function searchItems() {
-
-            const search =
-                document
-                    .getElementById("searchInput")
-                    .value
-                    .trim();
+            const search = document.getElementById("searchInput").value.trim();
 
             if (!search) return;
 
-            window.location.href =
-                "index.html?search=" +
-                encodeURIComponent(search);
-
+            window.location.href = "index.html?search=" + encodeURIComponent(search);
         }
 
 
-        function getRentals() {
+        let allRentals = [];
+        let currentTab = "active";
 
-            return JSON.parse(
-                localStorage.getItem("rentals")
-            ) || [];
 
+        // active = waiting for the lender, or paid and still with me
+        function isActiveRental(r) {
+            if (r.payment_status === "submitted") return true;
+
+            return r.payment_status === "paid"
+                && r.item_status === "rented"
+                && Number(r.item_renter_id) === Number(user.id);
+        }
+
+
+        function rentalLabel(r) {
+            if (r.payment_status === "submitted") return "Awaiting lender confirmation";
+            if (r.payment_status === "rejected") return "Payment not received";
+            if (isActiveRental(r)) return "Active";
+            return "Returned";
+        }
+
+
+        async function loadRentals() {
+            try {
+                const res = await fetch("/api/rentals/mine/" + user.id);
+
+                if (!res.ok) {
+                    throw new Error("Failed to load rentals");
+                }
+
+                allRentals = await res.json();
+
+            } catch (err) {
+                console.log("Could not load rentals", err);
+                allRentals = [];
+            }
+
+            showRentals(currentTab, document.querySelector(".rental-tab.active"));
+        }
+
+
+        async function returnRental(itemId) {
+            if (!confirm("Return this item now?")) {
+                return;
+            }
+
+            try {
+                const res = await fetch("/items/" + itemId + "/return", { method: "POST" });
+                const data = await res.json();
+                alert(data.message);
+            } catch (err) {
+                alert("Something went wrong. Please try again.");
+            }
+
+            loadRentals();
         }
 
 
         function showRentals(type, selectedButton) {
 
-            document
-                .querySelectorAll(".rental-tab")
-                .forEach(function (button) {
+            currentTab = type;
 
-                    button.classList.remove("active");
+            document.querySelectorAll(".rental-tab").forEach(function (button) {
+                button.classList.remove("active");
+            });
 
-                });
+            if (selectedButton) {
+                selectedButton.classList.add("active");
+            }
 
+            const rentals = allRentals.filter(function (r) {
+                return type === "active" ? isActiveRental(r) : !isActiveRental(r);
+            });
 
-            selectedButton.classList.add("active");
-
-
-            const rentals =
-                getRentals().filter(function (rental) {
-
-                    if (type === "active") {
-
-                        return rental.status !== "completed";
-
-                    }
-
-                    return rental.status === "completed";
-
-                });
-
-
-            const container =
-                document.getElementById(
-                    "rentalsContainer"
-                );
-
+            const container = document.getElementById("rentalsContainer");
 
             if (rentals.length === 0) {
 
@@ -1121,33 +1068,20 @@
                     <div class="empty-state">
 
                         <div class="empty-icon">
-
                             <i data-lucide="package-open"></i>
-
                         </div>
 
                         <h2>No Rentals Yet</h2>
 
                         <p>
-                            You don't have any
-                            ${type === "active"
-                                ? "active"
-                                : "completed"
-                            }
-                            rentals at the moment.
-                            Browse nearby items and
+                            You don't have any ${type === "active" ? "active" : "completed"}
+                            rentals at the moment. Browse nearby items and
                             start renting something useful.
                         </p>
 
-                        <a
-                            href="index.html"
-                            class="browse-btn"
-                        >
-
+                        <a href="index.html" class="browse-btn">
                             <i data-lucide="search"></i>
-
                             Browse Items
-
                         </a>
 
                     </div>
@@ -1155,120 +1089,74 @@
                 `;
 
                 lucide.createIcons();
-
                 return;
-
             }
-
 
             container.innerHTML = `
 
                 <div class="rentals-grid">
 
-                    ${rentals.map(function (rental) {
+                    ${rentals.map(function (r) {
+
+                        const active = isActiveRental(r);
+                        const waiting = r.payment_status === "submitted";
+                        const statusClass = waiting ? "waiting" : (active ? "" : "completed");
+                        const canReturn = active && r.payment_status === "paid";
 
                         return `
 
                             <div class="rental-card">
 
                                 <div class="rental-image">
-
-                                    ${
-                                        rental.image
-                                            ? `<img
-                                                src="${rental.image}"
-                                                alt="${rental.name || "Rental Item"}"
-                                            >`
-                                            : `<i
-                                                data-lucide="package"
-                                            ></i>`
-                                    }
-
+                                    ${r.image
+                                        ? `<img src="${esc(r.image)}" alt="${esc(r.name)}">`
+                                        : `<i data-lucide="package"></i>`}
                                 </div>
-
 
                                 <div class="rental-content">
 
-                                    <span
-                                        class="rental-status ${
-                                            rental.status === "completed"
-                                                ? "completed"
-                                                : ""
-                                        }"
-                                    >
-
-                                        <i
-                                            data-lucide="${
-                                                rental.status === "completed"
-                                                    ? "check-circle"
-                                                    : "circle-check"
-                                            }"
-                                        ></i>
-
-                                        ${
-                                            rental.status === "completed"
-                                                ? "Completed"
-                                                : "Active"
-                                        }
-
+                                    <span class="rental-status ${statusClass}">
+                                        ${esc(rentalLabel(r))}
                                     </span>
 
-
-                                    <h3>
-                                        ${rental.name || "Rental Item"}
-                                    </h3>
-
+                                    <h3>${esc(r.name)}</h3>
 
                                     <p class="rental-category">
-                                        ${rental.category || "Item"}
+                                        ${esc(r.category || "Item")} · Owner: ${esc(r.owner)}
                                     </p>
-
 
                                     <div class="rental-info">
 
                                         <div class="rental-info-box">
-
-                                            <span>
-                                                Rental Period
-                                            </span>
-
+                                            <span>Rented for</span>
                                             <strong>
-                                                ${rental.startDate || "-"}
-                                                -
-                                                ${rental.endDate || "-"}
+                                                ${esc(r.days)} day(s) from
+                                                ${esc(new Date(r.created_at).toLocaleDateString())}
                                             </strong>
-
                                         </div>
 
-
                                         <div class="rental-info-box">
-
-                                            <span>
-                                                Rental Price
-                                            </span>
-
-                                            <strong>
-                                                ₹${rental.price || "0"}
-                                            </strong>
-
+                                            <span>Amount paid</span>
+                                            <strong>₹${esc(r.amount)}</strong>
                                         </div>
 
                                     </div>
 
-
                                     <div class="rental-actions">
 
-                                        <button
-                                            class="rental-btn view-btn"
-                                        >
-
-                                            <i
-                                                data-lucide="eye"
-                                            ></i>
-
-                                            View Rental
-
+                                        <button class="rental-btn view-btn"
+                                                onclick="window.location.href='item-details.html?id=${Number(r.item_id)}'">
+                                            <i data-lucide="eye"></i>
+                                            View Item
                                         </button>
+
+                                        ${canReturn ? `
+                                            <button class="rental-btn return-btn"
+                                                    onclick="returnRental(${Number(r.item_id)})">
+                                                <i data-lucide="undo-2"></i>
+                                                Return Item
+                                            </button>
+                                        ` : ""}
 
                                     </div>
 
@@ -1284,27 +1172,17 @@
 
             `;
 
-
             lucide.createIcons();
 
         }
 
 
         updateCartCount();
-
-
-        const activeTab =
-            document.querySelector(
-                ".rental-tab.active"
-            );
-
-        showRentals(
-            "active",
-            activeTab
-        );
-
-
         lucide.createIcons();
+
+        if (user) {
+            loadRentals();
+        }
 
     </script>
 

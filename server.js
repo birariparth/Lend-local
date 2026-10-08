@@ -241,6 +241,29 @@ app.post('/items/:id/mark-available', async (req, res) => {
   }
 });
 
+// Items a customer has rented or paid for
+app.get('/api/rentals/mine/:renterId', async (req, res) => {
+  try {
+    await releaseExpiredHolds();
+
+    const [rows] = await pool.query(
+      `SELECT p.id, p.days, p.amount, p.status AS payment_status, p.created_at,
+              i.id AS item_id, i.name, i.image, i.category, i.owner,
+              i.status AS item_status, i.renter_id AS item_renter_id
+       FROM payments p
+       JOIN items i ON i.id = p.item_id
+       WHERE p.renter_id = ? AND p.status IN ('submitted', 'paid', 'rejected')
+       ORDER BY p.created_at DESC`,
+      [req.params.renterId]
+    );
+
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 // ---------- UPI QR PAYMENTS ----------
 
 // Step 1: reserve the item and create a QR for the lender's UPI ID
