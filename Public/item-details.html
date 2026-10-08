@@ -556,6 +556,100 @@
 
         }
 
+        /* ===== UPI CHECKOUT POPUP ===== */
+
+        .checkout-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 5000;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .checkout-overlay.open {
+            display: flex;
+        }
+
+        .checkout-box {
+            background: white;
+            width: 92%;
+            max-width: 400px;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,.3);
+            text-align: center;
+        }
+
+        .checkout-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .checkout-head small {
+            color: #6B7280;
+        }
+
+        .co-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #6B7280;
+        }
+
+        .co-amount {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 14px 0;
+            color: #111827;
+        }
+
+        .checkout-box input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 10px;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        #coError {
+            color: #DC2626;
+            font-size: 13px;
+            min-height: 18px;
+            margin-bottom: 8px;
+        }
+
+        #coPayBtn {
+            width: 100%;
+            padding: 13px;
+            background: #2563EB;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #coPayBtn:disabled {
+            background: #9CA3AF;
+            cursor: not-allowed;
+        }
+
+        .co-note {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #6B7280;
+            line-height: 1.5;
+        }
+
     </style>
 </head>
 
@@ -672,9 +766,14 @@
                     <span id="availabilityText">Available for rental</span>
                 </div>
 
+                <!-- CHANGED: days picker + live total -->
                 <div class="info-row">
                     <i data-lucide="calendar-days"></i>
-                    <span>Flexible rental duration</span>
+                    <span>Rental days:</span>
+                    <input type="number" id="rentDays" value="1" min="1" max="30"
+                           oninput="updateTotal()"
+                           style="width:70px;padding:6px;border:1px solid #D1D5DB;border-radius:6px;">
+                    <strong>Total: ₹<span id="totalAmount">0</span></strong>
                 </div>
 
             </div>
@@ -710,6 +809,55 @@
         </div>
 
     </main>
+
+    <!-- NEW: UPI checkout popup -->
+
+    <div class="checkout-overlay" id="checkoutOverlay">
+        <div class="checkout-box">
+
+            <div class="checkout-head">
+                <div style="text-align:left;">
+                    <strong>Pay with UPI</strong><br>
+                    <small id="coItem"></small>
+                </div>
+                <button class="co-close" onclick="cancelCheckout()">✕</button>
+            </div>
+
+            <div class="co-amount">₹<span id="coAmount">0</span></div>
+
+            <img id="coQr" alt="UPI QR code"
+                 style="width:230px;height:230px;margin:0 auto 8px;display:block;">
+
+            <p style="font-size:13px;color:#374151;">
+                Paying <strong id="coLender"></strong><br>
+                UPI ID: <strong id="coUpiId"></strong>
+            </p>
+
+            <a id="coOpenApp" href="#"
+               style="display:inline-block;margin:10px 0;color:#2563EB;font-weight:600;font-size:14px;">
+                Open in UPI app (on phone)
+            </a>
+
+            <p class="co-note" style="margin-bottom:10px;">
+                Scan with any UPI app and pay the exact amount. Then enter the
+                12-digit UTR / reference number from the payment receipt.
+            </p>
+
+            <input type="text" id="coUtr" placeholder="12-digit UTR number"
+                   inputmode="numeric" maxlength="12"
+                   oninput="this.value = this.value.replace(/\D/g, '')">
+
+            <div id="coError"></div>
+
+            <button id="coPayBtn" onclick="submitUtr()">I've paid</button>
+
+            <p class="co-note">
+                This item is held for you for 15 minutes. The rental is final once
+                the lender confirms the payment.
+            </p>
+
+        </div>
+    </div>
 
     <!-- Footer -->
 
@@ -774,6 +922,7 @@
     const params = new URLSearchParams(window.location.search);
     const productId = params.get("id");
     let product = null;
+    let currentOrder = null;
 
 
     async function loadItem() {
@@ -831,6 +980,10 @@
             if (isRenter) {
                 returnBtn.style.display = "block";
             }
+        } else if (product.status === "pending") {
+            availabilityText.textContent = "Reserved - payment in progress";
+            rentBtn.disabled = true;
+            rentBtn.textContent = "Reserved";
         } else if (isOwner) {
             availabilityText.textContent = "Available for rental";
             rentBtn.disabled = true;
@@ -841,6 +994,15 @@
             rentBtn.disabled = false;
             rentBtn.textContent = "Rent Now";
         }
+
+        updateTotal();
+    }
+
+
+    function updateTotal() {
+        const days = parseInt(document.getElementById("rentDays").value, 10) || 0;
+        const price = product ? Number(product.price) : 0;
+        document.getElementById("totalAmount").textContent = days * price;
     }
 
 
@@ -908,6 +1070,8 @@
     }
 
 
+    // ===== RENT + UPI PAYMENT =====
+
     async function rentNow() {
         if (product && product.isFake) {
             alert("Rental booking for " + product.name + " will be available soon.");
@@ -920,24 +1084,136 @@
             return;
         }
 
+        const days = parseInt(document.getElementById("rentDays").value, 10);
+
+        if (!days || days < 1 || days > 30) {
+            alert("Please enter between 1 and 30 days.");
+            return;
+        }
+
+        const rentBtn = document.getElementById("rentBtn");
+        rentBtn.disabled = true;
+
         try {
-            const res = await fetch("/items/" + productId + "/rent", {
+            const res = await fetch("/api/payment/create-order", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    renter: user.name,
-                    renter_id: user.id
-                    })
+                    item_id: productId,
+                    renter_id: user.id,
+                    days: days
+                })
             });
 
-            const data = await res.json();
+            const order = await res.json();
 
-            alert(data.message);
+            if (!res.ok) {
+                alert(order.message);
+                loadItem();
+                return;
+            }
 
+            openCheckout(order);
             loadItem();
 
         } catch (err) {
             alert("Something went wrong. Please try again.");
+            rentBtn.disabled = false;
+        }
+    }
+
+
+    function openCheckout(order) {
+        currentOrder = order;
+
+        document.getElementById("coItem").textContent = order.item_name;
+        document.getElementById("coAmount").textContent = order.amount;
+        document.getElementById("coQr").src = order.qr;
+        document.getElementById("coLender").textContent = order.lender_name;
+        document.getElementById("coUpiId").textContent = order.upi_id;
+        document.getElementById("coOpenApp").href = order.upi_link;
+        document.getElementById("coUtr").value = "";
+        document.getElementById("coError").textContent = "";
+
+        const payBtn = document.getElementById("coPayBtn");
+        payBtn.disabled = false;
+        payBtn.textContent = "I've paid";
+
+        document.getElementById("checkoutOverlay").classList.add("open");
+    }
+
+
+    function closeCheckout() {
+        document.getElementById("checkoutOverlay").classList.remove("open");
+    }
+
+
+    async function cancelCheckout() {
+        if (!confirm("Cancel this payment? If you already paid, enter your UTR first instead.")) {
+            return;
+        }
+
+        const order = currentOrder;
+        currentOrder = null;
+        closeCheckout();
+
+        if (order) {
+            try {
+                await fetch("/api/payment/cancel", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ order_id: order.order_id, renter_id: user.id })
+                });
+            } catch (err) {}
+        }
+
+        loadItem();
+    }
+
+
+    async function submitUtr() {
+        const utr = document.getElementById("coUtr").value.trim();
+        const errorBox = document.getElementById("coError");
+        const payBtn = document.getElementById("coPayBtn");
+
+        if (!/^\d{12}$/.test(utr)) {
+            errorBox.textContent = "Enter the 12-digit UTR number.";
+            return;
+        }
+
+        errorBox.textContent = "";
+        payBtn.disabled = true;
+        payBtn.textContent = "Submitting...";
+
+        try {
+            const res = await fetch("/api/payment/submit", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    order_id: currentOrder.order_id,
+                    renter_id: user.id,
+                    utr: utr
+                })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                errorBox.textContent = data.message;
+                payBtn.disabled = false;
+                payBtn.textContent = "I've paid";
+                return;
+            }
+
+            currentOrder = null;
+            closeCheckout();
+            alert(data.message);
+            loadItem();
+
+        } catch (err) {
+            errorBox.textContent = "Network error. Please try again.";
+            payBtn.disabled = false;
+            payBtn.textContent = "I've paid";
         }
     }
 

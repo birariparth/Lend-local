@@ -1,12 +1,29 @@
 const express = require('express');
 const pool = require('./db');
 const bcrypt = require('bcrypt');
+const QRCode = require('qrcode');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = 3000;
 
 app.use(express.json());
 app.use(express.static('Public'));
+
+// Releases reservations whose 15-minute payment window ran out
+async function releaseExpiredHolds() {
+  await pool.query(
+    `UPDATE payments p JOIN items i ON i.id = p.item_id
+     SET p.status = 'expired'
+     WHERE p.status = 'created' AND i.status = 'pending'
+       AND i.renter_id = p.renter_id
+       AND i.hold_expires_at IS NOT NULL AND i.hold_expires_at < NOW()`
+  );
+  await pool.query(
+    `UPDATE items SET status = 'active', renter = NULL, renter_id = NULL, hold_expires_at = NULL
+     WHERE status = 'pending' AND hold_expires_at IS NOT NULL AND hold_expires_at < NOW()`
+  );
+}
 
 // ---------- LOGIN ----------
 app.post('/api/login', async (req, res) => {
@@ -78,6 +95,7 @@ app.post('/api/register', async (req, res) => {
 // GET all items (optional ?search=)
 app.get('/items', async (req, res) => {
   try {
+    await releaseExpiredHolds();
     const search = (req.query.search || '').trim();
     let items;
 
@@ -100,6 +118,7 @@ app.get('/items', async (req, res) => {
 // GET items belonging to one user
 app.get('/items/mine/:ownerId', async (req, res) => {
   try {
+    await releaseExpiredHolds();
     const [items] = await pool.query('SELECT * FROM items WHERE owner_id = ?', [req.params.ownerId]);
     res.json(items);
   } catch (err) {
@@ -111,6 +130,7 @@ app.get('/items/mine/:ownerId', async (req, res) => {
 // GET single item
 app.get('/items/:id', async (req, res) => {
   try {
+    await releaseExpiredHolds();
     const [rows] = await pool.query('SELECT * FROM items WHERE id = ?', [req.params.id]);
     if (rows.length === 0) return res.status(404).json({ message: 'Item not found' });
     res.json(rows[0]);
@@ -184,48 +204,248 @@ app.delete('/items/:id', async (req, res) => {
   }
 });
 
-// RENT an item
-app.post('/items/:id/rent', async (req, res) => {
-  const { renter, renter_id } = req.body;
+// RETURN an item
+app.post('/items/:id/return', async (req, res) => {
   try {
-    const [rows] = await pool.query('SELECT * FROM items WHERE id = ?', [req.params.id]);
-    if (rows.length === 0) return res.status(404).json({ message: 'Item not found' });
-
-    const item = rows[0];
-
-    // Goal 1: lenders can't rent their own item
-    const ownsById = item.owner_id !== null && Number(item.owner_id) === Number(renter_id);
-    const ownsByName = item.owner_id === null && item.owner === renter;
-    if (ownsById || ownsByName) {
-      return res.status(403).json({ message: 'You cannot rent your own item' });
-    }
-
-    // Goal 3: only succeeds if still active (prevents double-renting)
-    const [result] = await pool.query(
-      `UPDATE items SET status = 'rented', renter = ?, renter_id = ?
-       WHERE id = ? AND status = 'active'`,
-      [renter, renter_id, req.params.id]
+    await pool.query(
+      `UPDATE items SET status = 'active', renter = NULL, renter_id = NULL, hold_expires_at = NULL WHERE id = ?`,
+      [req.params.id]
     );
-
-    if (result.affectedRows === 0) {
-      return res.status(409).json({ message: 'Item is already rented' });
-    }
-
-    res.json({ message: 'Item rented successfully' });
+    res.json({ message: 'Item returned successfully' });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });
   }
 });
 
-// RETURN an item
-app.post('/items/:id/return', async (req, res) => {
+// ---------- UPI QR PAYMENTS ----------
+
+// Step 1: reserve the item and create a QR for the lender's UPI ID
+app.post('/api/payment/create-order', async (req, res) => {
+  const { item_id, renter_id } = req.body;
+  const days = parseInt(req.body.days, 10);
+
+  if (!days || days < 1 || days > 30) {
+    return res.status(400).json({ message: 'Rental days must be between 1 and 30' });
+  }
+
   try {
-    await pool.query(
-      `UPDATE items SET status = 'active', renter = NULL, renter_id = NULL WHERE id = ?`,
-      [req.params.id]
+    await releaseExpiredHolds();
+
+    const [renters] = await pool.query('SELECT id, name FROM users WHERE id = ?', [renter_id]);
+    if (renters.length === 0) return res.status(401).json({ message: 'Please log in again' });
+
+    const [rows] = await pool.query('SELECT * FROM items WHERE id = ?', [item_id]);
+    if (rows.length === 0) return res.status(404).json({ message: 'Item not found' });
+    const item = rows[0];
+
+    if (item.owner_id !== null && Number(item.owner_id) === Number(renter_id)) {
+      return res.status(403).json({ message: 'You cannot rent your own item' });
+    }
+    if (item.status !== 'active') {
+      return res.status(409).json({ message: 'Item is not available' });
+    }
+    if (item.owner_id === null) {
+      return res.status(400).json({ message: 'This item has no registered lender, so it cannot be paid for.' });
+    }
+
+    const [lenders] = await pool.query('SELECT name, upi_id FROM users WHERE id = ?', [item.owner_id]);
+    if (lenders.length === 0 || !lenders[0].upi_id) {
+      return res.status(400).json({ message: "The lender hasn't added a UPI ID yet." });
+    }
+    const lender = lenders[0];
+
+    const amount = Number(item.price) * days;
+    if (amount < 1) {
+      return res.status(400).json({ message: 'Item price must be at least ₹1' });
+    }
+
+    // Reserve atomically so two people can't both start paying
+    const [hold] = await pool.query(
+      `UPDATE items
+       SET status = 'pending', renter = ?, renter_id = ?,
+           hold_expires_at = DATE_ADD(NOW(), INTERVAL 15 MINUTE)
+       WHERE id = ? AND status = 'active'`,
+      [renters[0].name, renter_id, item.id]
     );
-    res.json({ message: 'Item returned successfully' });
+    if (hold.affectedRows === 0) {
+      return res.status(409).json({ message: 'Someone else is renting this item right now' });
+    }
+
+    const orderId = 'ORD' + crypto.randomBytes(6).toString('hex').toUpperCase();
+
+    await pool.query(
+      `INSERT INTO payments (item_id, renter_id, lender_id, days, amount, order_id)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [item.id, renter_id, item.owner_id, days, amount, orderId]
+    );
+
+    const upiLink =
+      `upi://pay?pa=${encodeURIComponent(lender.upi_id).replace('%40', '@')}` +
+      `&pn=${encodeURIComponent(lender.name)}` +
+      `&am=${amount.toFixed(2)}&cu=INR` +
+      `&tn=${encodeURIComponent('LendLocal ' + orderId)}`;
+
+    const qr = await QRCode.toDataURL(upiLink, { width: 260, margin: 1 });
+
+    res.json({
+      order_id: orderId,
+      amount,
+      item_name: item.name,
+      lender_name: lender.name,
+      upi_id: lender.upi_id,
+      upi_link: upiLink,
+      qr
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Could not start payment' });
+  }
+});
+
+// Step 2: customer submits the UTR after paying
+app.post('/api/payment/submit', async (req, res) => {
+  const { order_id, renter_id } = req.body;
+  const utr = String(req.body.utr || '').trim();
+
+  if (!/^\d{12}$/.test(utr)) {
+    return res.status(400).json({ message: 'UTR must be exactly 12 digits' });
+  }
+
+  try {
+    await releaseExpiredHolds();
+
+    const [rows] = await pool.query(
+      `SELECT * FROM payments WHERE order_id = ? AND renter_id = ? AND status = 'created'`,
+      [order_id, renter_id]
+    );
+    if (rows.length === 0) {
+      return res.status(404).json({ message: 'This order expired or was cancelled. Please start again.' });
+    }
+    const payment = rows[0];
+
+    try {
+      await pool.query(
+        `UPDATE payments SET utr = ?, status = 'submitted' WHERE id = ?`,
+        [utr, payment.id]
+      );
+    } catch (err) {
+      if (err.code === 'ER_DUP_ENTRY') {
+        return res.status(409).json({ message: 'This UTR was already used for another order' });
+      }
+      throw err;
+    }
+
+    // Keep the item reserved until the lender decides
+    await pool.query(
+      `UPDATE items SET hold_expires_at = NULL
+       WHERE id = ? AND status = 'pending' AND renter_id = ?`,
+      [payment.item_id, renter_id]
+    );
+
+    res.json({ message: 'Payment submitted! The lender will confirm it shortly.' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Customer closes the popup before paying
+app.post('/api/payment/cancel', async (req, res) => {
+  const { order_id, renter_id } = req.body;
+
+  try {
+    const [rows] = await pool.query(
+      `SELECT * FROM payments WHERE order_id = ? AND renter_id = ? AND status = 'created'`,
+      [order_id, renter_id]
+    );
+    if (rows.length === 0) return res.json({ message: 'Nothing to cancel' });
+
+    await pool.query(`UPDATE payments SET status = 'cancelled' WHERE id = ?`, [rows[0].id]);
+    await pool.query(
+      `UPDATE items SET status = 'active', renter = NULL, renter_id = NULL, hold_expires_at = NULL
+       WHERE id = ? AND status = 'pending' AND renter_id = ?`,
+      [rows[0].item_id, renter_id]
+    );
+
+    res.json({ message: 'Payment cancelled' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Lender: payments waiting for confirmation
+app.get('/api/payments/awaiting/:lenderId', async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      `SELECT p.id, p.amount, p.days, p.utr, p.created_at,
+              i.name AS item_name, u.name AS renter_name
+       FROM payments p
+       JOIN items i ON i.id = p.item_id
+       JOIN users u ON u.id = p.renter_id
+       WHERE p.lender_id = ? AND p.status = 'submitted'
+       ORDER BY p.created_at`,
+      [req.params.lenderId]
+    );
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Lender confirms the money arrived -> item becomes rented
+app.post('/api/payment/:id/confirm', async (req, res) => {
+  const { lender_id } = req.body;
+
+  try {
+    const [rows] = await pool.query(
+      `SELECT * FROM payments WHERE id = ? AND lender_id = ? AND status = 'submitted'`,
+      [req.params.id, lender_id]
+    );
+    if (rows.length === 0) return res.status(404).json({ message: 'Payment not found' });
+    const pay = rows[0];
+
+    const [renters] = await pool.query('SELECT name FROM users WHERE id = ?', [pay.renter_id]);
+
+    const [result] = await pool.query(
+      `UPDATE items SET status = 'rented', renter = ?, renter_id = ?, hold_expires_at = NULL
+       WHERE id = ? AND status = 'pending' AND renter_id = ?`,
+      [renters[0].name, pay.renter_id, pay.item_id, pay.renter_id]
+    );
+    if (result.affectedRows === 0) {
+      return res.status(409).json({ message: 'This item is no longer reserved for that payment' });
+    }
+
+    await pool.query(`UPDATE payments SET status = 'paid' WHERE id = ?`, [pay.id]);
+    res.json({ message: 'Payment confirmed. Item is now rented.' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Lender says the money never arrived -> item becomes available again
+app.post('/api/payment/:id/reject', async (req, res) => {
+  const { lender_id } = req.body;
+
+  try {
+    const [rows] = await pool.query(
+      `SELECT * FROM payments WHERE id = ? AND lender_id = ? AND status = 'submitted'`,
+      [req.params.id, lender_id]
+    );
+    if (rows.length === 0) return res.status(404).json({ message: 'Payment not found' });
+    const pay = rows[0];
+
+    await pool.query(`UPDATE payments SET status = 'rejected' WHERE id = ?`, [pay.id]);
+    await pool.query(
+      `UPDATE items SET status = 'active', renter = NULL, renter_id = NULL, hold_expires_at = NULL
+       WHERE id = ? AND status = 'pending' AND renter_id = ?`,
+      [pay.item_id, pay.renter_id]
+    );
+
+    res.json({ message: 'Payment rejected. Item is available again.' });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });

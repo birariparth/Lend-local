@@ -406,6 +406,74 @@
             font-size: 14px;
         }
 
+        /* NEW: payments waiting for lender confirmation */
+
+        .pending-box {
+            display: none;
+            background: #fff;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .pending-box h3 {
+            margin-bottom: 4px;
+        }
+
+        .pending-box > p {
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .pending-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 14px 0;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .pending-row small {
+            color: #6b7280;
+        }
+
+        .pending-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .confirm-btn,
+        .reject-btn {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 7px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .confirm-btn {
+            background: #16a34a;
+            color: #fff;
+        }
+
+        .confirm-btn:hover {
+            background: #15803d;
+        }
+
+        .reject-btn {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .reject-btn:hover {
+            background: #fee2e2;
+        }
+
         .listing-search {
             display: grid;
             grid-template-columns: 1fr 200px 200px;
@@ -892,10 +960,12 @@
             <p>Manage, track, and edit your rental listings.</p>
         </div>
 
-        <button class="add-listing-btn" id="addListingBtn">
-    <i data-lucide="plus"></i>
-    Add New Listing
-</button>
+        <!-- FIXED: this button had no click action -->
+        <button class="add-listing-btn" id="addListingBtn"
+                onclick="window.location.href='list_item.html'">
+            <i data-lucide="plus"></i>
+            Add New Listing
+        </button>
 
     </section>
 
@@ -926,6 +996,14 @@
             <span>Rental Requests</span>
         </div>
 
+    </section>
+
+
+    <!-- NEW: payments waiting for the lender to confirm -->
+    <section class="pending-box" id="pendingBox">
+        <h3>Payments waiting for your confirmation</h3>
+        <p>Check your UPI app first. Only confirm once the money has reached you.</p>
+        <div id="pendingList"></div>
     </section>
 
 
@@ -1071,6 +1149,14 @@
     let listings = [];
 
 
+    // Escapes text before it goes into innerHTML
+    function esc(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+    }
+
+
     function setupDropdown(dropdown, type) {
         const button = dropdown.querySelector(".select-button");
         const options = dropdown.querySelectorAll(".select-option");
@@ -1129,10 +1215,10 @@
             return;
         }
 
-        const user = JSON.parse(storedUser);
+        const currentUser = JSON.parse(storedUser);
 
         try {
-            const response = await fetch("/items/mine/" + user.id);
+            const response = await fetch("/items/mine/" + currentUser.id);
 
             if (!response.ok) {
                 throw new Error("Failed to load listings");
@@ -1163,6 +1249,82 @@
             showListings();
             updateStats();
         }
+    }
+
+
+    // NEW: payments waiting for this lender to confirm
+    async function loadPending() {
+        if (!user) return;
+
+        const box = document.getElementById("pendingBox");
+        const list = document.getElementById("pendingList");
+
+        try {
+            const res = await fetch("/api/payments/awaiting/" + user.id);
+
+            if (!res.ok) {
+                box.style.display = "none";
+                return;
+            }
+
+            const rows = await res.json();
+
+            if (rows.length === 0) {
+                box.style.display = "none";
+                return;
+            }
+
+            box.style.display = "block";
+
+            list.innerHTML = rows.map(p => `
+                <div class="pending-row">
+                    <div>
+                        <strong>${esc(p.item_name)}</strong>
+                        - ₹${esc(p.amount)} for ${esc(p.days)} day(s)<br>
+                        <small>From ${esc(p.renter_name)} · UTR ${esc(p.utr)}</small>
+                    </div>
+                    <div class="pending-actions">
+                        <button class="confirm-btn" onclick="decidePayment(${Number(p.id)}, 'confirm')">
+                            Confirm received
+                        </button>
+                        <button class="reject-btn" onclick="decidePayment(${Number(p.id)}, 'reject')">
+                            Not received
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+
+        } catch (err) {
+            box.style.display = "none";
+        }
+    }
+
+
+    async function decidePayment(id, action) {
+        if (action === "reject" && !confirm("Reject this payment? The item becomes available again.")) {
+            return;
+        }
+
+        if (action === "confirm" && !confirm("Confirm only if the money is in your account. Continue?")) {
+            return;
+        }
+
+        try {
+            const res = await fetch("/api/payment/" + id + "/" + action, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ lender_id: user.id })
+            });
+
+            const data = await res.json();
+            showToast(data.message);
+
+        } catch (err) {
+            showToast("Something went wrong.");
+        }
+
+        loadPending();
+        loadListings();
     }
 
 
@@ -1198,19 +1360,19 @@
 
             card.innerHTML = `
                 <div class="card-image-box">
-                    <span class="status ${listing.status}">${listing.status}</span>
-                    <img src="${listing.image}" alt="${listing.title}">
+                    <span class="status ${esc(listing.status)}">${esc(listing.status)}</span>
+                    <img src="${esc(listing.image)}" alt="${esc(listing.title)}">
                 </div>
 
                 <div class="product-info">
 
                     <div class="card-header-row">
-                        <h3>${listing.title}</h3>
+                        <h3>${esc(listing.title)}</h3>
                         <span class="rating">⭐ ${listing.rating || 0}</span>
                     </div>
 
                     <div class="price">
-                        ₹${listing.price || 0}
+                        ₹${esc(listing.price || 0)}
                         <small>/ day</small>
                     </div>
 
@@ -1221,13 +1383,13 @@
                     </div>
 
                     <div class="listing-buttons">
-                        <button class="edit-btn" data-id="${listing.id}">
+                        <button class="edit-btn" data-id="${esc(listing.id)}">
                             <i data-lucide="square-pen"></i> Edit
                         </button>
-                        <button class="analytics-btn" data-id="${listing.id}">
+                        <button class="analytics-btn" data-id="${esc(listing.id)}">
                             <i data-lucide="bar-chart-3"></i> Analytics
                         </button>
-                        <button class="delete-btn" data-id="${listing.id}">
+                        <button class="delete-btn" data-id="${esc(listing.id)}">
                             <i data-lucide="trash-2"></i> Delete
                         </button>
                     </div>
@@ -1357,7 +1519,7 @@
 
                 <button class="profile-btn" id="profileBtn">
                     <i data-lucide="user-round"></i>
-                    <span>${displayName}</span>
+                    <span>${esc(displayName)}</span>
                     <i data-lucide="chevron-down"></i>
                 </button>
 
@@ -1366,7 +1528,7 @@
                     <div class="profile-header">
                         <i data-lucide="circle-user-round"></i>
                         <div>
-                            <h4>${user.name}</h4>
+                            <h4>${esc(user.name)}</h4>
                             <p>Welcome back!</p>
                         </div>
                     </div>
@@ -1413,6 +1575,7 @@
     lucide.createIcons();
     updateCartCount();
     loadListings();
+    loadPending();
 
 </script>
 
