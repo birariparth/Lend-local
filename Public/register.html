@@ -175,6 +175,31 @@
             text-decoration: underline;
         }
 
+        .role-toggle { 
+            display:flex; 
+            gap:12px; 
+            margin-bottom:20px; 
+        }
+        .role-option { 
+            flex:1; 
+            border:1px solid #ccc; 
+            border-radius:10px; 
+            padding:12px; 
+            cursor:pointer; 
+            text-align:center; 
+        }
+        .role-option input { 
+            display:none; 
+        }
+        .role-option small { 
+            color:#777;    
+            font-weight:normal; 
+        }
+        .role-option:has(input:checked) { 
+            border-color:#2E7D32; 
+            background:#E8F5E9; 
+        }
+
         @media (max-width: 600px) {
 
             nav {
@@ -223,6 +248,16 @@
             </p>
 
             <form id="registerForm">
+                <div class="role-toggle">
+                    <label class="role-option">
+                        <input type="radio" name="role" value="customer" checked>
+                        <span>Customer<br><small>I want to rent items</small></span>
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="lender">
+                        <span>Lender<br><small>I want to list items</small></span>
+                    </label>
+                </div>
 
                 <div class="form-group">
 
@@ -297,6 +332,21 @@
                         required
                     >
 
+                </div>
+
+                <div id="lenderFields" style="display:none;">
+                    <div class="form-group">
+                        <label>UPI ID (required for payouts)</label>
+                        <input type="text" id="upiId" placeholder="e.g. name@okaxis">
+                    </div>
+                    <div class="form-group">
+                        <label>Bank Account Number (optional)</label>
+                        <input type="text" id="bankAccount" placeholder="Account number">
+                    </div>
+                    <div class="form-group">
+                        <label>IFSC Code (optional)</label>
+                        <input type="text" id="bankIfsc" placeholder="e.g. HDFC0001234">
+                    </div>
                 </div>
 
                 <button

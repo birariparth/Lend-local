@@ -835,6 +835,7 @@
             availabilityText.textContent = "Available for rental";
             rentBtn.disabled = true;
             rentBtn.textContent = "This is your item";
+            document.querySelector(".cart-btn").disabled = true;
         } else {
             availabilityText.textContent = "Available for rental";
             rentBtn.disabled = false;
@@ -857,19 +858,46 @@
     function addToCart() {
         if (!product) return;
 
+        if (product.isFake) {
+            alert("Rental booking for " + product.name + " will be available soon.");
+            return;
+        }
+
+        if (!user) {
+            alert("Please log in to add items to your cart.");
+            window.location.href = "login.html";
+            return;
+        }
+
+        const isOwnItem = product.owner_id
+            ? Number(product.owner_id) === Number(user.id)
+            : product.owner === user.name;
+
+        if (isOwnItem) {
+            alert("You cannot add your own item to the cart.");
+            return;
+        }
+
+        if (product.status === "rented") {
+            alert(product.name + " is currently rented.");
+            return;
+        }
+
         let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-        const exists = cart.some(item => item.id === productId);
-
-        if (exists) {
+        if (cart.some(item => Number(item.id) === Number(product.id))) {
             alert("This item is already in your cart.");
             return;
         }
 
         cart.push({
-            id: productId,
+            id: product.id,
             name: product.name,
-            price: product.price
+            owner: product.owner,
+            owner_id: product.owner_id,
+            price: Number(product.price),
+            image_url: product.image,
+            category: product.category
         });
 
         localStorage.setItem("cart", JSON.stringify(cart));
@@ -896,7 +924,7 @@
             const res = await fetch("/items/" + productId + "/rent", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ renter: user.name })
+                body: JSON.stringify({ renter: user.name, renter_id: user.id })
             });
 
             const data = await res.json();
@@ -935,21 +963,8 @@
 
 
     function searchItems() {
-
-        const search =
-            document.getElementById("searchInput").value.trim();
-
-
-        if (search === "") {
-
-            alert("Please enter an item to search.");
-
-        } else {
-
-            alert("Searching for: " + search);
-
-        }
-
+        const search = document.getElementById("searchInput").value.trim();
+        window.location.href = "index.html?search=" + encodeURIComponent(search);
     }
 
 

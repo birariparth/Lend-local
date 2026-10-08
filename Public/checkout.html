@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - LendLocal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #F3F4F6; color: #1F2937; }
+        .page { width: 85%; max-width: 700px; margin: 50px auto; }
+        .back { color: #2563EB; text-decoration: none; font-weight: 600; }
+        h1 { margin: 20px 0; }
+        .box { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; padding: 24px; }
+        .row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #E5E7EB; }
+        .total { display: flex; justify-content: space-between; margin-top: 18px; font-size: 20px; font-weight: 700; }
+        button { width: 100%; margin-top: 20px; padding: 14px; border: none; border-radius: 10px; background: #2563EB; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+        button:disabled { background: #9CA3AF; cursor: not-allowed; }
+        #message { margin-top: 16px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <a class="back" href="cart.html">Back to cart</a>
+        <h1>Checkout</h1>
+        <div class="box" id="checkoutBox"></div>
+        <div id="message"></div>
+    </div>
+
+<script>
+    const storedUser = localStorage.getItem("loggedInUser");
+    const user = storedUser && storedUser !== "undefined" ? JSON.parse(storedUser) : null;
+
+    function getCart() {
+        return JSON.parse(localStorage.getItem("cart")) || [];
+    }
+
+    function showCart() {
+        const cart = getCart();
+        const box = document.getElementById("checkoutBox");
+
+        if (cart.length === 0) {
+            box.innerHTML = '<p>Your cart is empty. <a href="index.html">Browse items</a></p>';
+            return;
+        }
+
+        let total = 0;
+        let html = "";
+
+        cart.forEach(item => {
+            total += Number(item.price) || 0;
+            html += `<div class="row">
+                        <span>${item.name} (Owner: ${item.owner})</span>
+                        <span>₹${item.price} / day</span>
+                     </div>`;
+        });
+
+        html += `<div class="total"><span>Total</span><span>₹${total} / day</span></div>`;
+        html += `<button id="confirmBtn" onclick="confirmRental()">Confirm Rental</button>`;
+
+        box.innerHTML = html;
+    }
+
+    async function confirmRental() {
+        document.getElementById("confirmBtn").disabled = true;
+
+        const cart = getCart();
+        const remaining = [];
+        const errors = [];
+        let rentedCount = 0;
+
+        for (const item of cart) {
+            try {
+                const res = await fetch(`/items/${item.id}/rent`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ renter: user.name, renter_id: user.id })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    rentedCount++;
+                } else {
+                    errors.push(item.name + ": " + data.message);
+                    remaining.push(item);
+                }
+            } catch (err) {
+                errors.push(item.name + ": could not reach the server");
+                remaining.push(item);
+            }
+        }
+
+        localStorage.setItem("cart", JSON.stringify(remaining));
+
+        let msg = "";
+        if (rentedCount > 0) {
+            msg += rentedCount + " item(s) rented. <a href='my_rentals.html'>View My Rentals</a><br>";
+        }
+        if (errors.length > 0) {
+            msg += "Could not rent:<br>" + errors.join("<br>");
+        }
+        document.getElementById("message").innerHTML = msg;
+
+        showCart();
+    }
+
+    if (!user) {
+        alert("Please log in to checkout.");
+        window.location.href = "login.html";
+    } else {
+        showCart();
+    }
+</script>
+</body>
+</html>

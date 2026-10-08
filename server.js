@@ -14,14 +14,12 @@ app.post('/api/login', async (req, res) => {
 
   try {
     const [rows] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
-
     if (rows.length === 0) {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
 
     const user = rows[0];
     const match = await bcrypt.compare(password, user.password);
-
     if (!match) {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
@@ -31,7 +29,8 @@ app.post('/api/login', async (req, res) => {
       id: user.id,
       name: user.name,
       email: user.email,
-      phone: user.phone
+      phone: user.phone,
+      role: user.role
     });
   } catch (err) {
     console.error(err);
@@ -41,7 +40,12 @@ app.post('/api/login', async (req, res) => {
 
 // ---------- REGISTER ----------
 app.post('/api/register', async (req, res) => {
-  const { name, email, phone, password } = req.body;
+  const { name, email, phone, password, role, upi_id, bank_account_number, bank_ifsc } = req.body;
+  const userRole = role === 'lender' ? 'lender' : 'customer';
+
+  if (userRole === 'lender' && (!upi_id || !upi_id.trim())) {
+    return res.status(400).json({ message: 'Lenders must provide a UPI ID' });
+  }
 
   try {
     const [existing] = await pool.query('SELECT id FROM users WHERE email = ?', [email]);
@@ -52,8 +56,14 @@ app.post('/api/register', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     await pool.query(
-      'INSERT INTO users (name, email, phone, password) VALUES (?, ?, ?, ?)',
-      [name, email, phone, hashedPassword]
+      `INSERT INTO users (name, email, phone, password, role, upi_id, bank_account_number, bank_ifsc)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        name, email, phone, hashedPassword, userRole,
+        userRole === 'lender' ? upi_id.trim() : null,
+        userRole === 'lender' ? (bank_account_number || null) : null,
+        userRole === 'lender' ? (bank_ifsc || null) : null
+      ]
     );
 
     res.status(201).json({ message: 'Account created! Redirecting to login...' });
@@ -65,10 +75,21 @@ app.post('/api/register', async (req, res) => {
 
 // ---------- ITEMS ----------
 
-// GET all items (browse page)
+// GET all items (optional ?search=)
 app.get('/items', async (req, res) => {
   try {
-    const [items] = await pool.query('SELECT * FROM items');
+    const search = (req.query.search || '').trim();
+    let items;
+
+    if (search) {
+      [items] = await pool.query(
+        'SELECT * FROM items WHERE name LIKE ? OR category LIKE ? OR description LIKE ?',
+        [`%${search}%`, `%${search}%`, `%${search}%`]
+      );
+    } else {
+      [items] = await pool.query('SELECT * FROM items');
+    }
+
     res.json(items);
   } catch (err) {
     console.error(err);
@@ -76,7 +97,7 @@ app.get('/items', async (req, res) => {
   }
 });
 
-// GET items belonging to one user (My Listings page)
+// GET items belonging to one user
 app.get('/items/mine/:ownerId', async (req, res) => {
   try {
     const [items] = await pool.query('SELECT * FROM items WHERE owner_id = ?', [req.params.ownerId]);
@@ -87,7 +108,7 @@ app.get('/items/mine/:ownerId', async (req, res) => {
   }
 });
 
-// GET single item (item details page)
+// GET single item
 app.get('/items/:id', async (req, res) => {
   try {
     const [rows] = await pool.query('SELECT * FROM items WHERE id = ?', [req.params.id]);
@@ -99,17 +120,20 @@ app.get('/items/:id', async (req, res) => {
   }
 });
 
-// CREATE item (list-item.html)
+// CREATE item (lenders only)
 app.post('/items', async (req, res) => {
   const { name, owner, owner_id, category, price, description, image } = req.body;
   try {
+    const [users] = await pool.query('SELECT role FROM users WHERE id = ?', [owner_id]);
+    if (users.length === 0 || users[0].role !== 'lender') {
+      return res.status(403).json({ message: 'Only lenders can list items' });
+    }
+
     const [result] = await pool.query(
       `INSERT INTO items (name, owner, owner_id, category, price, description, image)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [
-        name,
-        owner,
-        owner_id,
+        name, owner, owner_id,
         category || 'general',
         price || 0,
         description || '',
@@ -162,20 +186,30 @@ app.delete('/items/:id', async (req, res) => {
 
 // RENT an item
 app.post('/items/:id/rent', async (req, res) => {
-  const { renter } = req.body;
+  const { renter, renter_id } = req.body;
   try {
     const [rows] = await pool.query('SELECT * FROM items WHERE id = ?', [req.params.id]);
     if (rows.length === 0) return res.status(404).json({ message: 'Item not found' });
 
     const item = rows[0];
-    if (item.status === 'rented') {
-      return res.status(409).json({ message: 'Item is already rented' });
+
+    // Goal 1: lenders can't rent their own item
+    const ownsById = item.owner_id !== null && Number(item.owner_id) === Number(renter_id);
+    const ownsByName = item.owner_id === null && item.owner === renter;
+    if (ownsById || ownsByName) {
+      return res.status(403).json({ message: 'You cannot rent your own item' });
     }
 
-    await pool.query(
-      'UPDATE items SET status = ?, renter = ? WHERE id = ?',
-      ['rented', renter, req.params.id]
+    // Goal 3: only succeeds if still active (prevents double-renting)
+    const [result] = await pool.query(
+      `UPDATE items SET status = 'rented', renter = ?, renter_id = ?
+       WHERE id = ? AND status = 'active'`,
+      [renter, renter_id, req.params.id]
     );
+
+    if (result.affectedRows === 0) {
+      return res.status(409).json({ message: 'Item is already rented' });
+    }
 
     res.json({ message: 'Item rented successfully' });
   } catch (err) {
@@ -188,8 +222,8 @@ app.post('/items/:id/rent', async (req, res) => {
 app.post('/items/:id/return', async (req, res) => {
   try {
     await pool.query(
-      'UPDATE items SET status = ?, renter = NULL WHERE id = ?',
-      ['active', req.params.id]
+      `UPDATE items SET status = 'active', renter = NULL, renter_id = NULL WHERE id = ?`,
+      [req.params.id]
     );
     res.json({ message: 'Item returned successfully' });
   } catch (err) {

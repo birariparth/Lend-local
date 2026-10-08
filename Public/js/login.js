@@ -21,7 +21,8 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
                 id: data.id,
                 name: data.name,
                 email: data.email,
-                phone: data.phone
+                phone: data.phone,
+                role: data.role
             }));
 
         messageEl.style.color = 'green';

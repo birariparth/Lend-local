@@ -736,15 +736,8 @@
     <script>
 
         function searchItems() {
-
-            const search =
-                document.getElementById("searchInput").value;
-
-            if (search === "") {
-                return;
-            }
-
-            console.log("Searching for: " + search);
+            const search = document.getElementById("searchInput").value.trim();
+            loadProducts(search);
         }
 
 
@@ -761,92 +754,71 @@
         // ADD ITEM TO CART
 
         async function addToCart(itemId) {
+        try {
+            const stored = localStorage.getItem("loggedInUser");
+            const currentUser = stored && stored !== "undefined" ? JSON.parse(stored) : null;
 
-            try {
-
-                const response =
-                    await fetch(`/items/${itemId}`);
-
-                if (!response.ok) {
-                    throw new Error("Item not found");
-                }
-
-                const item = await response.json();
-
-                let cart =
-                    JSON.parse(localStorage.getItem("cart")) || [];
-
-
-                // Check if item already exists
-
-                const existingItem =
-                    cart.find(cartItem => cartItem.id === item.id);
-
-
-                if (existingItem) {
-
-                    alert(
-                        item.name + " is already in your cart."
-                    );
-
-                    return;
-                }
-
-
-                // Add item
-
-                cart.push({
-
-                    id: item.id,
-
-                    name: item.name,
-
-                    owner: item.owner,
-
-                    price: Number(item.price),
-
-                    image_url: item.image,
-
-                    category: item.category
-
-                });
-
-
-                localStorage.setItem(
-                    "cart",
-                    JSON.stringify(cart)
-                );
-
-
-                updateCartCount();
-
-
-                alert(
-                    item.name + " added to cart!"
-                );
-
-
-            } catch (error) {
-
-                console.error(error);
-
-                alert(
-                    "Could not add item to cart."
-                );
-
+            if (!currentUser) {
+                alert("Please log in to add items to your cart.");
+                window.location.href = "login.html";
+                return;
             }
 
+            const response = await fetch(`/items/${itemId}`);
+            if (!response.ok) {
+                throw new Error("Item not found");
+            }
+            const item = await response.json();
+
+            const isOwnItem = item.owner_id
+                ? Number(item.owner_id) === Number(currentUser.id)
+                : item.owner === currentUser.name;
+
+            if (isOwnItem) {
+                alert("You cannot add your own item to the cart.");
+                return;
+            }
+
+            if (item.status === "rented") {
+                alert(item.name + " is currently rented.");
+                return;
+            }
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            if (cart.find(cartItem => cartItem.id === item.id)) {
+                alert(item.name + " is already in your cart.");
+                return;
+            }
+
+            cart.push({
+                id: item.id,
+                name: item.name,
+                owner: item.owner,
+                owner_id: item.owner_id,
+                price: Number(item.price),
+                image_url: item.image,
+                category: item.category
+            });
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartCount();
+            alert(item.name + " added to cart!");
         }
+        catch (error) {
+            console.error(error);
+            alert("Could not add item to cart.");
+        }
+    }
 
 
         // LOAD PRODUCTS FROM MYSQL
 
-        async function loadProducts() {
+        async function loadProducts(search = "") {
 
             try {
 
-                const response =
-                    await fetch("/items");
+                const response = await fetch("/items?search=" + encodeURIComponent(search));
 
 
                 if (!response.ok) {
@@ -873,9 +845,9 @@
 
                 if (items.length === 0) {
 
-                    container.innerHTML =
-                        "<p>No items listed yet. Be the first to list one!</p>";
-
+                   container.innerHTML = search
+                        ? "<p>No items found for \"" + search + "\".</p>"
+                        : "<p>No items listed yet. Be the first to list one!</p>";
                     return;
 
                 }
@@ -978,9 +950,11 @@
 
         // Initial loading
 
-        updateCartCount();
+        const initialSearch = new URLSearchParams(window.location.search).get("search") || "";
+        document.getElementById("searchInput").value = initialSearch;
 
-        loadProducts();
+        updateCartCount();
+        loadProducts(initialSearch);
 
     </script>
 

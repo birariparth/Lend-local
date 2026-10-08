@@ -939,29 +939,18 @@
 
 
     function checkout() {
-
-        alert(
-            "Rental checkout will be available soon."
-        );
-
+        if (!localStorage.getItem("loggedInUser")) {
+            alert("Please log in to continue.");
+            window.location.href = "login.html";
+            return;
+        }
+        window.location.href = "checkout.html";
     }
 
 
     function searchItems() {
-
-        const search =
-            document.getElementById("searchInput").value.trim();
-
-        if (search === "") {
-
-            alert("Please enter an item to search.");
-
-        } else {
-
-            alert("Searching for: " + search);
-
-        }
-
+        const search = document.getElementById("searchInput").value.trim();
+        window.location.href = "index.html?search=" + encodeURIComponent(search);
     }
 
 
