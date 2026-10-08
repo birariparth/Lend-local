@@ -43,3 +43,33 @@ ALTER TABLE items ADD COLUMN renter VARCHAR(100);
 
 DESCRIBE items;
 SELECT * FROM items;
+USE lendlocal;
+
+ALTER TABLE users ADD COLUMN role ENUM('customer','lender') DEFAULT 'customer';
+ALTER TABLE users ADD COLUMN upi_id VARCHAR(100) DEFAULT NULL;
+ALTER TABLE users ADD COLUMN bank_account_number VARCHAR(30) DEFAULT NULL;
+ALTER TABLE users ADD COLUMN bank_ifsc VARCHAR(15) DEFAULT NULL;
+
+ALTER TABLE items ADD COLUMN renter_id INT DEFAULT NULL;
+
+SET SQL_SAFE_UPDATES = 0;
+
+UPDATE users SET role = 'lender' WHERE id IN (1, 7);
+
+UPDATE items i JOIN users u ON i.owner = u.name
+SET i.owner_id = u.id
+WHERE i.owner_id IS NULL;
+
+UPDATE items SET image = image_url WHERE image IS NULL;
+
+SET SQL_SAFE_UPDATES = 1;
+
+DESCRIBE users;
+DESCRIBE items;
+SELECT id, name, role, upi_id FROM users;
+SELECT * FROM items;
+
+USE lendlocal;
+DESCRIBE users;
+
+SELECT id, name, role, upi_id FROM users;
