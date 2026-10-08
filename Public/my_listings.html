@@ -747,6 +747,23 @@
             color: white;
         }
 
+        .available-btn {
+            width: 100%;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: none;
+            border-radius: 7px;
+            background: #16a34a;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            .available-btn:hover {
+            background: #15803d;
+        }
+
         .empty-state {
             text-align: center;
             padding: 55px 20px;
@@ -1382,6 +1399,8 @@
                         <span><i data-lucide="git-pull-request"></i> Requests: ${listing.requests || 0}</span>
                     </div>
 
+                    ${listing.status === "rented" ? `<button class="available-btn" data-id="${esc(listing.id)}">Mark as available</button>` : ""}
+
                     <div class="listing-buttons">
                         <button class="edit-btn" data-id="${esc(listing.id)}">
                             <i data-lucide="square-pen"></i> Edit
@@ -1430,6 +1449,29 @@
         const editButton = e.target.closest(".edit-btn");
         const analyticsButton = e.target.closest(".analytics-btn");
         const deleteButton = e.target.closest(".delete-btn");
+
+        const availableButton = e.target.closest(".available-btn");
+
+        if (availableButton) {
+            if (!confirm("Mark this item as available again?")) {
+                return;
+            }
+
+            try {
+                const res = await fetch("/items/" + availableButton.dataset.id + "/mark-available", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ lender_id: user.id })
+                });
+
+                const data = await res.json();
+                showToast(data.message);
+                loadListings();
+
+            } catch (err) {
+                showToast("Something went wrong.");
+            }
+        }
 
         if (editButton) {
             showToast("Edit listing feature coming soon.");

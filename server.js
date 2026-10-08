@@ -218,6 +218,29 @@ app.post('/items/:id/return', async (req, res) => {
   }
 });
 
+// Lender marks a rented item as available again
+app.post('/items/:id/mark-available', async (req, res) => {
+  const { lender_id } = req.body;
+
+  try {
+    const [result] = await pool.query(
+      `UPDATE items
+       SET status = 'active', renter = NULL, renter_id = NULL, hold_expires_at = NULL
+       WHERE id = ? AND owner_id = ? AND status = 'rented'`,
+      [req.params.id, lender_id]
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ message: 'Item not found or not rented' });
+    }
+
+    res.json({ message: 'Item is available again.' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 // ---------- UPI QR PAYMENTS ----------
 
 // Step 1: reserve the item and create a QR for the lender's UPI ID
