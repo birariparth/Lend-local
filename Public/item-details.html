@@ -924,7 +924,10 @@
             const res = await fetch("/items/" + productId + "/rent", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ renter: user.name, renter_id: user.id })
+                body: JSON.stringify({
+                    renter: user.name,
+                    renter_id: user.id
+                    })
             });
 
             const data = await res.json();
