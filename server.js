@@ -299,7 +299,27 @@ app.get('/api/rentals/mine/:renterId', async (req, res) => {
     res.status(500).json({ message: 'Server error' });
   }
 });
-
+//---------------------- USER LOCATION ----------
+app.put('/api/users/:id/location', async (req, res) => {
+  const { lat, lng } = req.body;
+  await pool.query('UPDATE users SET lat=?, lng=? WHERE id=?', [lat, lng, req.params.id]);
+  res.json({ message: 'Location saved' });
+});
+app.get('/api/items/nearby', async (req, res) => {
+  const { lat, lng, userId, radius = 10 } = req.query;   // radius in km
+  const [rows] = await pool.query(
+    `SELECT *, (6371 * ACOS(LEAST(1,
+        COS(RADIANS(?)) * COS(RADIANS(lat)) * COS(RADIANS(lng) - RADIANS(?)) +
+        SIN(RADIANS(?)) * SIN(RADIANS(lat))
+     ))) AS distance_km
+     FROM items
+     WHERE status = 'active' AND owner_id <> ? AND lat IS NOT NULL
+     HAVING distance_km <= ?
+     ORDER BY distance_km`,
+    [lat, lng, lat, userId, radius]
+  );
+  res.json(rows);
+});
 // ---------- RATINGS ----------
 
 // A customer with a confirmed (paid) rental rates the product and the lender's behaviour
