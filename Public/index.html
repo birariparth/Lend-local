@@ -1106,6 +1106,17 @@
       renderProducts(fallbackItems);
     }
   }
+  navigator.geolocation.getCurrentPosition(
+  async (pos) => {
+    await fetch('/api/users/' + user.id + '/location', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude })
+    });
+    loadNearbyItems();
+  },
+  () => alert('Location denied. Enter your area manually.')  // fallback
+);
 
   function showToast(msg) {
     const toast = document.getElementById("action-toast");
@@ -1375,7 +1386,35 @@
       }
     }
   });
+function loadNearbyItems(lat, lng) {
+  fetch(`/api/items/nearby?lat=${lat}&lng=${lng}&userId=${user.id}&radius=10`)
+    .then(res => res.json())
+    .then(items => {
+      // call your EXISTING function that draws the item cards,
+      // e.g. displayItems(items);
+    });
+}
 
+function askLocation() {
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      await fetch('/api/users/' + user.id + '/location', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lat, lng })
+      });
+      loadNearbyItems(lat, lng);
+    },
+    () => {
+      alert('Location denied. Showing all items.');
+      // call your original load-all-items function here
+    }
+  );
+}
+
+askLocation();   // runs when the home page opens
   document.addEventListener("DOMContentLoaded", updateProfileMenu);
 </script>
 
