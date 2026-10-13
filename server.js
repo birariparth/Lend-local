@@ -3,6 +3,29 @@ const pool = require('./db');
 const bcrypt = require('bcrypt');
 const QRCode = require('qrcode');
 const crypto = require('crypto');
+const multer = require('multer');
+const path = require('path');
+const fs = require('fs');
+
+const uploadDir = path.join(__dirname, 'Public', 'uploads');
+fs.mkdirSync(uploadDir, { recursive: true });
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, uploadDir),
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    cb(null, Date.now() + '-' + Math.round(Math.random() * 1e9) + ext);
+  }
+});
+
+const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const ok = ['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype);
+    cb(ok ? null : new Error('Only JPG, PNG or WEBP images are allowed'), ok);
+  }
+});
 
 const app = express();
 const PORT = 3000;
@@ -140,28 +163,33 @@ app.get('/items/:id', async (req, res) => {
   }
 });
 
-// CREATE item (lenders only)
-app.post('/items', async (req, res) => {
-  const { name, owner, owner_id, category, price, description, image } = req.body;
+// CREATE item (lenders only) - accepts an optional image file
+app.post('/items', upload.single('image'), async (req, res) => {
+  const { name, owner, owner_id, category, price, description } = req.body;
+
+  const removeUploadedFile = () => {
+    if (req.file) fs.unlink(req.file.path, () => {});
+  };
+
   try {
     const [users] = await pool.query('SELECT role FROM users WHERE id = ?', [owner_id]);
     if (users.length === 0 || users[0].role !== 'lender') {
+      removeUploadedFile();
       return res.status(403).json({ message: 'Only lenders can list items' });
     }
+
+    const image = req.file
+      ? '/uploads/' + req.file.filename
+      : 'https://placehold.co/600x430?text=Item';
 
     const [result] = await pool.query(
       `INSERT INTO items (name, owner, owner_id, category, price, description, image)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [
-        name, owner, owner_id,
-        category || 'general',
-        price || 0,
-        description || '',
-        image || 'https://placehold.co/600x430?text=Item'
-      ]
+      [name, owner, owner_id, category || 'general', price || 0, description || '', image]
     );
-    res.status(201).json({ id: result.insertId, name, owner });
+    res.status(201).json({ id: result.insertId, name, owner, image });
   } catch (err) {
+    removeUploadedFile();
     console.error(err);
     res.status(500).json({ message: 'Server error' });
   }
@@ -496,6 +524,14 @@ app.post('/api/payment/:id/reject', async (req, res) => {
     console.error(err);
     res.status(500).json({ message: 'Server error' });
   }
+});
+
+app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError || String(err.message).startsWith('Only JPG')) {
+    return res.status(400).json({ message: err.message });
+  }
+  console.error(err);
+  res.status(500).json({ message: 'Server error' });
 });
 
 app.listen(PORT, () => {
