@@ -902,135 +902,329 @@
       }
     }
 
-    function openRentModal(itemId) {
-      const item = allItems.find(entry => Number(entry.id) === Number(itemId));
-      if (!item) return;
-      currentRentalItem = item;
-      document.getElementById("modal-title").textContent = item.name;
-      document.getElementById("modal-price").textContent = "₹" + Number(item.price || 0);
-      document.getElementById("modal-owner").textContent = "Owner: " + (item.owner || item.owner_name || "Local lender");
-      const image = item.image_url || item.image || "";
-      document.getElementById("modal-img").src = image;
-      const modal = document.getElementById("rent-modal");
-      modal.classList.remove("opacity-0", "pointer-events-none");
-      modal.classList.add("opacity-100", "pointer-events-auto");
-      document.getElementById("rent-modal-card").classList.remove("scale-95");
-      document.getElementById("rent-modal-card").classList.add("scale-100");
-    }
 
-    function closeRentModal() {
-      const modal = document.getElementById("rent-modal");
-      modal.classList.add("opacity-0", "pointer-events-none");
-      modal.classList.remove("opacity-100", "pointer-events-auto");
-      document.getElementById("rent-modal-card").classList.add("scale-95");
-      document.getElementById("rent-modal-card").classList.remove("scale-100");
-    }
+        // LOAD PRODUCTS FROM MYSQL
 
-    function confirmRental() {
-      closeRentModal();
-      if (!getLoggedInUser()) {
-        alert("Please log in to rent an item.");
-        window.location.href = "login.html";
-        return;
-      }
-      if (!currentRentalItem) return;
-      showToast("Please add this item to your cart to continue with the rental.");
-    }
+        async function loadProducts(search = "") {
 
-    document.querySelectorAll(".duration-pill").forEach(btn => {
-      btn.addEventListener("click", function() {
-        document.querySelectorAll(".duration-pill").forEach(b => {
-          b.className = "duration-pill py-2.5 rounded-xl text-center text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors";
-        });
-        this.className = "duration-pill active py-2.5 rounded-xl text-center text-xs font-bold bg-teal-700 text-white shadow-sm";
-      });
-    });
+            try {
 
-    function toggleWishlist(btn) {
-      const icon = btn.querySelector(".material-symbols-outlined");
-      const active = icon.style.fontVariationSettings.includes("'FILL' 1");
-      icon.style.fontVariationSettings = active ? "'FILL' 0" : "'FILL' 1";
-      btn.classList.toggle("text-red-500", !active);
-      showToast(active ? "Removed from saved items" : "Saved to your wishlist!");
-    }
+                const response = await fetch("/items?search=" + encodeURIComponent(search));
 
-    function filterByCategory(category) {
-      selectedCategory = category;
-      applyCurrentFilters();
-      document.getElementById("trending-gear").scrollIntoView({ behavior: "smooth" });
-      showToast(category === "all" ? "Showing all items" : "Showing " + category + " items");
-    }
 
-    function applyPillFilter(btn, type) {
-      selectedPill = type;
-      document.querySelectorAll(".pill-btn").forEach(b => {
-        b.className = "pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition-colors";
-      });
-      btn.className = "pill-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-teal-800 text-white shadow-sm shrink-0";
-      applyCurrentFilters();
-    }
+                if (!response.ok) {
 
-    function applyCurrentFilters() {
-      document.querySelectorAll(".product-card").forEach(card => {
-        const price = Number(card.dataset.price) || 0;
-        const rating = Number(card.dataset.rating) || 0;
-        const distance = Number(card.dataset.distance) || 99;
-        let show = selectedCategory === "all" || card.dataset.category === selectedCategory;
-        if (selectedPill === "budget" && price > 300) show = false;
-        if (selectedPill === "rated" && rating < 4.9) show = false;
-        if (selectedPill === "walking" && distance > 2) show = false;
-        card.style.display = show ? "flex" : "none";
-      });
-    }
+                    throw new Error(
+                        "Failed to fetch items"
+                    );
 
-    function toggleProfileMenu() {
-      const user = getLoggedInUser();
-      if (!user) {
-        window.location.href = "login.html";
-        return;
-      }
-      let menu = document.getElementById("profile-menu");
-      if (!menu) {
-        menu = document.createElement("div");
-        menu.id = "profile-menu";
-        menu.className = "absolute right-4 top-20 z-50 bg-white rounded-xl shadow-xl border border-slate-200 p-4 min-w-48 text-sm";
-        menu.innerHTML = '<a class="block py-2 hover:text-teal-700" href="profile.html">My Profile</a><a class="block py-2 hover:text-teal-700" href="my_rentals.html">My Rentals</a><a class="block py-2 hover:text-teal-700" href="my_listings.html">My Listings</a><button class="block py-2 text-red-600" onclick="logoutUser()">Logout</button>';
-        document.body.appendChild(menu);
-      } else {
-        menu.remove();
-      }
-    }
+                }
 
-    function logoutUser() {
-      localStorage.removeItem("loggedInUser");
-      window.location.href = "index.html";
-    }
 
-    function setupUserArea() {
-      const user = getLoggedInUser();
-      const button = document.getElementById("profileBtn");
-      if (!button) return;
-      if (user) {
-        button.title = user.name || "My Profile";
-        button.innerHTML = '<span class="material-symbols-outlined text-[20px]">person</span>';
-      } else {
-        button.title = "Login";
-      }
+                const items =
+                    await response.json();
+
+
+                const container =
+                    document.getElementById(
+                        "productsContainer"
+                    );
+
+
+                container.innerHTML = "";
+
+
+                if (items.length === 0) {
+
+                   container.innerHTML = search
+                        ? "<p>No items found for \"" + search + "\".</p>"
+                        : "<p>No items listed yet. Be the first to list one!</p>";
+                    return;
+
+                }
+
+
+                items.forEach(item => {
+
+                    const isRented =
+                        item.status === "rented";
+
+
+                    const card =
+                        document.createElement("div");
+
+
+                    card.className =
+                        "product-card";
+
+
+                    // Clicking the card opens the details page
+
+                    card.addEventListener("click", function () {
+
+                        window.location.href =
+                            "item-details.html?id=" + item.id;
+
+                    });
+
+
+                    card.innerHTML = `
+
+                        <div class="card-image-box">
+
+                            <span class="badge ${isRented ? "badge-rented" : "badge-available"}">
+                                ${isRented ? "Rented" : "Available"}
+                            </span>
+
+                            <img
+                                src="${item.image}"
+                                alt="${item.name}"
+                                onerror="this.src='https://placehold.co/600x430?text=Item'"
+                            >
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <h3>
+                                ${item.name}
+                            </h3>
+
+                            <div class="price">
+                                ₹${Number(item.price)} / day
+                            </div>
+
+                            <div class="distance">
+                                Owner: ${item.owner}
+                            </div>
+
+                            <button
+                                class="rent-button"
+                                ${isRented ? "disabled" : ""}
+                                onclick="event.stopPropagation(); addToCart(${item.id})"
+                            >
+                                ${isRented ? "Currently Rented" : "Add to Cart"}
+                            </button>
+
+                        </div>
+
+                    `;
+
+
+                    container.appendChild(card);
+
+                });
+
+
+            } catch (error) {
+
+                console.error(error);
+
+
+                document.getElementById(
+                    "productsContainer"
+                ).innerHTML =
+                    "<p>Could not load items.</p>";
+
+            }
+
         }
 
-    // Make navigation links work with the existing pages.
-    document.querySelectorAll("header a").forEach(link => {
-      const text = link.textContent.trim().toLowerCase();
-      if (text === "help") link.href = "help.html";
-      if (text.includes("list item")) link.href = "list_item.html";
-      if (text.includes("lendlocal")) link.href = "index.html";
-    });
 
-    updateCartCount();
-    setupUserArea();
-    const params = new URLSearchParams(window.location.search);
-    const initialSearch = params.get("search") || "";
-    document.getElementById("searchInput").value = initialSearch;
-    loadProducts(initialSearch);
-</script>
-</body></html>
+        function openCart() {
+
+            window.location.href =
+                "cart.html";
+
+        }
+
+
+        // Initial loading
+
+        const initialSearch = new URLSearchParams(window.location.search).get("search") || "";
+        document.getElementById("searchInput").value = initialSearch;
+
+        updateCartCount();
+        loadProducts(initialSearch);
+
+    </script>
+
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+
+        lucide.createIcons();
+
+
+        const storedUser =
+            localStorage.getItem("loggedInUser");
+
+        let user = null;
+
+
+        if (
+            storedUser &&
+            storedUser !== "undefined"
+        ) {
+
+            user = JSON.parse(storedUser);
+
+        }
+
+
+        if (user) {
+
+            const displayName =
+                user.name.length > 8
+                    ? user.name.substring(0, 6) + "..."
+                    : user.name;
+
+
+            document.getElementById(
+                "userArea"
+            ).innerHTML = `
+
+                <div class="profile-container">
+
+                    <button
+                        class="profile-btn"
+                        id="profileBtn"
+                    >
+
+                        <i data-lucide="user-round"></i>
+
+                        <span>
+                            ${displayName}
+                        </span>
+
+                        <i data-lucide="chevron-down"></i>
+
+                    </button>
+
+
+                    <div
+                        class="profile-dropdown"
+                        id="profileDropdown"
+                    >
+
+                        <div class="profile-header">
+
+                            <i data-lucide="circle-user-round"></i>
+
+                            <div>
+
+                                <h4>
+                                    ${user.name}
+                                </h4>
+
+                                <p>
+                                    Welcome back!
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <a href="profile.html">
+                            My Profile
+                        </a>
+
+
+                        <a href="my_rentals.html">
+                            My Rentals
+                        </a>
+
+
+                        <a href="my_listings.html">
+                            My Listings
+                        </a>
+
+
+                        <hr>
+
+
+                        <a
+                            href="#"
+                            class="logout"
+                            id="logoutBtn"
+                        >
+                            Logout
+                        </a>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            lucide.createIcons();
+
+
+            const profileBtn =
+                document.getElementById(
+                    "profileBtn"
+                );
+
+
+            const profileDropdown =
+                document.getElementById(
+                    "profileDropdown"
+                );
+
+
+            profileBtn.addEventListener(
+                "click",
+                function (e) {
+
+                    e.stopPropagation();
+
+                    profileDropdown.style.display =
+                        profileDropdown.style.display === "block"
+                            ? "none"
+                            : "block";
+
+                }
+            );
+
+
+            document.addEventListener(
+                "click",
+                function () {
+
+                    profileDropdown.style.display =
+                        "none";
+
+                }
+            );
+
+
+            document
+                .getElementById("logoutBtn")
+                .addEventListener(
+                    "click",
+                    function (e) {
+
+                        e.preventDefault();
+
+                        localStorage.removeItem(
+                            "loggedInUser"
+                        );
+
+                        window.location.reload();
+
+                    }
+                );
+
+        }
+
+    </script>
+
+</body>
+
+</html>
