@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LendLocal - Peer-to-Peer Neighborhood Rentals</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-tint": "#006b5c",
+            "primary": "#006b5c",
+            "primary-container": "#00bfa5",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#00382f",
+            "secondary": "#855300",
+            "secondary-container": "#fbbf24",
+            "tertiary": "#2b6954",
+            "mint-bg": "#E8FAF4",
+            "mint-light": "#d1fae5",
+            "mint-dark": "#065f46",
+            "forest-footer": "#064e3b",
+            "forest-dark": "#022c22",
+            "surface": "#ffffff",
+            "background": "#f8fafc",
+            "on-surface": "#0f172a",
+            "on-surface-variant": "#475569",
+            "outline-variant": "#e2e8f0"
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-[#F9FBFA] text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-900">
+<!-- Micro-Toast for Rental / Cart Interactions -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 bg-slate-900 text-white px-5 py-3.5 rounded-full shadow-2xl" id="action-toast">
+<span class="material-symbols-outlined text-amber-400" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm font-semibold" id="toast-message">Item added to your rental cart!</span>
+</div>
+<!-- Instant Rental Modal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300" id="rent-modal">
+<div class="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl transform scale-95 transition-all duration-300 relative border border-slate-100" id="rent-modal-card">
+<button class="absolute top-6 right-6 w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:text-slate-900 transition-colors" onclick="closeRentModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<div class="flex items-center gap-2 mb-4">
+<span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center gap-1.5 border border-emerald-200">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Instant Neighborhood Pickup
+        </span>
+<span class="text-xs text-slate-500 font-medium">Pune (Within 5 km)</span>
+</div>
+<div class="flex gap-4 items-center mb-6 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+<div class="w-16 h-16 rounded-xl bg-white overflow-hidden shrink-0 border border-slate-200" id="modal-img-wrapper">
+<img alt="Gear product" class="w-full h-full object-cover" id="modal-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASRUq9hfZ2UUMX7N67qGaoX71sqjk1weUqebERzsIiPzJBvMo_AgWNOOyI5ZSAekP4XHjAuROUvaclHKex7V0jX1PJ5h9--12bGYOQl_dv_MCx8Dqx3rxEor6h32uc1pOKKG80wgEAksAzgOvuDDhzsFPO7cnj1yX-yJwKa8SGVM4iJ57RO91DwcdLhfjSlqpVgyLOzETtzALe2NiBZyZejkXO-T__3hZ96bNeNiHYiumSjMxyH5Jv"/>
+</div>
+<div class="min-w-0 flex-1">
+<h4 class="text-base font-bold text-slate-900 truncate" id="modal-title">Canon EOS 1500D DSLR Kit</h4>
+<p class="text-xs text-slate-500 flex items-center gap-1 mt-0.5" id="modal-owner">
+<span class="material-symbols-outlined text-amber-500 text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            Rahul P. • 4.9 ★ Super Lender
+          </p>
+</div>
+<div class="text-right shrink-0">
+<span class="text-xl font-extrabold text-teal-700" id="modal-price">₹500</span>
+<span class="text-xs text-slate-500 block">/ day</span>
+</div>
+</div>
+<div class="space-y-4 mb-6">
+<div>
+<label class="text-xs font-bold text-slate-700 uppercase tracking-wide mb-2 block">Choose Duration</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="duration-pill active py-2.5 rounded-xl text-center text-xs font-bold bg-teal-700 text-white shadow-sm" type="button">1 Day</button>
+<button class="duration-pill py-2.5 rounded-xl text-center text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" type="button">3 Days (Weekend)</button>
+<button class="duration-pill py-2.5 rounded-xl text-center text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" type="button">7 Days (Weekly)</button>
+</div>
+</div>
+<div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+<span class="material-symbols-outlined text-amber-600 text-[22px] mt-0.5">verified_user</span>
+<div class="text-xs text-slate-600 space-y-0.5">
+<p class="font-bold text-amber-900">Zero Security Deposit with Aadhaar ID</p>
+<p>Protected by LendLocal's ₹50,000 community damage guarantee. OTP handshake at doorstep.</p>
+</div>
+</div>
+</div>
+<button class="w-full py-3.5 px-6 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2" onclick="confirmRental()">
+<span>Confirm &amp; Reserve Handover</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 1. TOP NAVIGATION & HEADER (Matches Reference Exactly) -->
+<header class="sticky top-0 z-40 bg-white border-b border-slate-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+<!-- Top Row: Logo, Location, Large Pill Search, Contact, Actions -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+<!-- Brand Logo -->
+<div class="flex items-center gap-3 shrink-0">
+<a class="flex items-center gap-2.5 group" href="#">
+<img alt="LendLocal logo" class="h-9 w-auto object-contain transition-transform group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-GRpS10dhxk_Ws4A1PP2UVBexLTakRM2oYZe72IfPwRLZYi_-EhWx8dX4Opw4ydWYhqVaoTpucQYqkPCR-Pb8MpdChUN1a2vFHqdJUjXtOU-syhs3iT7080fwBve3Hr0_z0To2yrK5Ou4TE8UIAOSXtq5LzdkIlP1KHU5uP4Ff2madWMx7RP9p1ukp92TobgmcZDi4PODXqUFUuLlUrhaUYZ93NFwe4YOowLHKNDYeNxuqJ24afWLYAumkBUZ3KiXpQ"/>
+<div class="flex flex-col">
+<span class="text-xl font-extrabold text-teal-800 tracking-tight leading-none">LendLocal</span>
+<span class="text-[10px] text-teal-600 font-semibold uppercase tracking-wider mt-0.5">Neighborhood Share</span>
+</div>
+</a>
+</div>
+<!-- Location / Delivery Pill -->
+<div class="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-100 text-slate-700 cursor-pointer hover:bg-teal-100/60 transition-colors shrink-0">
+<span class="material-symbols-outlined text-teal-700 text-[18px]">location_on</span>
+<div class="text-left leading-tight">
+<span class="block text-[11px] text-teal-800 font-bold">Pune (Within 5 km)</span>
+<span class="block text-[10px] text-slate-500 font-medium">Pickup under 30-45 mins</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[16px]">expand_more</span>
+</div>
+<!-- Centered Prominent Rounded Pill Search Bar -->
+<div class="flex-1 max-w-xl mx-2">
+<div class="relative flex items-center w-full">
+<input id="searchInput" onkeydown="if(event.key === 'Enter') searchItems()" class="w-full bg-slate-50 border border-slate-200/90 rounded-full py-2.5 pl-5 pr-12 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition-all shadow-inner" placeholder="Search for cameras, tools, consoles, or gear..." type="text"/>
+<button onclick="searchItems()" class="absolute right-1.5 w-8 h-8 rounded-full bg-teal-700 hover:bg-teal-800 text-white flex items-center justify-center transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">search</span>
+</button>
+</div>
+</div>
+<!-- Right Support Contact, Super Lender CTA, Help, Cart, Profile -->
+<div class="flex items-center gap-3 sm:gap-4 shrink-0">
+<!-- Phone Support Contact -->
+<a class="hidden xl:flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-teal-700 transition-colors" href="tel:+919823045678">
+<span class="material-symbols-outlined text-teal-600 text-[18px]">phone_in_talk</span>
+<span>+91 98230 45678</span>
+</a>
+<!-- Super Lender / List Item Button -->
+<a class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px] text-emerald-600">add_circle</span>
+<span>List Item / Earn</span>
+</a>
+<!-- Help Link -->
+<a class="hidden sm:inline-block text-xs font-medium text-slate-600 hover:text-teal-700 transition-colors" href="help.html">
+          Help
+        </a>
+<!-- Cart Pill with Badge -->
+<button class="relative flex items-center justify-center w-10 h-10 rounded-full bg-slate-50 hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 transition-colors" onclick="openCart()">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shadow-sm" id="cart-counter">0</span>
+</button>
+<!-- Profile Avatar -->
+<button id="profileBtn" onclick="toggleProfileMenu()" class="w-9 h-9 rounded-full bg-teal-800 hover:bg-teal-900 text-white flex items-center justify-center font-bold text-xs shadow-sm ring-2 ring-teal-600/20">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</button>
+</div>
+</div>
+<!-- Sub-header Category Navigation Row -->
+<div class="bg-white border-t border-slate-100 overflow-x-auto scrollbar-none">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center gap-6 text-xs font-medium text-slate-600 whitespace-nowrap">
+<button class="flex items-center gap-1 font-bold text-teal-700 hover:text-teal-800" onclick="filterByCategory('all')">
+<span class="material-symbols-outlined text-[18px]">apps</span>
+<span>All Categories</span>
+<span class="material-symbols-outlined text-[15px]">expand_more</span>
+</button>
+<button class="hover:text-teal-700 transition-colors flex items-center gap-1" onclick="filterByCategory('cameras')">
+<span>Cameras &amp; Lenses</span>
+<span class="material-symbols-outlined text-[14px] text-slate-400">expand_more</span>
+</button>
+<button class="hover:text-teal-700 transition-colors flex items-center gap-1" onclick="filterByCategory('gaming')">
+<span>Gaming &amp; VR</span>
+<span class="material-symbols-outlined text-[14px] text-slate-400">expand_more</span>
+</button>
+<button class="hover:text-teal-700 transition-colors flex items-center gap-1" onclick="filterByCategory('tools')">
+<span>Power Tools &amp; DIY</span>
+<span class="material-symbols-outlined text-[14px] text-slate-400">expand_more</span>
+</button>
+<button class="hover:text-teal-700 transition-colors flex items-center gap-1" onclick="filterByCategory('camping')">
+<span>Camping &amp; Travel</span>
+<span class="material-symbols-outlined text-[14px] text-slate-400">expand_more</span>
+</button>
+<button class="hover:text-teal-700 transition-colors flex items-center gap-1" onclick="filterByCategory('audio')">
+<span>Audio Gear</span>
+<span class="material-symbols-outlined text-[14px] text-slate-400">expand_more</span>
+</button>
+<button class="hover:text-teal-700 transition-colors flex items-center gap-1" onclick="filterByCategory('party')">
+<span>Party &amp; Events</span>
+<span class="material-symbols-outlined text-[14px] text-slate-400">expand_more</span>
+</button>
+<button class="hover:text-teal-700 transition-colors flex items-center gap-1" onclick="filterByCategory('all')">
+<span>Sports &amp; Fitness</span>
+<span class="material-symbols-outlined text-[14px] text-slate-400">expand_more</span>
+</button>
+</div>
+</div>
+</header>
+<main class="w-full">
+<!-- 2. HERO SECTION (Mirroring Reference 2: Fluid Organic Mint Backdrop + App Screen Graphic Mockup + Yellow Pill CTA) -->
+<section class="relative bg-gradient-to-b from-[#EDFBF5] via-[#E6FAF2] to-white pt-8 pb-12 sm:pt-12 sm:pb-16 overflow-hidden">
+<!-- Organic decorative mint blobs in background like Reference -->
+<div class="absolute right-0 top-0 w-full sm:w-2/3 h-full pointer-events-none opacity-80 z-0">
+<svg class="w-full h-full object-cover" fill="none" viewbox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+<path d="M450 40C620 -20 750 80 780 230C810 380 730 520 600 570C470 620 340 540 280 430C220 320 280 100 450 40Z" fill="#A7F3D0" fill-opacity="0.35"></path>
+<path d="M520 120C650 90 730 190 720 300C710 410 610 500 500 490C390 480 340 370 370 270C400 170 390 150 520 120Z" fill="#34D399" fill-opacity="0.25"></path>
+<!-- Decorative dotted accents -->
+<circle cx="260" cy="180" fill="#10B981" fill-opacity="0.5" r="3"></circle>
+<circle cx="280" cy="180" fill="#10B981" fill-opacity="0.5" r="3"></circle>
+<circle cx="260" cy="200" fill="#10B981" fill-opacity="0.5" r="3"></circle>
+<circle cx="280" cy="200" fill="#10B981" fill-opacity="0.5" r="3"></circle>
+</svg>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<!-- Left Hero Copy -->
+<div class="lg:col-span-6 space-y-5 text-left">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-emerald-200/80 shadow-sm text-xs font-semibold text-emerald-800">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>Hyperlocal Pune Rental Network • 100% Insured</span>
+</div>
+<h1 class="text-4xl sm:text-5xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+              We Make Local Borrowing <br/>
+<span class="text-teal-800">Easier For Everyone</span>
+</h1>
+<p class="text-base sm:text-lg text-slate-600 max-w-xl font-normal leading-relaxed">
+              Why buy gear you only use once? Rent premium DSLR cameras, PS5 consoles, power tools, and outdoor camping kits directly from verified neighbors in Pune.
+            </p>
+<div class="pt-2 flex flex-wrap items-center gap-4">
+<!-- Warm Yellow Pill CTA Button (#FBBF24 / #F59E0B) -->
+<a class="px-8 py-3.5 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm uppercase tracking-wider shadow-[0_4px_18px_rgba(251,191,36,0.45)] hover:shadow-[0_6px_22px_rgba(245,158,11,0.55)] transition-all transform hover:-translate-y-0.5 flex items-center gap-2" href="#trending-gear">
+<span>EXPLORE GEAR</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm border border-slate-200 shadow-sm transition-all flex items-center gap-1.5" href="#how-it-works">
+<span class="material-symbols-outlined text-teal-700 text-[18px]">play_circle</span>
+<span>How it works</span>
+</a>
+</div>
+<!-- Mini Neighborhood Proof Badges -->
+<div class="pt-4 flex items-center gap-6 text-xs text-slate-600 font-medium">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-teal-700 text-[18px]">verified</span>
+<span>Aadhaar ID Verified</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-teal-700 text-[18px]">shield</span>
+<span>₹50,000 Guarantee</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-teal-700 text-[18px]">speed</span>
+<span>Pickup in 30 Mins</span>
+</div>
+</div>
+</div>
+<!-- Right Hero Visual Mockup: Reference-style App Screen Card + Friendly Vector Exchange Composition -->
+<div class="lg:col-span-6 relative flex justify-center">
+<div class="relative w-full max-w-lg">
+<!-- Background Ambient Blob & Leaves -->
+<div class="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-teal-200/50 blur-xl pointer-events-none"></div>
+<!-- Main Mobile App Interface Card (Styled like Reference 2 mockup) -->
+<div class="relative mx-auto bg-white rounded-3xl p-4 sm:p-6 shadow-2xl border border-teal-100/80 max-w-md">
+<!-- Mockup App Header -->
+<div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-teal-100 flex items-center justify-center text-teal-800 font-bold text-xs">LL</div>
+<span class="text-xs font-bold text-slate-800">LendLocal Neighbor App</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">● Active 100+ items</span>
+</div>
+<!-- Graphic Illustration Composition: Neighbor Gear Exchange Cart -->
+<div class="bg-gradient-to-br from-teal-50 to-emerald-50/60 rounded-2xl p-5 mb-4 relative overflow-hidden border border-emerald-100">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold text-teal-900">Neighborhood Exchange Hub</span>
+<span class="text-[11px] font-semibold text-teal-700">Kothrud, Pune</span>
+</div>
+<!-- 4 Mini Gear Product Avatars -->
+<div class="grid grid-cols-2 gap-2.5 mb-3">
+<div class="bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-2">
+<div class="w-10 h-10 rounded-lg bg-teal-50 flex items-center justify-center text-teal-700 shrink-0">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+</div>
+<div class="min-w-0">
+<p class="text-[11px] font-bold text-slate-800 truncate">Canon 1500D</p>
+<p class="text-[10px] text-emerald-700 font-bold">₹500/day</p>
+</div>
+</div>
+<div class="bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-2">
+<div class="w-10 h-10 rounded-lg bg-teal-50 flex items-center justify-center text-teal-700 shrink-0">
+<span class="material-symbols-outlined text-[20px]">sports_esports</span>
+</div>
+<div class="min-w-0">
+<p class="text-[11px] font-bold text-slate-800 truncate">Sony PS5</p>
+<p class="text-[10px] text-emerald-700 font-bold">₹750/day</p>
+</div>
+</div>
+<div class="bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-2">
+<div class="w-10 h-10 rounded-lg bg-teal-50 flex items-center justify-center text-teal-700 shrink-0">
+<span class="material-symbols-outlined text-[20px]">construction</span>
+</div>
+<div class="min-w-0">
+<p class="text-[11px] font-bold text-slate-800 truncate">Bosch Drill</p>
+<p class="text-[10px] text-emerald-700 font-bold">₹220/day</p>
+</div>
+</div>
+<div class="bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-2">
+<div class="w-10 h-10 rounded-lg bg-teal-50 flex items-center justify-center text-teal-700 shrink-0">
+<span class="material-symbols-outlined text-[20px]">camping</span>
+</div>
+<div class="min-w-0">
+<p class="text-[11px] font-bold text-slate-800 truncate">4P Dome Tent</p>
+<p class="text-[10px] text-emerald-700 font-bold">₹350/day</p>
+</div>
+</div>
+</div>
+<!-- Exchange Handshake Notification -->
+<div class="bg-white/90 backdrop-blur-sm rounded-xl p-2.5 flex items-center justify-between border border-emerald-100">
+<div class="flex items-center gap-2">
+<span class="w-7 h-7 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center text-xs font-bold">OTP</span>
+<span class="text-[11px] font-medium text-slate-700">Doorstep Verification Pass</span>
+</div>
+<span class="text-[11px] font-bold text-emerald-700">Verified ✓</span>
+</div>
+</div>
+<!-- Floating Stats Pill at Bottom -->
+<div class="flex items-center justify-between pt-1 text-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-500 text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-slate-800">4.92 / 5.0 Rating</span>
+</div>
+<span class="text-slate-500 font-medium">1,240+ Verified Gear</span>
+</div>
+</div>
+<!-- Floating Micro-Badge Top Left -->
+<div class="absolute -top-3 -left-3 bg-white px-3.5 py-1.5 rounded-full shadow-lg border border-slate-100 flex items-center gap-2 animate-bounce">
+<span class="material-symbols-outlined text-emerald-600 text-[16px]">bolt</span>
+<span class="text-xs font-bold text-slate-800">Direct Neighbor Pickup</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. TRI-COLOR FEATURED PROMO BANNERS (Directly Below Hero, Exactly Like Reference 2) -->
+<section class="py-10 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<!-- Banner A: Mint Green Pastel Card (#E6F7F2) -->
+<div class="relative bg-[#E8FAF2] rounded-2xl p-5 border border-emerald-100 hover:shadow-md transition-all group overflow-hidden flex items-center justify-between">
+<div class="space-y-1.5 z-10 max-w-[62%]">
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase tracking-wide">
+                Up to 50% OFF
+              </span>
+<h3 class="text-base font-extrabold text-slate-900 group-hover:text-teal-800 transition-colors">
+                Top Deals on Electronics &amp; Cameras
+              </h3>
+<p class="text-xs text-slate-600 font-medium">DSLRs, GoPros, Sony PS5 &amp; Drones</p>
+<button class="pt-1 text-xs font-bold text-teal-800 inline-flex items-center gap-1 hover:underline" onclick="filterByCategory('cameras')">
+                Rent Nearby <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 shadow-sm border border-white/60 group-hover:scale-105 transition-transform">
+<img alt="Camera kit" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASRUq9hfZ2UUMX7N67qGaoX71sqjk1weUqebERzsIiPzJBvMo_AgWNOOyI5ZSAekP4XHjAuROUvaclHKex7V0jX1PJ5h9--12bGYOQl_dv_MCx8Dqx3rxEor6h32uc1pOKKG80wgEAksAzgOvuDDhzsFPO7cnj1yX-yJwKa8SGVM4iJ57RO91DwcdLhfjSlqpVgyLOzETtzALe2NiBZyZejkXO-T__3hZ96bNeNiHYiumSjMxyH5Jv"/>
+</div>
+</div>
+<!-- Banner B: Warm Peach/Yellow Pastel Card (#FEF3C7) -->
+<div class="relative bg-[#FFF7ED] rounded-2xl p-5 border border-amber-200/70 hover:shadow-md transition-all group overflow-hidden flex items-center justify-between">
+<div class="space-y-1.5 z-10 max-w-[62%]">
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold uppercase tracking-wide">
+                Starts ₹250/day
+              </span>
+<h3 class="text-base font-extrabold text-slate-900 group-hover:text-amber-800 transition-colors">
+                Weekend Outdoor &amp; Camping Gear
+              </h3>
+<p class="text-xs text-slate-600 font-medium">Waterproof tents, stoves &amp; trekking poles</p>
+<button class="pt-1 text-xs font-bold text-amber-800 inline-flex items-center gap-1 hover:underline" onclick="filterByCategory('camping')">
+                View Gear <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 shadow-sm border border-white/60 group-hover:scale-105 transition-transform">
+<img alt="Camping tent" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuzd4pB0Qy45XTqKlXwEbfz4tKA1-WGZiBOK4joLHvo3lDbuAlDmZoGnIIVfDpynz98_Tl85krGxCkCNl6tAA2-PI6LCsAbX4yWoOK3ONkZSKpSOe5DkpYn0b_rsxvi0D7AEpoQNfRCH3_mXcsJtmPayln-5hA03_vi2caCv5-NHG3fGdUyEqOh_TebHoXlOjejJHwPlpVfwr28ju2hfn2Ya4KtJ-Ze0RFGq1H76KiRPTt4ZxNrsiP"/>
+</div>
+</div>
+<!-- Banner C: Soft Lavender/Blue Pastel Card (#EEF2FF) -->
+<div class="relative bg-[#EEF2FF] rounded-2xl p-5 border border-indigo-100 hover:shadow-md transition-all group overflow-hidden flex items-center justify-between">
+<div class="space-y-1.5 z-10 max-w-[62%]">
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold uppercase tracking-wide">
+                Damage Covered
+              </span>
+<h3 class="text-base font-extrabold text-slate-900 group-hover:text-indigo-800 transition-colors">
+                Heavy Power Tools &amp; Home DIY
+              </h3>
+<p class="text-xs text-slate-600 font-medium">Bosch drills, pressure washers &amp; sanders</p>
+<button class="pt-1 text-xs font-bold text-indigo-800 inline-flex items-center gap-1 hover:underline" onclick="filterByCategory('tools')">
+                Borrow Now <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 shadow-sm border border-white/60 group-hover:scale-105 transition-transform">
+<img alt="Power tools" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtlZeDIXcue5dztaFPpTFxI4Dw2Ff82HUSDdj4Q5pKfG3QIJyyRQJkElZNqgqmILWwgVa7SGwcEz8F1A5e-3FwVce16g49nmU0_Q8KtwVKTAkG-thV2lLXYuJrPckX37569RihuWkoso14Ew9Su4x6-nJRxsF2PIi273yCCT-R-d7oPc9K9OkmwLKgmhrLi8bOU9c648-_cDMLaZpGhsabLDY2yIicWhVcAxgRPbNBsNzosyJ6WEfl"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. "POPULAR CATEGORIES" SECTION (With "See All" link, Exactly Like Reference 2 Layout) -->
+<section class="py-12 bg-[#F9FBFA] border-t border-b border-slate-100">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Popular Categories</h2>
+<p class="text-xs text-slate-500 font-medium mt-0.5">Explore the most borrowed assets in Pune societies</p>
+</div>
+<button class="text-xs font-bold text-teal-800 hover:text-teal-900 inline-flex items-center gap-1 group" onclick="filterByCategory('all')">
+<span>See all</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+</div>
+<!-- 6 Photographic Category Cards -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+<!-- Category 1 -->
+<div class="cursor-pointer group bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:shadow-md transition-all text-center" onclick="filterByCategory('cameras')">
+<div class="w-full h-28 rounded-xl overflow-hidden bg-slate-100 mb-2.5">
+<img alt="Cameras" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOGgGXCbUBXU5xYOBigA8x7P-GWmtkPORs7cfjQvRIZixMXEAlzDr_PJCrPQA2AkfJGJZDWPwxupogxoFDMdWCx9QHAZx3-EshkbUgb3bnrb-QrYH0tc3oozKCaR6kjX7fgmuwLsAnmv5EmG0EBtGofCXmdZIvbs8UZudHcqfR4p6MuHaL6MQJBwVEJwwDjNLZHu40tADoQ4sabZVkzffm5Hv0efqyFMQ0-VVHVH2zwXiIY0MXJbUw"/>
+</div>
+<h3 class="text-xs font-bold text-slate-800 group-hover:text-teal-800 transition-colors">Cameras &amp; Lenses</h3>
+<span class="text-[11px] text-slate-400">248 items</span>
+</div>
+<!-- Category 2 -->
+<div class="cursor-pointer group bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:shadow-md transition-all text-center" onclick="filterByCategory('gaming')">
+<div class="w-full h-28 rounded-xl overflow-hidden bg-slate-100 mb-2.5">
+<img alt="Gaming" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDflJA_Qghvcj7_e3KANSq2vR4cQ-QOkUDPhUbXPJ7TU9nyuPBA7dhm-rmlM5dFD7orBjkvhprix-iMSA4gKj5CLBdtBPRUGfooeJyntL6irB9cQmpJgwFkNQuwahrx-9zn1kZ57c2drMxIZj71UUjfXkdsb2iKJNMyjit1HfJeq3ulTPdBu827UoeTBwTY-QDGn2NytyWT82LPxGwyzDOctCcZSNz4lesohginSUT8UxCaAAbwowh6"/>
+</div>
+<h3 class="text-xs font-bold text-slate-800 group-hover:text-teal-800 transition-colors">Gaming &amp; Consoles</h3>
+<span class="text-[11px] text-slate-400">112 items</span>
+</div>
+<!-- Category 3 -->
+<div class="cursor-pointer group bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:shadow-md transition-all text-center" onclick="filterByCategory('tools')">
+<div class="w-full h-28 rounded-xl overflow-hidden bg-slate-100 mb-2.5">
+<img alt="Tools" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtlZeDIXcue5dztaFPpTFxI4Dw2Ff82HUSDdj4Q5pKfG3QIJyyRQJkElZNqgqmILWwgVa7SGwcEz8F1A5e-3FwVce16g49nmU0_Q8KtwVKTAkG-thV2lLXYuJrPckX37569RihuWkoso14Ew9Su4x6-nJRxsF2PIi273yCCT-R-d7oPc9K9OkmwLKgmhrLi8bOU9c648-_cDMLaZpGhsabLDY2yIicWhVcAxgRPbNBsNzosyJ6WEfl"/>
+</div>
+<h3 class="text-xs font-bold text-slate-800 group-hover:text-teal-800 transition-colors">Power Tools &amp; DIY</h3>
+<span class="text-[11px] text-slate-400">320 items</span>
+</div>
+<!-- Category 4 -->
+<div class="cursor-pointer group bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:shadow-md transition-all text-center" onclick="filterByCategory('audio')">
+<div class="w-full h-28 rounded-xl overflow-hidden bg-slate-100 mb-2.5">
+<img alt="Audio &amp; Sound" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1MwK-dw3zTbHLBvn6ETauh9jFYe-1kxGa8g2svJmnGnrKkU0ZmP3UOA1Ug0oyb6lqWcCXKtNnZZRZCh-tXaOodUur9HHKBvIr4rWsHpmXWKB0RvRBy0bYeyZb_t4zNJXomVxvo7zXpytn651ezQLWEam7_eWNQc_Jj9_JZT5qtEGfHEKfxeRGw1E1Mmb4c4y6QFO6BdIbbF-6DKVuEGDwa652N3rUz54u-5lGOv1KMKqrHc4Tqqdm"/>
+</div>
+<h3 class="text-xs font-bold text-slate-800 group-hover:text-teal-800 transition-colors">Audio &amp; Party Sound</h3>
+<span class="text-[11px] text-slate-400">185 items</span>
+</div>
+<!-- Category 5 -->
+<div class="cursor-pointer group bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:shadow-md transition-all text-center" onclick="filterByCategory('camping')">
+<div class="w-full h-28 rounded-xl overflow-hidden bg-slate-100 mb-2.5">
+<img alt="Camping" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuzd4pB0Qy45XTqKlXwEbfz4tKA1-WGZiBOK4joLHvo3lDbuAlDmZoGnIIVfDpynz98_Tl85krGxCkCNl6tAA2-PI6LCsAbX4yWoOK3ONkZSKpSOe5DkpYn0b_rsxvi0D7AEpoQNfRCH3_mXcsJtmPayln-5hA03_vi2caCv5-NHG3fGdUyEqOh_TebHoXlOjejJHwPlpVfwr28ju2hfn2Ya4KtJ-Ze0RFGq1H76KiRPTt4ZxNrsiP"/>
+</div>
+<h3 class="text-xs font-bold text-slate-800 group-hover:text-teal-800 transition-colors">Camping &amp; Trekking</h3>
+<span class="text-[11px] text-slate-400">142 items</span>
+</div>
+<!-- Category 6 -->
+<div class="cursor-pointer group bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:shadow-md transition-all text-center" onclick="filterByCategory('audio')">
+<div class="w-full h-28 rounded-xl overflow-hidden bg-slate-100 mb-2.5">
+<img alt="Instruments" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmIylZ3p6wPqlYq5vVs5xQJ9fvp3n15ULoNeFjGCBYg2YiReNljSAPySKXMZn7sst5BZsCqu235R6ts4N8GcQps2JJ3373DLeOH46HHuLcckSibYhvD0m7XwpOwCzOngP9GTMWUMYCi6X2Uw0FjlMkksbRBthbnvWL3StJvBR6LwdSWiyKEXyyIVq9DESS5oXLiyuMg1qFKdA5zq8Q8xtWMJ5qrboXhyCWi4QOxi0zCBbQBH_Hl_JF"/>
+</div>
+<h3 class="text-xs font-bold text-slate-800 group-hover:text-teal-800 transition-colors">Musical Gear</h3>
+<span class="text-[11px] text-slate-400">96 items</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. HYPERLOCAL GEAR SHOWCASE ("Trending Near You in Pune") -->
+<section class="py-14 bg-white" id="trending-gear">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+<div>
+<div class="flex items-center gap-1.5 text-xs font-bold text-teal-700 uppercase tracking-wider mb-1">
+<span class="material-symbols-outlined text-[16px]">location_searching</span>
+<span>Hyperlocal Pune Marketplace</span>
+</div>
+<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Trending Near You in Pune</h2>
+<p class="text-xs sm:text-sm text-slate-500 mt-1">Available for immediate pickup today in Kothrud, Baner, and Aundh.</p>
+</div>
+<!-- Quick Filter Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none" id="pill-filters">
+<button class="pill-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-teal-800 text-white shadow-sm shrink-0" onclick="applyPillFilter(this, 'all')">
+              All Items
+            </button>
+<button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition-colors" onclick="applyPillFilter(this, 'rated')">
+              ⭐ Top Rated
+            </button>
+<button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition-colors" onclick="applyPillFilter(this, 'walking')">
+              📍 Under 2 km
+            </button>
+<button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition-colors" onclick="applyPillFilter(this, 'budget')">
+              💰 Under ₹300
+            </button>
+</div>
+</div>
+<!-- Product Grid: 8 Polished E-commerce Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="listings-grid"></div>
+<!-- Load More CTA -->
+<div class="mt-10 text-center">
+<button class="px-8 py-3 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800 text-xs font-bold transition-all border border-slate-200" onclick="showToast('Loading 40+ more nearby Pune listings...')">
+            Show More Gear in Pune (120+ available today)
+          </button>
+</div>
+</div>
+</section>
+<!-- 6. VISUAL SHOWCASE / LIFESTYLE BANNERS (Split Cards Like Reference 2) -->
+<section class="py-12 bg-[#F9FBFA] border-t border-slate-100">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Lifestyle Card 1 -->
+<div class="relative bg-teal-900 rounded-3xl overflow-hidden p-8 sm:p-10 text-white min-h-[260px] flex flex-col justify-between group">
+<div class="absolute inset-0 opacity-40 group-hover:scale-105 transition-transform duration-500">
+<img alt="DSLR shoot" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOGgGXCbUBXU5xYOBigA8x7P-GWmtkPORs7cfjQvRIZixMXEAlzDr_PJCrPQA2AkfJGJZDWPwxupogxoFDMdWCx9QHAZx3-EshkbUgb3bnrb-QrYH0tc3oozKCaR6kjX7fgmuwLsAnmv5EmG0EBtGofCXmdZIvbs8UZudHcqfR4p6MuHaL6MQJBwVEJwwDjNLZHu40tADoQ4sabZVkzffm5Hv0efqyFMQ0-VVHVH2zwXiIY0MXJbUw"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-r from-teal-950/90 via-teal-900/70 to-transparent"></div>
+<div class="relative z-10 max-w-sm space-y-2">
+<span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider inline-block">
+                Weekend Creators
+              </span>
+<h3 class="text-2xl font-extrabold leading-snug">
+                Rent Cinema Rig or Drone for your Saturday Shoot
+              </h3>
+<p class="text-xs text-teal-100/90 font-normal">
+                No long-term lease. Pickup lenses, gimbals and lights from fellow creators 10 mins away.
+              </p>
+</div>
+<div class="relative z-10 pt-4">
+<button class="px-5 py-2.5 rounded-full bg-white hover:bg-slate-100 text-teal-900 text-xs font-bold shadow-md transition-all inline-flex items-center gap-1.5" onclick="filterByCategory('cameras')">
+<span>Browse Camera Kits</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Lifestyle Card 2 -->
+<div class="relative bg-amber-900 rounded-3xl overflow-hidden p-8 sm:p-10 text-white min-h-[260px] flex flex-col justify-between group">
+<div class="absolute inset-0 opacity-40 group-hover:scale-105 transition-transform duration-500">
+<img alt="Camping weekend" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuzd4pB0Qy45XTqKlXwEbfz4tKA1-WGZiBOK4joLHvo3lDbuAlDmZoGnIIVfDpynz98_Tl85krGxCkCNl6tAA2-PI6LCsAbX4yWoOK3ONkZSKpSOe5DkpYn0b_rsxvi0D7AEpoQNfRCH3_mXcsJtmPayln-5hA03_vi2caCv5-NHG3fGdUyEqOh_TebHoXlOjejJHwPlpVfwr28ju2hfn2Ya4KtJ-Ze0RFGq1H76KiRPTt4ZxNrsiP"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/70 to-transparent"></div>
+<div class="relative z-10 max-w-sm space-y-2">
+<span class="px-3 py-1 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider inline-block">
+                Western Ghats Camping
+              </span>
+<h3 class="text-2xl font-extrabold leading-snug">
+                Heading to Pawna Lake or Lonavala this Weekend?
+              </h3>
+<p class="text-xs text-slate-200 font-normal">
+                Pack premium Quechua waterproof tents, sleeping bags, and BBQ grills for ₹350/day.
+              </p>
+</div>
+<div class="relative z-10 pt-4">
+<button class="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-bold shadow-md transition-all inline-flex items-center gap-1.5" onclick="filterByCategory('camping')">
+<span>Browse Camping Kits</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. TRUST & GUARANTEE RIBBON (Matching 4-Badge Banner in Reference) -->
+<section class="py-10 bg-white border-t border-slate-100">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50/80 border border-slate-100">
+<div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-900">100% Insured Protection</h4>
+<p class="text-[11px] text-slate-500">₹50,000 damage cover on all listings</p>
+</div>
+</div>
+<div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50/80 border border-slate-100">
+<div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">badge</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-900">Aadhaar Verified Neighbors</h4>
+<p class="text-[11px] text-slate-500">Strict community background vetting</p>
+</div>
+</div>
+<div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50/80 border border-slate-100">
+<div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-900">Instant UPI Payouts</h4>
+<p class="text-[11px] text-slate-500">Direct lender deposits immediately</p>
+</div>
+</div>
+<div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50/80 border border-slate-100">
+<div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">qr_code_2</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-900">Contactless OTP Handover</h4>
+<p class="text-[11px] text-slate-500">Secure 4-digit code pickup verification</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION: HOW IT WORKS (Referenced in Hero link) -->
+<section class="py-14 bg-[#F2F8F5] border-t border-slate-200/60" id="how-it-works">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-10">
+<span class="text-xs font-bold text-teal-800 uppercase tracking-widest">Simple &amp; Safe</span>
+<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">How Local Renting Works</h2>
+<p class="text-xs sm:text-sm text-slate-600 mt-1.5">No paperwork, no massive cash deposits. Secured by neighborhood trust.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-white p-6 rounded-2xl border border-teal-100 shadow-sm text-left">
+<span class="text-2xl font-black text-teal-700/30">01</span>
+<h4 class="text-sm font-bold text-slate-900 mt-2 mb-1">Search Nearby</h4>
+<p class="text-xs text-slate-500 leading-relaxed">Find cameras, tools, or consoles available within 5 km of your Pune home.</p>
+</div>
+<div class="bg-white p-6 rounded-2xl border border-teal-100 shadow-sm text-left">
+<span class="text-2xl font-black text-teal-700/30">02</span>
+<h4 class="text-sm font-bold text-slate-900 mt-2 mb-1">Instant Reserve</h4>
+<p class="text-xs text-slate-500 leading-relaxed">Select your rental dates. Quick digital Aadhaar check unlocks zero security deposit.</p>
+</div>
+<div class="bg-white p-6 rounded-2xl border border-teal-100 shadow-sm text-left">
+<span class="text-2xl font-black text-teal-700/30">03</span>
+<h4 class="text-sm font-bold text-slate-900 mt-2 mb-1">Doorstep OTP Handoff</h4>
+<p class="text-xs text-slate-500 leading-relaxed">Meet your neighbor down the street, inspect gear condition, and verify handover.</p>
+</div>
+<div class="bg-white p-6 rounded-2xl border border-teal-100 shadow-sm text-left">
+<span class="text-2xl font-black text-teal-700/30">04</span>
+<h4 class="text-sm font-bold text-slate-900 mt-2 mb-1">Return &amp; Earn Karma</h4>
+<p class="text-xs text-slate-500 leading-relaxed">Hand back when done. Leave a community review to unlock exclusive discounts.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 8. DEEP DARK GREEN / TEAL FOOTER (Matching the Reference's Distinctive Bottom Section Exactly) -->
+<footer class="w-full bg-[#064E3B] text-teal-100 pt-16 pb-12 border-t border-emerald-900">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- 4-Column Navigation Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-emerald-800/70">
+<!-- Column 1: Customer Service / Company -->
+<div class="lg:col-span-3 space-y-3">
+<div class="flex items-center gap-2 mb-4">
+<img alt="LendLocal logo" class="h-8 w-auto object-contain bg-white rounded-lg p-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-GRpS10dhxk_Ws4A1PP2UVBexLTakRM2oYZe72IfPwRLZYi_-EhWx8dX4Opw4ydWYhqVaoTpucQYqkPCR-Pb8MpdChUN1a2vFHqdJUjXtOU-syhs3iT7080fwBve3Hr0_z0To2yrK5Ou4TE8UIAOSXtq5LzdkIlP1KHU5uP4Ff2madWMx7RP9p1ukp92TobgmcZDi4PODXqUFUuLlUrhaUYZ93NFwe4YOowLHKNDYeNxuqJ24afWLYAumkBUZ3KiXpQ"/>
+<span class="text-xl font-extrabold text-white tracking-tight">LendLocal</span>
+</div>
+<h4 class="text-xs font-bold text-white uppercase tracking-wider">Customer Service</h4>
+<ul class="space-y-2 text-xs text-teal-200/80">
+<li><a class="hover:text-amber-400 transition-colors" href="#">Help Center &amp; FAQ</a></li>
+<li><a class="hover:text-amber-400 transition-colors" href="#">Track Active Rental</a></li>
+<li><a class="hover:text-amber-400 transition-colors" href="#">Return Handover Process</a></li>
+<li><a class="hover:text-amber-400 transition-colors" href="#">Damage Claim Protection</a></li>
+<li><a class="hover:text-amber-400 transition-colors" href="#">Contact Pune Support</a></li>
+</ul>
+</div>
+<!-- Column 2: Explore Categories -->
+<div class="lg:col-span-3 space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Explore Categories</h4>
+<ul class="space-y-2 text-xs text-teal-200/80">
+<li><a class="hover:text-amber-400 transition-colors" href="#" onclick="filterByCategory('cameras'); return false;">Cameras &amp; Photography</a></li>
+<li><a class="hover:text-amber-400 transition-colors" href="#" onclick="filterByCategory('gaming'); return false;">PlayStation &amp; Xbox Consoles</a></li>
+<li><a class="hover:text-amber-400 transition-colors" href="#" onclick="filterByCategory('tools'); return false;">Power Tools &amp; Drills</a></li>
+<li><a class="hover:text-amber-400 transition-colors" href="#" onclick="filterByCategory('camping'); return false;">Tents &amp; Camping Gear</a></li>
+<li><a class="hover:text-amber-400 transition-colors" href="#" onclick="filterByCategory('party'); return false;">Party Sound &amp; Projectors</a></li>
+<li><a class="hover:text-amber-400 transition-colors" href="#" onclick="filterByCategory('audio'); return false;">Guitars &amp; Audio Equipment</a></li>
+</ul>
+</div>
+<!-- Column 3: Trust & Safety -->
+<div class="lg:col-span-3 space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Trust &amp; Safety</h4>
+<ul class="space-y-2 text-xs text-teal-200/80">
+<li><a class="hover:text-amber-400 transition-colors" href="#">₹50,000 Damage Guarantee</a></li>
+<li><a class="hover:text-amber-400 transition-colors" href="#">Neighbor Identity Verification</a></li>
+<li><a class="hover:text-amber-400 transition-colors" href="#">Secure OTP Protocol</a></li>
+<li><a class="hover:text-amber-400 transition-colors" href="#">Community Guidelines</a></li>
+<li><a class="hover:text-amber-400 transition-colors" href="#">Lender Protection Program</a></li>
+</ul>
+</div>
+<!-- Column 4: Keep In Touch / Newsletter Signup Box (With Reference-style Yellow Button) -->
+<div class="lg:col-span-3 space-y-4">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider">Keep in Touch</h4>
+<p class="text-xs text-teal-200/80 leading-relaxed">
+            Get instant notifications when verified neighbors add new gaming, camera, or tool gear in Pune.
+          </p>
+<form class="space-y-2" onsubmit="event.preventDefault(); showToast('Subscribed! Gear drop alerts activated for Pune.');">
+<input class="w-full px-4 py-2.5 rounded-lg bg-emerald-950/80 border border-emerald-700/60 text-white placeholder:text-teal-400/60 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="Enter your email address" required="" type="email"/>
+<button class="w-full py-2.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider transition-colors shadow-sm" type="submit">
+              Subscribe
+            </button>
+</form>
+<div class="pt-2 flex items-center gap-3 text-teal-300">
+<a class="w-8 h-8 rounded-full bg-emerald-900/80 hover:bg-emerald-800 flex items-center justify-center transition-colors" href="#">
+<span class="text-xs font-bold">f</span>
+</a>
+<a class="w-8 h-8 rounded-full bg-emerald-900/80 hover:bg-emerald-800 flex items-center justify-center transition-colors" href="#">
+<span class="text-xs font-bold">in</span>
+</a>
+<a class="w-8 h-8 rounded-full bg-emerald-900/80 hover:bg-emerald-800 flex items-center justify-center transition-colors" href="#">
+<span class="text-xs font-bold">ig</span>
+</a>
+<a class="w-8 h-8 rounded-full bg-emerald-900/80 hover:bg-emerald-800 flex items-center justify-center transition-colors" href="#">
+<span class="text-xs font-bold">X</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Bottom Bar: Copyright & Policy Links -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-teal-300/70">
+<p>© 2025 LendLocal Technologies India Pvt. Ltd. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors" href="#">Security Standards</a>
+<a class="hover:text-white transition-colors" href="#">Pune Society Pass</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Interactivity Script -->
+<script>
+    let allItems = [];
+    let selectedCategory = "all";
+    let selectedPill = "all";
+    let currentRentalItem = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById("action-toast");
+      const toastMsg = document.getElementById("toast-message");
+      if (!toast || !toastMsg) return;
+      toastMsg.innerText = msg;
+      toast.classList.remove("translate-y-24", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-24", "opacity-0");
+        toast.classList.remove("translate-y-0", "opacity-100");
+      }, 2600);
+    }
+
+    function getLoggedInUser() {
+      try {
+        const stored = localStorage.getItem("loggedInUser");
+        return stored && stored !== "undefined" ? JSON.parse(stored) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const counter = document.getElementById("cart-counter");
+      if (counter) counter.textContent = cart.length;
+    }
+
+    function openCart() {
+      window.location.href = "cart.html";
+    }
+
+    function searchItems() {
+      const search = document.getElementById("searchInput").value.trim();
+      loadProducts(search);
+      document.getElementById("trending-gear").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function categoryFor(item) {
+      const value = String(item.category || "").toLowerCase();
+      if (value.includes("camera") || value.includes("photo") || value.includes("drone")) return "cameras";
+      if (value.includes("game") || value.includes("console") || value.includes("vr")) return "gaming";
+      if (value.includes("tool") || value.includes("drill") || value.includes("diy")) return "tools";
+      if (value.includes("camp") || value.includes("tent") || value.includes("travel") || value.includes("trek")) return "camping";
+      if (value.includes("party") || value.includes("speaker") || value.includes("sound")) return "party";
+      if (value.includes("audio") || value.includes("music") || value.includes("instrument") || value.includes("guitar")) return "audio";
+      return value || "other";
+    }
+
+    function safeText(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+    }
+
+    function renderProducts(items) {
+      const container = document.getElementById("listings-grid");
+      container.innerHTML = "";
+
+      if (!items.length) {
+        container.innerHTML = '<p class="col-span-full text-center text-slate-500 py-10">No items found. Try another search or category.</p>';
+        return;
+      }
+
+      items.forEach(item => {
+        const category = categoryFor(item);
+        const image = item.image_url || item.image || "";
+        const price = Number(item.price) || 0;
+        const owner = item.owner || item.owner_name || "Local lender";
+        const card = document.createElement("div");
+        card.className = "product-card group bg-white rounded-2xl p-3.5 border border-slate-200/80 hover:border-teal-300 hover:shadow-xl transition-all duration-300 flex flex-col justify-between";
+        card.dataset.category = category;
+        card.dataset.price = price;
+        card.dataset.rating = Number(item.rating) || 0;
+        card.dataset.distance = Number(item.distance) || 99;
+        card.innerHTML = `
+          <div>
+            <div class="relative w-full h-48 rounded-xl overflow-hidden bg-slate-100 mb-3">
+              <img alt="${safeText(item.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${safeText(image)}" onerror="this.style.display='none'">
+              <button class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-slate-600 hover:text-red-500 flex items-center justify-center transition-colors shadow-sm" onclick="toggleWishlist(this)" type="button">
+                <span class="material-symbols-outlined text-[16px]">favorite</span>
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-teal-700 font-bold uppercase tracking-wider text-[10px]">${safeText(item.category || "General")}</span>
+              <span class="text-slate-500 text-[10px]">${safeText(item.status || "Available")}</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 group-hover:text-teal-800 transition-colors line-clamp-2 mb-1">${safeText(item.name)}</h3>
+            <p class="text-xs text-slate-500 flex items-center gap-1 mb-3">Owner: ${safeText(owner)}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div><span class="text-lg font-extrabold text-teal-800">₹${price}</span><span class="text-[11px] text-slate-400 font-medium"> / day</span></div>
+            <div class="flex items-center gap-1.5">
+              <button class="w-8 h-8 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800 flex items-center justify-center transition-colors" onclick="addToCart(this, ${Number(item.id)})" title="Add to Cart" type="button">
+                <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+              </button>
+              <button class="px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-bold transition-all shadow-sm" onclick="openRentModal(${Number(item.id)})" type="button">Rent Now</button>
+            </div>
+          </div>`;
+        container.appendChild(card);
+      });
+
+      applyCurrentFilters();
+    }
+
+    async function loadProducts(search = "") {
+      try {
+        const response = await fetch("/items?search=" + encodeURIComponent(search));
+        if (!response.ok) throw new Error("Failed to fetch items");
+        allItems = await response.json();
+        renderProducts(allItems);
+      } catch (error) {
+        console.error(error);
+        document.getElementById("listings-grid").innerHTML =
+          '<p class="col-span-full text-center text-red-600 py-10">Could not load items. Please check that the server is running.</p>';
+      }
+    }
+
+    async function addToCart(btn, itemId) {
+      try {
+        const currentUser = getLoggedInUser();
+        if (!currentUser) {
+          alert("Please log in to add items to your cart.");
+          window.location.href = "login.html";
+          return;
+        }
+
+        const response = await fetch(`/items/${itemId}`);
+        if (!response.ok) throw new Error("Item not found");
+        const item = await response.json();
+
+        const isOwnItem = item.owner_id
+          ? Number(item.owner_id) === Number(currentUser.id)
+          : item.owner === currentUser.name;
+
+        if (isOwnItem) {
+          alert("You cannot add your own item to the cart.");
+          return;
+        }
+        if (item.status === "rented") {
+          alert(item.name + " is currently rented.");
+          return;
+        }
+
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        if (cart.some(cartItem => Number(cartItem.id) === Number(item.id))) {
+          alert(item.name + " is already in your cart.");
+          return;
+        }
+
+        cart.push({
+          id: item.id,
+          name: item.name,
+          owner: item.owner,
+          owner_id: item.owner_id,
+          price: Number(item.price),
+          image_url: item.image_url || item.image,
+          category: item.category
+        });
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+        btn.classList.add("scale-125", "bg-amber-100");
+        setTimeout(() => btn.classList.remove("scale-125", "bg-amber-100"), 200);
+        showToast('"' + item.name + '" added to your rental cart!');
+      } catch (error) {
+        console.error(error);
+        alert("Could not add item to cart.");
+      }
+    }
+
+    function openRentModal(itemId) {
+      const item = allItems.find(entry => Number(entry.id) === Number(itemId));
+      if (!item) return;
+      currentRentalItem = item;
+      document.getElementById("modal-title").textContent = item.name;
+      document.getElementById("modal-price").textContent = "₹" + Number(item.price || 0);
+      document.getElementById("modal-owner").textContent = "Owner: " + (item.owner || item.owner_name || "Local lender");
+      const image = item.image_url || item.image || "";
+      document.getElementById("modal-img").src = image;
+      const modal = document.getElementById("rent-modal");
+      modal.classList.remove("opacity-0", "pointer-events-none");
+      modal.classList.add("opacity-100", "pointer-events-auto");
+      document.getElementById("rent-modal-card").classList.remove("scale-95");
+      document.getElementById("rent-modal-card").classList.add("scale-100");
+    }
+
+    function closeRentModal() {
+      const modal = document.getElementById("rent-modal");
+      modal.classList.add("opacity-0", "pointer-events-none");
+      modal.classList.remove("opacity-100", "pointer-events-auto");
+      document.getElementById("rent-modal-card").classList.add("scale-95");
+      document.getElementById("rent-modal-card").classList.remove("scale-100");
+    }
+
+    function confirmRental() {
+      closeRentModal();
+      if (!getLoggedInUser()) {
+        alert("Please log in to rent an item.");
+        window.location.href = "login.html";
+        return;
+      }
+      if (!currentRentalItem) return;
+      showToast("Please add this item to your cart to continue with the rental.");
+    }
+
+    document.querySelectorAll(".duration-pill").forEach(btn => {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll(".duration-pill").forEach(b => {
+          b.className = "duration-pill py-2.5 rounded-xl text-center text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors";
+        });
+        this.className = "duration-pill active py-2.5 rounded-xl text-center text-xs font-bold bg-teal-700 text-white shadow-sm";
+      });
+    });
+
+    function toggleWishlist(btn) {
+      const icon = btn.querySelector(".material-symbols-outlined");
+      const active = icon.style.fontVariationSettings.includes("'FILL' 1");
+      icon.style.fontVariationSettings = active ? "'FILL' 0" : "'FILL' 1";
+      btn.classList.toggle("text-red-500", !active);
+      showToast(active ? "Removed from saved items" : "Saved to your wishlist!");
+    }
+
+    function filterByCategory(category) {
+      selectedCategory = category;
+      applyCurrentFilters();
+      document.getElementById("trending-gear").scrollIntoView({ behavior: "smooth" });
+      showToast(category === "all" ? "Showing all items" : "Showing " + category + " items");
+    }
+
+    function applyPillFilter(btn, type) {
+      selectedPill = type;
+      document.querySelectorAll(".pill-btn").forEach(b => {
+        b.className = "pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition-colors";
+      });
+      btn.className = "pill-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-teal-800 text-white shadow-sm shrink-0";
+      applyCurrentFilters();
+    }
+
+    function applyCurrentFilters() {
+      document.querySelectorAll(".product-card").forEach(card => {
+        const price = Number(card.dataset.price) || 0;
+        const rating = Number(card.dataset.rating) || 0;
+        const distance = Number(card.dataset.distance) || 99;
+        let show = selectedCategory === "all" || card.dataset.category === selectedCategory;
+        if (selectedPill === "budget" && price > 300) show = false;
+        if (selectedPill === "rated" && rating < 4.9) show = false;
+        if (selectedPill === "walking" && distance > 2) show = false;
+        card.style.display = show ? "flex" : "none";
+      });
+    }
+
+    function toggleProfileMenu() {
+      const user = getLoggedInUser();
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+      let menu = document.getElementById("profile-menu");
+      if (!menu) {
+        menu = document.createElement("div");
+        menu.id = "profile-menu";
+        menu.className = "absolute right-4 top-20 z-50 bg-white rounded-xl shadow-xl border border-slate-200 p-4 min-w-48 text-sm";
+        menu.innerHTML = '<a class="block py-2 hover:text-teal-700" href="profile.html">My Profile</a><a class="block py-2 hover:text-teal-700" href="my_rentals.html">My Rentals</a><a class="block py-2 hover:text-teal-700" href="my_listings.html">My Listings</a><button class="block py-2 text-red-600" onclick="logoutUser()">Logout</button>';
+        document.body.appendChild(menu);
+      } else {
+        menu.remove();
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "index.html";
+    }
+
+    function setupUserArea() {
+      const user = getLoggedInUser();
+      const button = document.getElementById("profileBtn");
+      if (!button) return;
+      if (user) {
+        button.title = user.name || "My Profile";
+        button.innerHTML = '<span class="material-symbols-outlined text-[20px]">person</span>';
+      } else {
+        button.title = "Login";
+      }
+    }
+
+    // Make navigation links work with the existing pages.
+    document.querySelectorAll("header a").forEach(link => {
+      const text = link.textContent.trim().toLowerCase();
+      if (text === "help") link.href = "help.html";
+      if (text.includes("list item")) link.href = "add_item.html";
+      if (text.includes("lendlocal")) link.href = "index.html";
+    });
+
+    updateCartCount();
+    setupUserArea();
+    const params = new URLSearchParams(window.location.search);
+    const initialSearch = params.get("search") || "";
+    document.getElementById("searchInput").value = initialSearch;
+    loadProducts(initialSearch);
+</script>
+</body></html>
