@@ -990,476 +990,409 @@
               </div>
             ` : ''}
           </div>
-          <div class="text-center pt-1">
-            <h4 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">${cat.title}</h4>
-            <p class="text-xs text-slate-500 mt-0.5">${cat.count}</p>
-          </div>
-        </div>
-      `;
-
-      stage.appendChild(card);
-    });
-
-    // Update bottom meta box for the active category
-    const activeData = categoriesList[currentCategoryIndex];
-    document.getElementById("active-cat-name").textContent = activeData.title;
-    document.getElementById("active-cat-count").textContent = activeData.count;
-    document.getElementById("active-cat-pricing").textContent = activeData.pricing;
-    document.getElementById("active-cat-badge").textContent = activeData.badge;
-
-    // Update dots
-    renderCarouselDots();
-  }
-
-  function renderCarouselDots() {
-    const dotsContainer = document.getElementById("carousel-dots");
-    if (!dotsContainer) return;
-    dotsContainer.innerHTML = "";
-
-    categoriesList.forEach((_, idx) => {
-      const dot = document.createElement("button");
-      dot.className = `h-2 rounded-full transition-all duration-300 ${
-        idx === currentCategoryIndex ? "w-8 bg-teal-800" : "w-2 bg-slate-300 hover:bg-slate-400"
-      }`;
-      dot.onclick = () => selectCategoryIndex(idx);
-      dot.setAttribute("aria-label", `Go to slide ${idx + 1}`);
-      dotsContainer.appendChild(dot);
-    });
-  }
-
-  function nextCategory() {
-    currentCategoryIndex = (currentCategoryIndex + 1) % totalCategories;
-    renderCultureCarousel();
-  }
-
-  function prevCategory() {
-    currentCategoryIndex = (currentCategoryIndex - 1 + totalCategories) % totalCategories;
-    renderCultureCarousel();
-  }
-
-  function selectCategoryIndex(idx) {
-    currentCategoryIndex = idx;
-    renderCultureCarousel();
-  }
-
-  function exploreCurrentCategory() {
-    const activeCat = categoriesList[currentCategoryIndex];
-    filterByCategory(activeCat.id);
-    document.getElementById("trending-gear").scrollIntoView({ behavior: "smooth" });
-  }
-
-  // Keyboard navigation for arrows
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") prevCategory();
-    if (e.key === "ArrowRight") nextCategory();
-  });
-
-  // Sample listing items for fallback rendering in grid
-  const sampleItems = [
-    {
-      id: 1,
-      name: "Canon EOS 1500D DSLR Camera with 18-55mm Kit Lens",
-      category: "cameras",
-      price: 500,
-      owner: "Rahul P. (Kothrud)",
-      rating: 4.9,
-      distance: 1.2,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBOGgGXCbUBXU5xYOBigA8x7P-GWmtkPORs7cfjQvRIZixMXEAlzDr_PJCrPQA2AkfJGJZDWPwxupogxoFDMdWCx9QHAZx3-EshkbUgb3bnrb-QrYH0tc3oozKCaR6kjX7fgmuwLsAnmv5EmG0EBtGofCXmdZIvbs8UZudHcqfR4p6MuHaL6MQJBwVEJwwDjNLZHu40tADoQ4sabZVkzffm5Hv0efqyFMQ0-VVHVH2zwXiIY0MXJbUw"
-    },
-    {
-      id: 2,
-      name: "Sony PlayStation 5 Console with 2 Wireless DualSense Controllers",
-      category: "gaming",
-      price: 750,
-      owner: "Aditya S. (Baner)",
-      rating: 5.0,
-      distance: 2.1,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDflJA_Qghvcj7_e3KANSq2vR4cQ-QOkUDPhUbXPJ7TU9nyuPBA7dhm-rmlM5dFD7orBjkvhprix-iMSA4gKj5CLBdtBPRUGfooeJyntL6irB9cQmpJgwFkNQuwahrx-9zn1kZ57c2drMxIZj71UUjfXkdsb2iKJNMyjit1HfJeq3ulTPdBu827UoeTBwTY-QDGn2NytyWT82LPxGwyzDOctCcZSNz4lesohginSUT8UxCaAAbwowh6"
-    },
-    {
-      id: 3,
-      name: "Bosch GSB 550 Professional Impact Drill Kit & Tool Set",
-      category: "tools",
-      price: 220,
-      owner: "Vikram D. (Aundh)",
-      rating: 4.8,
-      distance: 0.9,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBtlZeDIXcue5dztaFPpTFxI4Dw2Ff82HUSDdj4Q5pKfG3QIJyyRQJkElZNqgqmILWwgVa7SGwcEz8F1A5e-3FwVce16g49nmU0_Q8KtwVKTAkG-thV2lLXYuJrPckX37569RihuWkoso14Ew9Su4x6-nJRxsF2PIi273yCCT-R-d7oPc9K9OkmwLKgmhrLi8bOU9c648-_cDMLaZpGhsabLDY2yIicWhVcAxgRPbNBsNzosyJ6WEfl"
-    },
-    {
-      id: 4,
-      name: "Quechua 4-Person Waterproof Camping Dome Tent + Mat",
-      category: "camping",
-      price: 350,
-      owner: "Neha K. (Viman Nagar)",
-      rating: 4.9,
-      distance: 3.4,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCuzd4pB0Qy45XTqKlXwEbfz4tKA1-WGZiBOK4joLHvo3lDbuAlDmZoGnIIVfDpynz98_Tl85krGxCkCNl6tAA2-PI6LCsAbX4yWoOK3ONkZSKpSOe5DkpYn0b_rsxvi0D7AEpoQNfRCH3_mXcsJtmPayln-5hA03_vi2caCv5-NHG3fGdUyEqOh_TebHoXlOjejJHwPlpVfwr28ju2hfn2Ya4KtJ-Ze0RFGq1H76KiRPTt4ZxNrsiP"
-    },
-    {
-      id: 5,
-      name: "JBL PartyBox 110 High-Power Bluetooth Party Speaker with Lights",
-      category: "audio",
-      price: 600,
-      owner: "Kunal M. (Koregaon Park)",
-      rating: 4.9,
-      distance: 4.0,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuD1MwK-dw3zTbHLBvn6ETauh9jFYe-1kxGa8g2svJmnGnrKkU0ZmP3UOA1Ug0oyb6lqWcCXKtNnZZRZCh-tXaOodUur9HHKBvIr4rWsHpmXWKB0RvRBy0bYeyZb_t4zNJXomVxvo7zXpytn651ezQLWEam7_eWNQc_Jj9_JZT5qtEGfHEKfxeRGw1E1Mmb4c4y6QFO6BdIbbF-6DKVuEGDwa652N3rUz54u-5lGOv1KMKqrHc4Tqqdm"
-    },
-    {
-      id: 6,
-      name: "Yamaha F280 Acoustic Guitar with Padded Gig Bag & Tuner",
-      category: "musical",
-      price: 250,
-      owner: "Tanvi S. (Kothrud)",
-      rating: 4.7,
-      distance: 1.5,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDmIylZ3p6wPqlYq5vVs5xQJ9fvp3n15ULoNeFjGCBYg2YiReNljSAPySKXMZn7sst5BZsCqu235R6ts4N8GcQps2JJ3373DLeOH46HHuLcckSibYhvD0m7XwpOwCzOngP9GTMWUMYCi6X2Uw0FjlMkksbRBthbnvWL3StJvBR6LwdSWiyKEXyyIVq9DESS5oXLiyuMg1qFKdA5zq8Q8xtWMJ5qrboXhyCWi4QOxi0zCBbQBH_Hl_JF"
-    },
-    {
-      id: 7,
-      name: "GoPro HERO11 Black Action Camera + Dual Battery & Chest Mount",
-      category: "cameras",
-      price: 450,
-      owner: "Amit J. (Baner)",
-      rating: 5.0,
-      distance: 2.3,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBOGgGXCbUBXU5xYOBigA8x7P-GWmtkPORs7cfjQvRIZixMXEAlzDr_PJCrPQA2AkfJGJZDWPwxupogxoFDMdWCx9QHAZx3-EshkbUgb3bnrb-QrYH0tc3oozKCaR6kjX7fgmuwLsAnmv5EmG0EBtGofCXmdZIvbs8UZudHcqfR4p6MuHaL6MQJBwVEJwwDjNLZHu40tADoQ4sabZVkzffm5Hv0efqyFMQ0-VVHVH2zwXiIY0MXJbUw"
-    },
-    {
-      id: 8,
-      name: "Karcher K2 Universal High Pressure Car & Patio Washer",
-      category: "tools",
-      price: 280,
-      owner: "Sunil R. (Wakad)",
-      rating: 4.8,
-      distance: 3.8,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBtlZeDIXcue5dztaFPpTFxI4Dw2Ff82HUSDdj4Q5pKfG3QIJyyRQJkElZNqgqmILWwgVa7SGwcEz8F1A5e-3FwVce16g49nmU0_Q8KtwVKTAkG-thV2lLXYuJrPckX37569RihuWkoso14Ew9Su4x6-nJRxsF2PIi273yCCT-R-d7oPc9K9OkmwLKgmhrLi8bOU9c648-_cDMLaZpGhsabLDY2yIicWhVcAxgRPbNBsNzosyJ6WEfl"
-    }
-  ];
-
-  let allProducts = sampleItems;
-
-  // Load listings from the backend API. Sample data remains as a fallback
-  // so the page still works if the backend is unavailable.
-  function normalizeApiItem(item, index) {
-    return {
-      id: item.id ?? item.item_id ?? item.listing_id ?? (index + 1),
-      name: item.name ?? item.title ?? item.item_name ?? "Untitled item",
-      category: String(item.category ?? item.category_name ?? "other").toLowerCase(),
-      price: Number(item.price ?? item.daily_price ?? item.rent_per_day ?? item.price_per_day ?? 0),
-      owner: item.owner ?? item.owner_name ?? item.lender_name ?? "Local lender",
-      rating: Number(item.rating ?? item.average_rating ?? 4.5),
-      distance: Number(item.distance ?? item.distance_km ?? 0),
-      status: item.status ?? "Available",
-      image: item.image ?? item.image_url ?? item.imageUrl ?? item.photo_url ?? ""
-    };
-  }
-
-  async function loadProducts(search = "") {
-    try {
-      const url = `/items${search ? `?search=${encodeURIComponent(search)}` : ""}`;
-      const response = await fetch(url, {
-        method: "GET",
-        headers: { "Accept": "application/json" }
-      });
-
-      if (!response.ok) {
-        throw new Error(`Listings API returned ${response.status}`);
-      }
-
-      const result = await response.json();
-      const rows = Array.isArray(result)
-        ? result
-        : (result.items ?? result.data ?? result.listings ?? []);
-
-      if (!Array.isArray(rows)) {
-        throw new Error("Unexpected listings API response");
-      }
-
-      allProducts = rows.map(normalizeApiItem);
-      renderProducts(allProducts);
-    } catch (error) {
-      console.warn("Could not load listings from API; using sample listings.", error);
-      allProducts = sampleItems;
-      const query = search.trim().toLowerCase();
-      const fallbackItems = query
-        ? sampleItems.filter(item =>
-            item.name.toLowerCase().includes(query) ||
-            item.category.toLowerCase().includes(query)
-          )
-        : sampleItems;
-      renderProducts(fallbackItems);
-    }
-  }
-
-
-
-  function showToast(msg) {
-    const toast = document.getElementById("action-toast");
-    const toastMsg = document.getElementById("toast-message");
-    if (!toast || !toastMsg) return;
-    toastMsg.innerText = msg;
-    toast.classList.remove("translate-y-24", "opacity-0");
-    toast.classList.add("translate-y-0", "opacity-100");
-    clearTimeout(window.toastTimer);
-    window.toastTimer = setTimeout(() => {
-      toast.classList.add("translate-y-24", "opacity-0");
-      toast.classList.remove("translate-y-0", "opacity-100");
-    }, 2600);
-  }
-
-  function filterByCategory(cat) {
-    let filtered = allProducts;
-    if (cat !== 'all') {
-      filtered = allProducts.filter(item => item.category === cat);
-    }
-    renderProducts(filtered);
-    showToast(`Showing ${cat === 'all' ? 'all' : cat} gear in Pune`);
-  }
-
-  function applyPillFilter(btn, filterType) {
-    document.querySelectorAll(".pill-btn").forEach(b => {
-      b.classList.remove("bg-teal-800", "text-white");
-      b.classList.add("bg-slate-100", "text-slate-700");
-    });
-    btn.classList.add("bg-teal-800", "text-white");
-    btn.classList.remove("bg-slate-100", "text-slate-700");
-
-    let list = [...allProducts];
-    if (filterType === 'rated') list = list.filter(i => i.rating >= 4.9);
-    if (filterType === 'walking') list = list.filter(i => i.distance <= 2.0);
-    if (filterType === 'budget') list = list.filter(i => i.price <= 300);
-    renderProducts(list);
-  }
-
-  function renderProducts(items) {
-    const container = document.getElementById("listings-grid");
-    if (!container) return;
-    container.innerHTML = "";
-
-    if (!items.length) {
-      container.innerHTML = '<p class="col-span-full text-center text-slate-500 py-10">No items found matching your filter.</p>';
-      return;
-    }
-
-    items.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "product-card group bg-white rounded-2xl p-3.5 border border-slate-200/80 hover:border-teal-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between";
-      card.innerHTML = `
-        <div>
-          <div class="relative w-full h-48 rounded-xl overflow-hidden bg-slate-100 mb-3">
-            <img alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${item.image}">
-            <button class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-slate-600 hover:text-red-500 flex items-center justify-center transition-colors shadow-sm" onclick="showToast('Saved to wishlist!')" type="button">
-              <span class="material-symbols-outlined text-[16px]">favorite</span>
-            </button>
-            <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-bold">
-              📍 ${item.distance} km away
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div><span class="text-lg font-extrabold text-teal-800">₹${price}</span><span class="text-[11px] text-slate-400 font-medium"> / day</span></div>
+            <div class="flex items-center gap-1.5">
+              <button class="w-8 h-8 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800 flex items-center justify-center transition-colors" onclick="addToCart(this, ${Number(item.id)})" title="Add to Cart" type="button">
+                <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+              </button>
+              <button class="px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-bold transition-all shadow-sm" onclick="openRentModal(${Number(item.id)})" type="button">Rent Now</button>
             </div>
-          </div>
-          <div class="flex items-center justify-between text-xs mb-1">
-            <span class="text-teal-700 font-bold uppercase tracking-wider text-[10px]">${item.category}</span>
-            <span class="text-amber-600 font-bold text-[11px] flex items-center gap-0.5">
-              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
-              ${item.rating}
-            </span>
-          </div>
-          <h3 class="text-sm font-bold text-slate-900 group-hover:text-teal-800 transition-colors line-clamp-2 mb-1">${item.name}</h3>
-          <p class="text-xs text-slate-500 mb-3">Owner: ${item.owner}</p>
-        </div>
-        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-          <div><span class="text-lg font-extrabold text-teal-800">₹${item.price}</span><span class="text-[11px] text-slate-400 font-medium"> / day</span></div>
-          <div class="flex items-center gap-1.5">
-            <button class="w-8 h-8 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800 flex items-center justify-center transition-colors" onclick="addToCart(this, ${item.id})" title="Add to Cart" type="button">
-              <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
-            </button>
-            <button class="px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-bold transition-all shadow-sm" onclick="openRentModal(${item.id})" type="button">Rent Now</button>
-          </div>
-        </div>`;
-      container.appendChild(card);
-    });
-  }
-
-  function addToCart(btn, itemId) {
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
-    const item = allProducts.find(i => i.id === itemId) || sampleItems[0];
-    cart.push(item);
-    localStorage.setItem("cart", JSON.stringify(cart));
-    updateCartCount();
-    showToast(`"${item.name}" added to your cart!`);
-  }
-
-  function updateCartCount() {
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
-    const counter = document.getElementById("cart-counter");
-    if (counter) counter.textContent = cart.length;
-  }
-
-  function openCart() {
-    window.location.href = "cart.html";
-  }
-
-  function openRentModal(itemId) {
-    const modal = document.getElementById("rent-modal");
-    const item = allProducts.find(i => i.id === itemId) || sampleItems[0];
-    document.getElementById("modal-title").textContent = item.name;
-    document.getElementById("modal-price").textContent = `₹${item.price}`;
-    document.getElementById("modal-img").src = item.image;
-    modal.classList.remove("opacity-0", "pointer-events-none");
-    modal.classList.add("opacity-100");
-  }
-
-  function closeRentModal() {
-    const modal = document.getElementById("rent-modal");
-    modal.classList.add("opacity-0", "pointer-events-none");
-    modal.classList.remove("opacity-100");
-  }
-
-  function confirmRental() {
-    closeRentModal();
-    showToast("Neighborhood reservation verified! OTP sent to your phone.");
-  }
-
-  function searchItems() {
-    const query = document.getElementById("searchInput").value.trim();
-    loadProducts(query);
-    document.getElementById("trending-gear").scrollIntoView({ behavior: "smooth" });
-  }
-
-  // Init Carousel and Products on DOMContentLoaded
-  document.addEventListener("DOMContentLoaded", () => {
-    renderCultureCarousel();
-    loadProducts();
-    updateCartCount();
-
-    // Auto-swipe / loop interval optional (pauses on hover)
-    const stage = document.getElementById("popular-categories-showcase");
-    let autoLoop = setInterval(nextCategory, 4500);
-    if (stage) {
-      stage.addEventListener("mouseenter", () => clearInterval(autoLoop));
-      stage.addEventListener("mouseleave", () => {
-        clearInterval(autoLoop);
-        autoLoop = setInterval(nextCategory, 4500);
+          </div>`;
+        container.appendChild(card);
       });
+
+      applyCurrentFilters();
     }
-  });
 
-  // Responsive re-render for stage widths
-  window.addEventListener("resize", () => {
-    renderCultureCarousel();
-  });
-
-  
-function toggleProfileMenu(event) {
-  if (event) event.stopPropagation();
-
-  const dropdown = document.getElementById("profileDropdown");
-  const button = document.getElementById("profileBtn");
-
-  if (!dropdown || !button) return;
-
-  const isHidden = dropdown.classList.contains("hidden");
-
-  dropdown.classList.toggle("hidden");
-  button.setAttribute("aria-expanded", String(isHidden));
-}
-
-function updateProfileMenu() {
-  const user = localStorage.getItem("loggedInUser");
-  const nameElement = document.getElementById("profileUserName"); 
-  const usernameElement = document.getElementById("profileUsername");
-  const authText = document.getElementById("profileAuthText");
-  const profileButton = document.getElementById("profileBtn");
-
-  let userName = "";
-
-  try {
-    const parsedUser = JSON.parse(user);
-
-    if (typeof parsedUser === "string") {
-      userName = parsedUser;
-    } else if (parsedUser && typeof parsedUser === "object") {
-      userName =
-        parsedUser.name ||
-        parsedUser.username ||
-        parsedUser.fullName ||
-        parsedUser.email ||
-        "";
+    async function loadProducts(search = "") {
+      try {
+        const response = await fetch("/items?search=" + encodeURIComponent(search));
+        if (!response.ok) throw new Error("Failed to fetch items");
+        allItems = await response.json();
+        renderProducts(allItems);
+      } catch (error) {
+        console.error(error);
+        document.getElementById("listings-grid").innerHTML =
+          '<p class="col-span-full text-center text-red-600 py-10">Could not load items. Please check that the server is running.</p>';
+      }
     }
-  } catch {
-    userName = user || "";
-  }
 
-  const isLoggedIn = Boolean(userName);
-  const profileLinks = document.getElementById("profileLinks");
+    async function addToCart(btn, itemId) {
+      try {
+        const currentUser = getLoggedInUser();
+        if (!currentUser) {
+          alert("Please log in to add items to your cart.");
+          window.location.href = "login.html";
+          return;
+        }
 
-  if (profileLinks) {
-      profileLinks.classList.toggle("hidden", !isLoggedIn);
-  }
-  
-  if (usernameElement) {
-      usernameElement.textContent = isLoggedIn ? userName : "";
-  }
+        const response = await fetch(`/items/${itemId}`);
+        if (!response.ok) throw new Error("Item not found");
+        const item = await response.json();
 
-  if (nameElement) {
-    nameElement.textContent = isLoggedIn ? userName : "Guest User";
-  }
+        const isOwnItem = item.owner_id
+          ? Number(item.owner_id) === Number(currentUser.id)
+          : item.owner === currentUser.name;
 
-  if (authText) {
-    authText.textContent = isLoggedIn ? "Logout" : "Login";
-  }
+        if (isOwnItem) {
+          alert("You cannot add your own item to the cart.");
+          return;
+        }
+        if (item.status === "rented") {
+          alert(item.name + " is currently rented.");
+          return;
+        }
 
-  
-const authButton = document.getElementById("profileAuthBtn");
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        if (cart.some(cartItem => Number(cartItem.id) === Number(item.id))) {
+          alert(item.name + " is already in your cart.");
+          return;
+        }
 
-if (authButton) {
-    authButton.classList.toggle("text-red-600", isLoggedIn);
-    authButton.classList.toggle("hover:bg-red-50", isLoggedIn);
-    authButton.classList.toggle("text-teal-700", !isLoggedIn);
-    authButton.classList.toggle("hover:bg-teal-50", !isLoggedIn);
-}
-
-
-  if (profileButton) {
-    profileButton.title = isLoggedIn ? userName : "Guest Account";
-  }
-}
-
-function handleProfileAuth() {
-  const user = localStorage.getItem("loggedInUser");
-
-  if (user) {
-    localStorage.removeItem("loggedInUser");
-    window.location.href = "index.html";
-  } else {
-    window.location.href = "login.html";
-  }
-}
-
-document.addEventListener("click", function (event) {
-  const userArea = document.getElementById("userArea");
-  const dropdown = document.getElementById("profileDropdown");
-  const button = document.getElementById("profileBtn");
-
-  if (userArea && !userArea.contains(event.target) && dropdown) {
-    dropdown.classList.add("hidden");
-
-    if (button) {
-      button.setAttribute("aria-expanded", "false");
+        cart.push({
+          id: item.id,
+          name: item.name,
+          owner: item.owner,
+          owner_id: item.owner_id,
+          price: Number(item.price),
+          image_url: item.image_url || item.image,
+          category: item.category
+        });
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+        btn.classList.add("scale-125", "bg-amber-100");
+        setTimeout(() => btn.classList.remove("scale-125", "bg-amber-100"), 200);
+        showToast('"' + item.name + '" added to your rental cart!');
+      } catch (error) {
+        console.error(error);
+        alert("Could not add item to cart.");
+      }
     }
-  }
-});
 
-document.addEventListener("DOMContentLoaded", updateProfileMenu);
 
-</script>
+        // LOAD PRODUCTS FROM MYSQL
+
+        async function loadProducts(search = "") {
+
+            try {
+
+                const response = await fetch("/items?search=" + encodeURIComponent(search));
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Failed to fetch items"
+                    );
+
+                }
+
+
+                const items =
+                    await response.json();
+
+
+                const container =
+                    document.getElementById(
+                        "productsContainer"
+                    );
+
+
+                container.innerHTML = "";
+
+
+                if (items.length === 0) {
+
+                   container.innerHTML = search
+                        ? "<p>No items found for \"" + search + "\".</p>"
+                        : "<p>No items listed yet. Be the first to list one!</p>";
+                    return;
+
+                }
+
+
+                items.forEach(item => {
+
+                    const isRented =
+                        item.status === "rented";
+
+
+                    const card =
+                        document.createElement("div");
+
+
+                    card.className =
+                        "product-card";
+
+
+                    // Clicking the card opens the details page
+
+                    card.addEventListener("click", function () {
+
+                        window.location.href =
+                            "item-details.html?id=" + item.id;
+
+                    });
+
+
+                    card.innerHTML = `
+
+                        <div class="card-image-box">
+
+                            <span class="badge ${isRented ? "badge-rented" : "badge-available"}">
+                                ${isRented ? "Rented" : "Available"}
+                            </span>
+
+                            <img
+                                src="${item.image}"
+                                alt="${item.name}"
+                                onerror="this.src='https://placehold.co/600x430?text=Item'"
+                            >
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <h3>
+                                ${item.name}
+                            </h3>
+
+                            <div class="price">
+                                ₹${Number(item.price)} / day
+                            </div>
+
+                            <div class="distance">
+                                Owner: ${item.owner}
+                            </div>
+
+                            <button
+                                class="rent-button"
+                                ${isRented ? "disabled" : ""}
+                                onclick="event.stopPropagation(); addToCart(${item.id})"
+                            >
+                                ${isRented ? "Currently Rented" : "Add to Cart"}
+                            </button>
+
+                        </div>
+
+                    `;
+
+
+                    container.appendChild(card);
+
+                });
+
+
+            } catch (error) {
+
+                console.error(error);
+
+
+                document.getElementById(
+                    "productsContainer"
+                ).innerHTML =
+                    "<p>Could not load items.</p>";
+
+            }
+
+        }
+
+
+        function openCart() {
+
+            window.location.href =
+                "cart.html";
+
+        }
+
+
+        // Initial loading
+
+        const initialSearch = new URLSearchParams(window.location.search).get("search") || "";
+        document.getElementById("searchInput").value = initialSearch;
+
+        updateCartCount();
+        loadProducts(initialSearch);
+
+    </script>
+
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+
+        lucide.createIcons();
+
+
+        const storedUser =
+            localStorage.getItem("loggedInUser");
+
+        let user = null;
+
+
+        if (
+            storedUser &&
+            storedUser !== "undefined"
+        ) {
+
+            user = JSON.parse(storedUser);
+
+        }
+
+
+        if (user) {
+
+            const displayName =
+                user.name.length > 8
+                    ? user.name.substring(0, 6) + "..."
+                    : user.name;
+
+
+            document.getElementById(
+                "userArea"
+            ).innerHTML = `
+
+                <div class="profile-container">
+
+                    <button
+                        class="profile-btn"
+                        id="profileBtn"
+                    >
+
+                        <i data-lucide="user-round"></i>
+
+                        <span>
+                            ${displayName}
+                        </span>
+
+                        <i data-lucide="chevron-down"></i>
+
+                    </button>
+
+
+                    <div
+                        class="profile-dropdown"
+                        id="profileDropdown"
+                    >
+
+                        <div class="profile-header">
+
+                            <i data-lucide="circle-user-round"></i>
+
+                            <div>
+
+                                <h4>
+                                    ${user.name}
+                                </h4>
+
+                                <p>
+                                    Welcome back!
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <a href="profile.html">
+                            My Profile
+                        </a>
+
+
+                        <a href="my_rentals.html">
+                            My Rentals
+                        </a>
+
+
+                        <a href="my_listings.html">
+                            My Listings
+                        </a>
+
+
+                        <hr>
+
+
+                        <a
+                            href="#"
+                            class="logout"
+                            id="logoutBtn"
+                        >
+                            Logout
+                        </a>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            lucide.createIcons();
+
+
+            const profileBtn =
+                document.getElementById(
+                    "profileBtn"
+                );
+
+
+            const profileDropdown =
+                document.getElementById(
+                    "profileDropdown"
+                );
+
+
+            profileBtn.addEventListener(
+                "click",
+                function (e) {
+
+                    e.stopPropagation();
+
+                    profileDropdown.style.display =
+                        profileDropdown.style.display === "block"
+                            ? "none"
+                            : "block";
+
+                }
+            );
+
+
+            document.addEventListener(
+                "click",
+                function () {
+
+                    profileDropdown.style.display =
+                        "none";
+
+                }
+            );
+
+
+            document
+                .getElementById("logoutBtn")
+                .addEventListener(
+                    "click",
+                    function (e) {
+
+                        e.preventDefault();
+
+                        localStorage.removeItem(
+                            "loggedInUser"
+                        );
+
+                        window.location.reload();
+
+                    }
+                );
+
+        }
+
+    </script>
+
 </body>
+
 </html>
