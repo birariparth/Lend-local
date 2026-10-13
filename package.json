@@ -16,7 +16,11 @@
     "bcryptjs": "^3.0.3",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "multer": "^2.4.0",
     "mysql2": "^3.23.1",
     "qrcode": "^1.5.4"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
   }
 }
