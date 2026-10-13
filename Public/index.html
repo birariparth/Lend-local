@@ -228,10 +228,6 @@
 
     <!-- Right Support Contact, Super Lender CTA, Help, Cart, Profile -->
     <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-      <a class="hidden xl:flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-teal-700 transition-colors" href="tel:+919823045678">
-        <span class="material-symbols-outlined text-teal-600 text-[18px]">phone_in_talk</span>
-        <span>+91 98230 45678</span>
-      </a>
       <a class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-colors" href="#">
         <span class="material-symbols-outlined text-[16px] text-emerald-600">add_circle</span>
         <span>List Item / Earn</span>
@@ -245,15 +241,21 @@
       </button>
       
       <div id="userArea" class="relative">
+        
         <button
-          id="profileBtn"
-          type="button"
-          onclick="toggleProfileMenu(event)"
-          aria-label="Open profile menu"
-          aria-expanded="false"
-          class="w-11 h-11 rounded-full bg-teal-800 hover:bg-teal-900 text-white flex items-center justify-center shadow-sm ring-2 ring-teal-600/20 transition-all"
-        >
-          <span class="material-symbols-outlined text-[22px]">person</span>
+            id="profileBtn"
+            type="button"
+            onclick="toggleProfileMenu(event)"
+            aria-label="Open profile menu"
+            aria-expanded="false"
+            class="flex flex-col items-center justify-center min-w-11">
+            <span class="w-11 h-11 rounded-full bg-teal-800 hover:bg-teal-900 text-white flex items-center justify-center shadow-sm ring-2 ring-teal-600/20 transition-all">
+                <span class="material-symbols-outlined text-[22px]">person</span>
+            </span>
+            <span
+                id="navbarUsername"
+                class="hidden mt-1 max-w-24 truncate text-xs font-semibold text-teal-800">
+            </span>
         </button>
 
         <div
@@ -261,7 +263,7 @@
           class="hidden absolute right-0 top-full mt-3 w-64 bg-white rounded-2xl border border-slate-200 shadow-xl z-50 overflow-hidden"
         >
           <div class="px-4 py-4 bg-teal-50 border-b border-teal-100">
-            <p class="text-xs text-slate-500">Welcome back,</p>
+            <p class="text-xs text-slate-500"> Greetings </p>
             <p id="profileUserName" class="text-base font-bold text-teal-900 truncate">
               Guest User
             </p>
@@ -269,19 +271,19 @@
 
           <div class="p-2">
             <a href="profile.html"
-              class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition-colors">
+              class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition-colors">
               <span class="material-symbols-outlined text-[20px]">person</span>
               My Profile
             </a>
 
             <a href="my_listings.html"
-              class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition-colors">
+              class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition-colors">
               <span class="material-symbols-outlined text-[20px]">inventory_2</span>
               My Listings
             </a>
 
             <a href="cart.html"
-              class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition-colors">
+              class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition-colors">
               <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
               My Cart
             </a>
@@ -292,9 +294,9 @@
               id="profileAuthBtn"
               type="button"
               onclick="handleProfileAuth()"
-              class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-red-600 hover:bg-red-50 transition-colors"
+              class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors"
             >
-              <span class="material-symbols-outlined text-[20px]">logout</span>
+              <span id="profileAuthIcon" class="material-symbols-outlined text-[20px]">logout</span>
               <span id="profileAuthText">Logout</span>
             </button>
           </div>
@@ -537,14 +539,16 @@
       <div class="flex flex-col items-center text-center mb-6">
         <div class="relative inline-block mb-1">
           <!-- Stylized outline watermark like Culture Circle's 'CULTURED' -->
-          <span class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-transparent tracking-widest uppercase select-none opacity-20 pointer-events-none" style="-webkit-text-stroke: 1.5px #0f766e;">
+          
+          <span class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-transparent tracking-widest uppercase select-none pointer-events-none opacity-50" style="-webkit-text-stroke: 2px #0f766e; text-shadow: 0 2px 12px rgba(15,118,110,0.12);">
             EXPLORE
           </span>
-          <span class="absolute inset-0 flex items-center justify-center text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-teal-800 bg-white/60 backdrop-blur-xs px-3 py-1 rounded-full border border-teal-200/60 shadow-xs">
+
+          <span class="absolute inset-0 flex items-center justify-center text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-teal-800 bg-transparent px-3 py-1 border-0 shadow-none translate-y-12">
             POPULAR CATEGORIES
           </span>
         </div>
-        <p class="text-sm sm:text-base text-slate-600 font-medium max-w-lg mt-1">
+        <p class="text-sm sm:text-base text-slate-600 font-medium max-w-lg mt-8">
           Most requested neighborhood gear in Pune. Rotated weekly with zero deposit.
         </p>
       </div>
@@ -1345,45 +1349,85 @@ function toggleProfileMenu(event) {
   button.setAttribute("aria-expanded", String(isHidden));
 }
 
-function updateProfileMenu() {
-  const user = localStorage.getItem("loggedInUser");
-  const nameElement = document.getElementById("profileUserName");
-  const authText = document.getElementById("profileAuthText");
-  const profileButton = document.getElementById("profileBtn");
 
-  let userName = "";
+  function updateProfileMenu() {
+      const user = localStorage.getItem("loggedInUser");
+      const nameElement = document.getElementById("profileUserName");
+      const authText = document.getElementById("profileAuthText");
+      const profileButton = document.getElementById("profileBtn");
+      const navbarUsername = document.getElementById("navbarUsername");
 
-  try {
-    const parsedUser = JSON.parse(user);
 
-    if (typeof parsedUser === "string") {
-      userName = parsedUser;
-    } else if (parsedUser && typeof parsedUser === "object") {
-      userName =
-        parsedUser.name ||
-        parsedUser.username ||
-        parsedUser.fullName ||
-        parsedUser.email ||
-        "";
-    }
-  } catch {
-    userName = user || "";
+      let userName = "";
+
+      try {
+          const parsedUser = JSON.parse(user);
+
+          if (typeof parsedUser === "string") {
+              userName = parsedUser;
+          } else if (parsedUser && typeof parsedUser === "object") {
+              userName =
+                  parsedUser.name ||
+                  parsedUser.username ||
+                  parsedUser.fullName ||
+                  parsedUser.email ||
+                  "";
+          }
+      } catch {
+          userName = user || "";
+      }
+
+      const isLoggedIn = Boolean(userName);
+
+      const profileItems = document.querySelectorAll(
+          "#profileDropdown .profile-authenticated"
+      );
+
+      profileItems.forEach(item => {
+          item.classList.toggle("hidden", !isLoggedIn);
+      });
+
+      if (nameElement) {
+          nameElement.textContent = isLoggedIn ? userName : "Guest User";
+      }
+
+      const authBtn = document.getElementById("profileAuthBtn");
+
+      if (authText) {
+          authText.textContent = isLoggedIn ? "Logout" : "Login";
+      }
+
+      if (authBtn) {
+          authBtn.classList.remove(
+              "text-red-600",
+              "hover:bg-red-50",
+              "text-teal-700",
+              "hover:bg-teal-50"
+          );
+
+          if (isLoggedIn) {
+              authBtn.classList.add("text-red-600", "hover:bg-red-50");
+          } else {
+              authBtn.classList.add("text-teal-700", "hover:bg-teal-50");
+          }
+      }
+
+      const authIcon = document.getElementById("profileAuthIcon");
+
+      if (authIcon) {
+          authIcon.textContent = isLoggedIn ? "logout" : "login";
+      }
+
+      if (profileButton) {
+          profileButton.title = isLoggedIn ? userName : "Guest Account";
+      }
+
+      if (navbarUsername) {
+          navbarUsername.textContent = isLoggedIn ? userName : "";
+          navbarUsername.classList.toggle("hidden", !isLoggedIn);
+      }
   }
 
-  const isLoggedIn = Boolean(userName);
-
-  if (nameElement) {
-    nameElement.textContent = isLoggedIn ? userName : "Guest User";
-  }
-
-  if (authText) {
-    authText.textContent = isLoggedIn ? "Logout" : "Login";
-  }
-
-  if (profileButton) {
-    profileButton.title = isLoggedIn ? userName : "Guest Account";
-  }
-}
 
 function handleProfileAuth() {
   const user = localStorage.getItem("loggedInUser");
@@ -1413,5 +1457,26 @@ document.addEventListener("click", function (event) {
 document.addEventListener("DOMContentLoaded", updateProfileMenu);
 
 </script>
+
+
+<!-- Floating AI Assistant Button -->
+<button
+  id="aiAssistantBtn"
+  type="button"
+  aria-label="Open LendLocal AI Assistant"
+  title="LendLocal AI"
+  class="fixed bottom-6 right-6 z-[100] w-14 h-14 rounded-full
+         bg-gradient-to-br from-slate-900 via-indigo-900 to-violet-800
+         hover:from-slate-800 hover:to-violet-700
+         text-white shadow-lg shadow-indigo-900/25
+         flex items-center justify-center
+         transition-all duration-300 hover:scale-105"
+>
+  <span class="material-symbols-outlined text-[28px]">
+    auto_awesome
+  </span>
+</button>
+
+
 </body>
 </html>
