@@ -115,6 +115,13 @@ app.post('/api/register', async (req, res) => {
 
 // ---------- ITEMS ----------
 
+// Rating numbers added to each item: average product rating, count, lender behaviour average
+const RATING_COLUMNS = `
+  (SELECT ROUND(AVG(r.product_rating), 1) FROM ratings r WHERE r.item_id = i.id) AS rating,
+  (SELECT COUNT(*) FROM ratings r WHERE r.item_id = i.id) AS rating_count,
+  (SELECT ROUND(AVG(b.behaviour_rating), 1) FROM ratings b WHERE b.lender_id = i.owner_id) AS lender_behaviour
+`;
+
 // GET all items (optional ?search=)
 app.get('/items', async (req, res) => {
   try {
@@ -124,11 +131,12 @@ app.get('/items', async (req, res) => {
 
     if (search) {
       [items] = await pool.query(
-        'SELECT * FROM items WHERE name LIKE ? OR category LIKE ? OR description LIKE ?',
+        `SELECT i.*, ${RATING_COLUMNS} FROM items i
+         WHERE i.name LIKE ? OR i.category LIKE ? OR i.description LIKE ?`,
         [`%${search}%`, `%${search}%`, `%${search}%`]
       );
     } else {
-      [items] = await pool.query('SELECT * FROM items');
+      [items] = await pool.query(`SELECT i.*, ${RATING_COLUMNS} FROM items i`);
     }
 
     res.json(items);
@@ -286,6 +294,55 @@ app.get('/api/rentals/mine/:renterId', async (req, res) => {
     );
 
     res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// ---------- RATINGS ----------
+
+// A customer with a confirmed (paid) rental rates the product and the lender's behaviour
+app.post('/api/ratings', async (req, res) => {
+  const { item_id, reviewer_id } = req.body;
+  const productRating = parseInt(req.body.product_rating, 10);
+  const behaviourRating = parseInt(req.body.behaviour_rating, 10);
+
+  const valid = n => Number.isInteger(n) && n >= 1 && n <= 5;
+  if (!valid(productRating) || !valid(behaviourRating)) {
+    return res.status(400).json({ message: 'Please give both ratings (1 to 5 stars)' });
+  }
+
+  try {
+    const [items] = await pool.query('SELECT id, owner_id FROM items WHERE id = ?', [item_id]);
+    if (items.length === 0) return res.status(404).json({ message: 'Item not found' });
+    const item = items[0];
+
+    if (item.owner_id === null) {
+      return res.status(400).json({ message: 'This item has no registered lender to rate' });
+    }
+    if (Number(item.owner_id) === Number(reviewer_id)) {
+      return res.status(403).json({ message: 'You cannot rate your own item' });
+    }
+
+    const [paid] = await pool.query(
+      `SELECT id FROM payments WHERE item_id = ? AND renter_id = ? AND status = 'paid' LIMIT 1`,
+      [item_id, reviewer_id]
+    );
+    if (paid.length === 0) {
+      return res.status(403).json({ message: 'Only customers who rented this item can rate it' });
+    }
+
+    await pool.query(
+      `INSERT INTO ratings (item_id, reviewer_id, lender_id, product_rating, behaviour_rating)
+       VALUES (?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         product_rating = VALUES(product_rating),
+         behaviour_rating = VALUES(behaviour_rating)`,
+      [item_id, reviewer_id, item.owner_id, productRating, behaviourRating]
+    );
+
+    res.status(201).json({ message: 'Thanks for rating!' });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });

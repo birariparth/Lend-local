@@ -84,3 +84,18 @@ DESCRIBE users;
 DESCRIBE items;
 DESCRIBE payments;
 SELECT id, name, email, role, upi_id FROM users;
+USE lendlocal;
+
+CREATE TABLE IF NOT EXISTS ratings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  item_id INT NOT NULL,
+  reviewer_id INT NOT NULL,
+  lender_id INT NOT NULL,
+  product_rating TINYINT NOT NULL,
+  behaviour_rating TINYINT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY one_rating_per_user_item (item_id, reviewer_id),
+  FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE,
+  FOREIGN KEY (reviewer_id) REFERENCES users(id),
+  FOREIGN KEY (lender_id) REFERENCES users(id)
+);
