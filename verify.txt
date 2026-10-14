@@ -1,0 +1,10 @@
+Document	        Number	        Result
+PAN Card	        ABCDE1234F	    Verified
+PAN Card	        ABCDE1230F	    Failed
+PAN Card	        ABCDE1231F	    Pending
+Aadhaar	            234567890123	Verified
+Aadhaar	            234567890120	Failed
+Aadhaar	            234567890121	Pending
+Driving Licence	    MH1220110012345	Verified
+Driving Licence	    MH1220110012340	Failed
+Driving Licence	    MH1220110012341	Pending
