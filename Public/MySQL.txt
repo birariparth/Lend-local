@@ -124,3 +124,18 @@ CREATE TABLE IF NOT EXISTS favourites (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE
 );
+
+
+
+-- 3) Make old items match the new category ids
+SET SQL_SAFE_UPDATES = 0;
+UPDATE items SET category = LOWER(category);
+UPDATE items SET category = 'musical' WHERE category IN ('instruments', 'musical instruments');
+UPDATE items SET category = 'other'   WHERE category IN ('general', '') OR category IS NULL;
+SET SQL_SAFE_UPDATES = 1;
+
+-- 4) Check
+SELECT * FROM categories;
+SELECT id, name, category FROM items;
+ALTER TABLE items ADD COLUMN lat DECIMAL(9,6) NULL, ADD COLUMN lng DECIMAL(9,6) NULL;
+DESCRIBE items;

@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const { registerCategoryRoutes, resolveCategory, retrainModel } = require('./categories');
 
 const uploadDir = path.join(__dirname, 'Public', 'uploads');
 fs.mkdirSync(uploadDir, { recursive: true });
@@ -32,6 +33,7 @@ const PORT = 3000;
 
 app.use(express.json());
 app.use(express.static('Public'));
+registerCategoryRoutes(app);
 
 // Releases reservations whose 15-minute payment window ran out
 async function releaseExpiredHolds() {
@@ -80,7 +82,7 @@ app.post('/api/login', async (req, res) => {
 
 // ---------- REGISTER ----------
 app.post('/api/register', async (req, res) => {
-  const { name, email, phone, password, role, upi_id, bank_account_number, bank_ifsc,lat,lang} = req.body;
+  const { name, email, phone, password, role, upi_id, bank_account_number, bank_ifsc, lat, lng} = req.body;
   const userRole = role === 'lender' ? 'lender' : 'customer';
 
   if (userRole === 'lender' && (!upi_id || !upi_id.trim())) {
@@ -96,13 +98,14 @@ app.post('/api/register', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     await pool.query(
-      `INSERT INTO items (name, price, category, ..., lat, lng) VALUES (?, ?, ?, ..., ?, ?)`
-// and add lat, lng to the end of the values array,
+      `INSERT INTO users (name, email, phone, password, role, upi_id, bank_account_number, bank_ifsc, lat, lng)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         name, email, phone, hashedPassword, userRole,
         userRole === 'lender' ? upi_id.trim() : null,
         userRole === 'lender' ? (bank_account_number || null) : null,
-        userRole === 'lender' ? (bank_ifsc || null) : null
+        userRole === 'lender' ? (bank_ifsc || null) : null,
+        lat || null, lng || null
       ]
     );
 
@@ -127,18 +130,21 @@ app.get('/items', async (req, res) => {
   try {
     await releaseExpiredHolds();
     const search = (req.query.search || '').trim();
-    let items;
+    const category = (req.query.category || '').trim().toLowerCase();
+
+    let sql = `SELECT i.*, ${RATING_COLUMNS} FROM items i WHERE 1=1`;
+    const params = [];
 
     if (search) {
-      [items] = await pool.query(
-        `SELECT i.*, ${RATING_COLUMNS} FROM items i
-         WHERE i.name LIKE ? OR i.category LIKE ? OR i.description LIKE ?`,
-        [`%${search}%`, `%${search}%`, `%${search}%`]
-      );
-    } else {
-      [items] = await pool.query(`SELECT i.*, ${RATING_COLUMNS} FROM items i`);
+      sql += ' AND (i.name LIKE ? OR i.category LIKE ? OR i.description LIKE ?)';
+      params.push(`%${search}%`, `%${search}%`, `%${search}%`);
+    }
+    if (category) {
+      sql += ' AND LOWER(i.category) = ?';
+      params.push(category);
     }
 
+    const [items] = await pool.query(sql, params);
     res.json(items);
   } catch (err) {
     console.error(err);
@@ -173,7 +179,7 @@ app.get('/items/:id', async (req, res) => {
 
 // CREATE item (lenders only) - accepts an optional image file
 app.post('/items', upload.single('image'), async (req, res) => {
-  const { name, owner, owner_id, category, price, description } = req.body;
+  const { name, owner, owner_id, price, description, lat, lng } = req.body;
 
   const removeUploadedFile = () => {
     if (req.file) fs.unlink(req.file.path, () => {});
@@ -186,16 +192,20 @@ app.post('/items', upload.single('image'), async (req, res) => {
       return res.status(403).json({ message: 'Only lenders can list items' });
     }
 
+    const category = await resolveCategory(req.body);
     const image = req.file
       ? '/uploads/' + req.file.filename
       : 'https://placehold.co/600x430?text=Item';
 
     const [result] = await pool.query(
-      `INSERT INTO items (name, owner, owner_id, category, price, description, image)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [name, owner, owner_id, category || 'general', price || 0, description || '', image]
+      `INSERT INTO items (name, owner, owner_id, category, price, description, image, lat, lng)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [name, owner, owner_id, category, price || 0, description || '', image, lat || null, lng || null]
     );
-    res.status(201).json({ id: result.insertId, name, owner, image });
+
+    retrainModel();   // no await, the lender isn't kept waiting
+
+    res.status(201).json({ id: result.insertId, name, owner, image, category });
   } catch (err) {
     removeUploadedFile();
     console.error(err);
@@ -790,4 +800,5 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
+  retrainModel();
 });

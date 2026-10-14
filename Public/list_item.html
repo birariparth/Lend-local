@@ -201,15 +201,9 @@
         <input type="text" id="name" placeholder="e.g. Canon DSLR Camera">
 
         <label for="category">Category</label>
-        <select id="category">
-            <option value="Cameras">Cameras</option>
-            <option value="Gaming">Gaming</option>
-            <option value="Tools">Tools</option>
-            <option value="Camping">Camping</option>
-            <option value="Audio">Audio</option>
-            <option value="Party">Party</option>
-            <option value="Musical">Musical</option>
-        </select>
+        <select id="category" onchange="onCategoryChange()"></select>
+        <input type="text" id="newCategory" placeholder="New category name, e.g. Kitchen Appliances" style="display:none;">
+        <p id="categoryHint" style="font-size:13px;color:#4F46E5;margin:-10px 0 16px;min-height:18px;"></p>
 
         <label for="price">Price per day (₹)</label>
         <input type="number" id="price" min="0" placeholder="e.g. 500">
@@ -299,6 +293,62 @@
     }
 
     document.getElementById("locBtn").addEventListener("click", captureLocation);
+    let hintTimer;
+
+    async function loadCategories() {
+        const select = document.getElementById("category");
+        let html = '<option value="auto">Auto-detect from item name</option>';
+
+        try {
+            const res = await fetch("/api/categories");
+            const cats = await res.json();
+            cats.forEach(c => {
+                html += '<option value="' + c.slug + '">' + c.label + '</option>';
+            });
+        } catch (err) {}
+
+        html += '<option value="__new__">➕ Create a new category...</option>';
+        select.innerHTML = html;
+    }
+
+    function onCategoryChange() {
+        const isNew = document.getElementById("category").value === "__new__";
+        document.getElementById("newCategory").style.display = isNew ? "block" : "none";
+        updateCategoryHint();
+    }
+
+    async function updateCategoryHint() {
+        const hint = document.getElementById("categoryHint");
+        const name = document.getElementById("name").value.trim();
+        const description = document.getElementById("description").value.trim();
+
+        if (document.getElementById("category").value !== "auto" || !name) {
+            hint.textContent = "";
+            return;
+        }
+
+        try {
+            const res = await fetch("/api/suggest-category?name=" + encodeURIComponent(name) +
+                                    "&description=" + encodeURIComponent(description));
+            const data = await res.json();
+
+            hint.textContent = data.category
+                ? "We'll list this under: " + data.label
+                : "No category matches yet. Pick one, or create a new one (e.g. Kitchen Appliances). Otherwise it goes under Other.";
+        } catch (err) {
+            hint.textContent = "";
+        }
+    }
+
+    function scheduleHint() {
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(updateCategoryHint, 300);
+    }
+
+    document.getElementById("name").addEventListener("input", scheduleHint);
+    document.getElementById("description").addEventListener("input", scheduleHint);
+
+    loadCategories();
 
 
     function clearImage() {
@@ -348,13 +398,21 @@
 
     async function submitItem() {
         const name = document.getElementById("name").value.trim();
-        const category = document.getElementById("category").value;
+        const categoryValue = document.getElementById("category").value;
+        const newCategory = categoryValue === "__new__"
+            ? document.getElementById("newCategory").value.trim()
+            : "";
         const price = document.getElementById("price").value;
         const description = document.getElementById("description").value.trim();
         const file = imageInput.files[0];
 
         if (!name) {
             showMessage("Please enter an item name.", "error");
+            return;
+        }
+
+        if (categoryValue === "__new__" && !newCategory) {
+            showMessage("Please type a name for the new category.", "error");
             return;
         }
 
@@ -372,7 +430,8 @@
         formData.append("name", name);
         formData.append("owner", user.name);
         formData.append("owner_id", user.id);
-        formData.append("category", category);
+        formData.append("category", categoryValue === "__new__" ? "auto" : categoryValue);
+        formData.append("new_category", newCategory);
         formData.append("price", price);
         formData.append("description", description);
         formData.append("lat", itemLat);
