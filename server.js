@@ -368,6 +368,129 @@ app.post('/api/ratings', async (req, res) => {
   }
 });
 
+// ---------- IDENTITY VERIFICATION (MOCK) ----------
+// DEMO ONLY: nothing here is checked against a real government database.
+// Only the document type, the last 4 characters and the result are stored.
+// The uploaded file stays in memory for this request and is then discarded.
+const DOC_RULES = {
+  pan:             { label: 'PAN Card',        regex: /^[A-Z]{5}[0-9]{4}[A-Z]$/ },
+  aadhaar:         { label: 'Aadhaar',         regex: /^[2-9][0-9]{11}$/ },
+  driving_licence: { label: 'Driving Licence', regex: /^[A-Z]{2}[0-9]{13}$/ }
+};
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+// Demo rule: last digit 0 fails, last digit 1 needs a manual review, anything else is verified
+function mockVerify(normalized) {
+  const digits = normalized.match(/[0-9]/g) || [];
+  const lastDigit = digits[digits.length - 1];
+
+  if (lastDigit === '0') {
+    return {
+      status: 'failed',
+      reason: "We couldn't match these details to the document. Check the number and try again, or request a review."
+    };
+  }
+  if (lastDigit === '1') {
+    return { status: 'pending', reason: null };
+  }
+  return { status: 'verified', reason: null };
+}
+
+// Current verification status of a user (latest attempt)
+app.get('/api/identity/status/:userId', async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      `SELECT status, doc_type, doc_last4, failure_reason, review_requested, updated_at
+       FROM identity_verifications
+       WHERE user_id = ?
+       ORDER BY id DESC LIMIT 1`,
+      [req.params.userId]
+    );
+    if (rows.length === 0) return res.json({ status: 'unverified' });
+    res.json(rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Take the document, "verify" it, save the result
+app.post('/api/identity/verify', upload.single('document'), async (req, res) => {
+  const { user_id, doc_type } = req.body;
+
+  const rule = DOC_RULES[doc_type];
+  if (!rule) return res.status(400).json({ message: 'Please choose a document type' });
+
+  const normalized = String(req.body.doc_number || '').toUpperCase().replace(/[\s-]/g, '');
+  if (!rule.regex.test(normalized)) {
+    return res.status(400).json({ message: "That doesn't look like a valid " + rule.label + " number" });
+  }
+  if (!req.file) {
+    return res.status(400).json({ message: 'Please upload a photo of the document' });
+  }
+
+  try {
+    const [users] = await pool.query('SELECT id FROM users WHERE id = ?', [user_id]);
+    if (users.length === 0) return res.status(401).json({ message: 'Please log in again' });
+
+    const [latest] = await pool.query(
+      'SELECT status FROM identity_verifications WHERE user_id = ? ORDER BY id DESC LIMIT 1',
+      [user_id]
+    );
+    if (latest.length > 0 && latest[0].status === 'verified') {
+      return res.status(409).json({ message: 'Your identity is already verified' });
+    }
+
+    await sleep(1500); // pretend we are calling a verification service
+
+    const result = mockVerify(normalized);
+    const last4 = normalized.slice(-4);
+
+    await pool.query(
+      `INSERT INTO identity_verifications (user_id, doc_type, doc_last4, status, failure_reason)
+       VALUES (?, ?, ?, ?, ?)`,
+      [user_id, doc_type, last4, result.status, result.reason]
+    );
+
+    res.status(201).json({
+      status: result.status,
+      doc_type,
+      doc_last4: last4,
+      failure_reason: result.reason,
+      review_requested: 0
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Failed or pending: ask for a manual review
+app.post('/api/identity/request-review', async (req, res) => {
+  const { user_id } = req.body;
+
+  try {
+    const [latest] = await pool.query(
+      'SELECT id, status FROM identity_verifications WHERE user_id = ? ORDER BY id DESC LIMIT 1',
+      [user_id]
+    );
+    if (latest.length === 0) return res.status(404).json({ message: 'No verification attempt found' });
+    if (latest[0].status === 'verified') return res.status(409).json({ message: 'Your identity is already verified' });
+
+    await pool.query(
+      `UPDATE identity_verifications
+       SET status = 'pending', review_requested = 1, failure_reason = NULL
+       WHERE id = ?`,
+      [latest[0].id]
+    );
+    res.json({ status: 'pending', message: 'Review requested' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 // ---------- UPI QR PAYMENTS ----------
 
 // Step 1: reserve the item and create a QR for the lender's UPI ID
