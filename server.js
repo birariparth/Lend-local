@@ -491,6 +491,61 @@ app.post('/api/identity/request-review', async (req, res) => {
   }
 });
 
+// ---------- FAVOURITES ----------
+
+// Ids of the items a user has favourited, newest first
+app.get('/api/favourites/:userId', async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      'SELECT item_id FROM favourites WHERE user_id = ? ORDER BY created_at DESC, item_id DESC',
+      [req.params.userId]
+    );
+    res.json(rows.map(r => r.item_id));
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Heart button: add the item if it is not a favourite yet, remove it if it is
+app.post('/api/favourites/toggle', async (req, res) => {
+  const { user_id, item_id } = req.body;
+
+  try {
+    const [users] = await pool.query('SELECT id FROM users WHERE id = ?', [user_id]);
+    if (users.length === 0) return res.status(401).json({ message: 'Please log in again' });
+
+    const [items] = await pool.query('SELECT id FROM items WHERE id = ?', [item_id]);
+    if (items.length === 0) return res.status(404).json({ message: 'Item not found' });
+
+    const [removed] = await pool.query(
+      'DELETE FROM favourites WHERE user_id = ? AND item_id = ?',
+      [user_id, item_id]
+    );
+    if (removed.affectedRows > 0) return res.json({ favourite: false });
+
+    await pool.query('INSERT IGNORE INTO favourites (user_id, item_id) VALUES (?, ?)', [user_id, item_id]);
+    res.status(201).json({ favourite: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Remove a favourite (used by the Favourites page)
+app.delete('/api/favourites/:userId/:itemId', async (req, res) => {
+  try {
+    await pool.query(
+      'DELETE FROM favourites WHERE user_id = ? AND item_id = ?',
+      [req.params.userId, req.params.itemId]
+    );
+    res.json({ favourite: false });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 // ---------- UPI QR PAYMENTS ----------
 
 // Step 1: reserve the item and create a QR for the lender's UPI ID

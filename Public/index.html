@@ -249,6 +249,56 @@
 </button>
 </div>
 </div>
+<!-- Product Details Modal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#090D16]/75 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300" id="product-modal" onclick="if (event.target === this) closeProductModal()">
+  <div aria-labelledby="pm-name" aria-modal="true" class="relative bg-white rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-[0_25px_60px_rgba(9,13,22,0.25)] border border-indigo-100" role="dialog">
+
+    <button aria-label="Close" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-slate-500 hover:text-slate-900 shadow-sm transition-colors" onclick="closeProductModal()" type="button">
+      <span class="material-symbols-outlined text-[20px]">close</span>
+    </button>
+
+    <div class="grid grid-cols-1 md:grid-cols-2">
+
+      <div class="relative h-64 md:h-auto md:min-h-[440px] bg-[#F8F9FF] rounded-t-3xl md:rounded-tr-none md:rounded-l-3xl overflow-hidden">
+        <img alt="" class="absolute inset-0 w-full h-full object-cover" id="pm-img" onerror="this.onerror=null;this.src='https://placehold.co/600x430?text=Item'" src=""/>
+        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider backdrop-blur-md" id="pm-status"></span>
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col">
+        <span class="text-indigo-600 font-bold uppercase tracking-wider text-[10px] mb-2" id="pm-category"></span>
+        <h2 class="text-xl sm:text-2xl font-bold font-display text-slate-900 leading-snug mb-2" id="pm-name"></h2>
+        <div class="mb-3" id="pm-stars"></div>
+
+        <div class="mb-4">
+          <span class="text-3xl font-bold font-display text-slate-900" id="pm-price"></span>
+          <span class="text-sm text-slate-400 font-medium"> / day</span>
+        </div>
+
+        <p class="text-sm text-slate-600 leading-relaxed mb-5 whitespace-pre-line" id="pm-desc"></p>
+
+        <div class="space-y-2.5 py-4 mb-5 border-y border-slate-100 text-xs text-slate-600">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-indigo-600 text-[18px]">person</span>
+            <span id="pm-owner"></span>
+          </div>
+          <div class="items-center gap-2" id="pm-distance-row" style="display:none;">
+            <span class="material-symbols-outlined text-indigo-600 text-[18px]">near_me</span>
+            <span id="pm-distance"></span>
+          </div>
+        </div>
+
+        <div class="mt-auto flex gap-3">
+          <button class="flex-1 py-3 rounded-full border border-slate-200 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-bold transition-colors flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed" id="pm-cart-btn" onclick="productModalAddToCart()" type="button">
+            <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+            <span>Add to Cart</span>
+          </button>
+          <button class="flex-1 py-3 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white text-xs font-bold transition-all ring-1 ring-white/10 disabled:opacity-40 disabled:cursor-not-allowed" id="pm-rent-btn" onclick="productModalRent()" type="button">Rent Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
 <!-- 1. TOP NAVIGATION & HEADER -->
 <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
 <div class="w-full px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
@@ -320,6 +370,10 @@
 <a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="cart.html">
 <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
               My Cart
+            </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="favourites.html">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+              Favourites
             </a>
 <a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="verify.html">
 <span class="material-symbols-outlined text-[18px]">verified_user</span>
@@ -1324,6 +1378,7 @@
       owner_id: item.owner_id ?? null,
       status: String(item.status ?? "active").toLowerCase(),
       image: item.image ?? "",
+      description: item.description ?? "",
       rating: num(item.rating),
       rating_count: Number(item.rating_count ?? 0),
       lender_behaviour: num(item.lender_behaviour),
@@ -1343,6 +1398,7 @@
 
       allProducts = rows.map(normalizeApiItem);
       removeOwnItemsFromCart();
+      await loadFavouriteIds();
       applyFilters();
     } catch (error) {
       console.error(error);
@@ -1425,6 +1481,7 @@
     items.forEach(item => {
       const available = item.status === "active";
       const own = isOwnItem(item);
+      const fav = favouriteIds.has(Number(item.id));
       const canRent = available && !own;
       const ui = STATUS_UI[item.status] || { text: safeText(item.status), cls: "bg-slate-700/90 text-white" };
       const mainLabel = own ? "Your listing" : (available ? "Rent Now" : ui.text);
@@ -1436,18 +1493,18 @@
       card.className = "product-card group bg-white rounded-3xl p-4 border border-slate-200/80 hover:border-indigo-400 hover:shadow-[0_15px_35px_rgba(99,102,241,0.12)] transition-all duration-300 flex flex-col justify-between";
       card.innerHTML = `
         <div>
-          <div class="relative w-full h-48 rounded-2xl overflow-hidden bg-[#F8F9FF] mb-3.5 border border-indigo-50">
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden bg-[#F8F9FF] mb-3.5 border border-indigo-50 cursor-pointer" onclick="openProductModal(${Number(item.id)})">
             <img alt="${safeText(item.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${available ? "" : "opacity-60"}" src="${safeText(item.image)}" onerror="this.onerror=null;this.src='https://placehold.co/600x430?text=Item'">
             <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider backdrop-blur-md ${ui.cls}">${ui.text}</span>
-            <button class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white text-slate-600 hover:text-red-500 flex items-center justify-center transition-colors shadow-sm" onclick="showToast('Saved to wishlist!')" type="button">
-              <span class="material-symbols-outlined text-[16px]">favorite</span>
+            <button class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white ${fav ? "text-rose-500" : "text-slate-500"} hover:text-rose-500 flex items-center justify-center transition-all shadow-sm hover:scale-110 active:scale-90" onclick="event.stopPropagation(); toggleFavourite(this, ${Number(item.id)})"" type="button" aria-pressed="${fav}" title="${fav ? "Remove from favourites" : "Add to favourites"}">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' ${fav ? 1 : 0};">favorite</span>
             </button>
           </div>
           <div class="flex items-center justify-between text-xs mb-1.5">
             <span class="text-indigo-600 font-bold uppercase tracking-wider text-[10px]">${safeText(item.category)}</span>
             ${own ? '<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold">Your listing</span>' : ""}
           </div>
-          <h3 class="text-sm font-bold font-display text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-2 mb-1">${safeText(item.name)}</h3>
+          <h3 class="text-sm font-bold font-display text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-2 mb-1 cursor-pointer" onclick="openProductModal(${Number(item.id)})">${safeText(item.name)}</h3>
           <div class="mb-1">${starsHTML(item)}</div>
           <p class="text-xs text-slate-400 mb-3">Owner: ${safeText(item.owner)}${behaviour}</p>
           ${item.distance_km != null ? `<p class="text-xs text-indigo-600 font-bold mb-2">${item.distance_km.toFixed(1)} km away</p>` : ""}
@@ -1463,6 +1520,60 @@
         </div>`;
       container.appendChild(card);
     });
+  }
+
+    // ---------- Favourites ----------
+  let favouriteIds = new Set();
+
+  async function loadFavouriteIds() {
+    favouriteIds = new Set();
+    const user = getLoggedInUser();
+    if (!user) return;
+    try {
+      const res = await fetch("/api/favourites/" + encodeURIComponent(user.id));
+      if (res.ok) favouriteIds = new Set((await res.json()).map(Number));
+    } catch (e) {
+      // favourites are optional, the page still works without them
+    }
+  }
+
+  function setHeartState(btn, on) {
+    btn.classList.toggle("text-rose-500", on);
+    btn.classList.toggle("text-slate-500", !on);
+    btn.setAttribute("aria-pressed", String(on));
+    btn.title = on ? "Remove from favourites" : "Add to favourites";
+    const icon = btn.querySelector(".material-symbols-outlined");
+    if (icon) icon.style.fontVariationSettings = "'FILL' " + (on ? 1 : 0);
+  }
+
+  async function toggleFavourite(btn, itemId) {
+    const user = getLoggedInUser();
+    if (!user) {
+      alert("Please log in to save favourites.");
+      window.location.href = "login.html";
+      return;
+    }
+
+    btn.disabled = true;
+    try {
+      const res = await fetch("/api/favourites/toggle", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: user.id, item_id: itemId })
+      });
+      if (!res.ok) throw new Error("toggle failed");
+      const data = await res.json();
+
+      if (data.favourite) favouriteIds.add(Number(itemId));
+      else favouriteIds.delete(Number(itemId));
+
+      setHeartState(btn, data.favourite);
+      showToast(data.favourite ? "Added to favourites" : "Removed from favourites");
+    } catch (e) {
+      showToast("Could not update favourites. Try again.");
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   // ---------- Cart ----------
@@ -1561,6 +1672,81 @@
       window.location.href = "cart.html";
     }
   }
+
+    // ---------- Product details popup ----------
+  let currentProductModalId = null;
+
+  function openProductModal(itemId) {
+    const item = allProducts.find(i => Number(i.id) === Number(itemId));
+    if (!item) return;
+    currentProductModalId = item.id;
+
+    const available = item.status === "active";
+    const own = isOwnItem(item);
+    const canRent = available && !own;
+    const ui = STATUS_UI[item.status] || { text: item.status, cls: "bg-slate-700/90 text-white" };
+
+    document.getElementById("pm-img").src = item.image;
+    document.getElementById("pm-img").alt = item.name;
+
+    const statusEl = document.getElementById("pm-status");
+    statusEl.textContent = ui.text;
+    statusEl.className = "absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider backdrop-blur-md " + ui.cls;
+
+    document.getElementById("pm-category").textContent = item.category;
+    document.getElementById("pm-name").textContent = item.name;
+    document.getElementById("pm-stars").innerHTML = starsHTML(item);
+    document.getElementById("pm-price").textContent = "₹" + item.price;
+    document.getElementById("pm-desc").textContent =
+      item.description || "The lender hasn't added a description yet.";
+
+    const behaviour = item.lender_behaviour !== null
+      ? " · Behaviour " + item.lender_behaviour.toFixed(1)
+      : "";
+    document.getElementById("pm-owner").textContent = "Listed by " + item.owner + behaviour;
+
+    const distRow = document.getElementById("pm-distance-row");
+    if (item.distance_km != null) {
+      document.getElementById("pm-distance").textContent = item.distance_km.toFixed(1) + " km away";
+      distRow.style.display = "flex";
+    } else {
+      distRow.style.display = "none";
+    }
+
+    const rentBtn = document.getElementById("pm-rent-btn");
+    rentBtn.textContent = own ? "Your listing" : (available ? "Rent Now" : ui.text);
+    rentBtn.disabled = !canRent;
+    document.getElementById("pm-cart-btn").disabled = !canRent;
+
+    const modal = document.getElementById("product-modal");
+    modal.classList.remove("opacity-0", "pointer-events-none");
+    modal.classList.add("opacity-100");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeProductModal() {
+    const modal = document.getElementById("product-modal");
+    modal.classList.add("opacity-0", "pointer-events-none");
+    modal.classList.remove("opacity-100");
+    document.body.style.overflow = "";
+  }
+
+  function productModalAddToCart() {
+    if (currentProductModalId !== null) addToCart(null, currentProductModalId);
+  }
+
+  function productModalRent() {
+    const id = currentProductModalId;
+    closeProductModal();
+    if (id !== null) openRentModal(id);
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeProductModal();
+      closeRentModal();
+    }
+  });
 
   function searchItems() {
     const query = document.getElementById("searchInput").value.trim();
