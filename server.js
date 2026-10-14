@@ -80,7 +80,7 @@ app.post('/api/login', async (req, res) => {
 
 // ---------- REGISTER ----------
 app.post('/api/register', async (req, res) => {
-  const { name, email, phone, password, role, upi_id, bank_account_number, bank_ifsc } = req.body;
+  const { name, email, phone, password, role, upi_id, bank_account_number, bank_ifsc,lat,lang} = req.body;
   const userRole = role === 'lender' ? 'lender' : 'customer';
 
   if (userRole === 'lender' && (!upi_id || !upi_id.trim())) {
@@ -96,8 +96,8 @@ app.post('/api/register', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     await pool.query(
-      `INSERT INTO users (name, email, phone, password, role, upi_id, bank_account_number, bank_ifsc)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO items (name, price, category, ..., lat, lng) VALUES (?, ?, ?, ..., ?, ?)`
+// and add lat, lng to the end of the values array,
       [
         name, email, phone, hashedPassword, userRole,
         userRole === 'lender' ? upi_id.trim() : null,
@@ -308,16 +308,15 @@ app.put('/api/users/:id/location', async (req, res) => {
 app.get('/api/items/nearby', async (req, res) => {
   const { lat, lng, userId, radius = 10 } = req.query;   // radius in km
   const [rows] = await pool.query(
-    `SELECT *, (6371 * ACOS(LEAST(1,
-        COS(RADIANS(?)) * COS(RADIANS(lat)) * COS(RADIANS(lng) - RADIANS(?)) +
-        SIN(RADIANS(?)) * SIN(RADIANS(lat))
-     ))) AS distance_km
-     FROM items
-     WHERE status = 'active' AND owner_id <> ? AND lat IS NOT NULL
-     HAVING distance_km <= ?
-     ORDER BY distance_km`,
-    [lat, lng, lat, userId, radius]
-  );
+  `SELECT *, (6371 * ACOS(LEAST(1,
+      COS(RADIANS(?)) * COS(RADIANS(lat)) * COS(RADIANS(lng) - RADIANS(?)) +
+      SIN(RADIANS(?)) * SIN(RADIANS(lat))
+   ))) AS distance_km
+   FROM items
+   WHERE status = 'active' AND owner_id <> ?
+   ORDER BY distance_km IS NULL, distance_km`,
+  [lat, lng, lat, userId]
+);
   res.json(rows);
 });
 // ---------- RATINGS ----------

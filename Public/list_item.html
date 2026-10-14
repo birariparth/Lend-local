@@ -163,6 +163,20 @@
 
         .error { color: #DC2626; }
         .success { color: #16A34A; }
+
+        #locBtn {
+            width: 100%;
+            padding: 12px 14px;
+            background: #EEF2FF;
+            color: #4338CA;
+            border: 1px dashed #818CF8;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        #locBtn:hover { background: #E0E7FF; }
     </style>
 </head>
 
@@ -202,6 +216,10 @@
 
         <label for="description">Description</label>
         <textarea id="description" placeholder="Describe the item and its condition"></textarea>
+
+        <label>Item location</label>
+        <button type="button" id="locBtn">📍 Use my current location</button>
+        <p class="hint" id="locStatus">Location not added yet. Stand where the item is, then tap the button.</p>
 
         <label for="image">Photo (optional)</label>
         <input type="file" id="image" accept="image/jpeg,image/png,image/webp">
@@ -245,12 +263,42 @@
     const previewImg = document.getElementById("preview");
     let previewUrl = null;
 
+    let itemLat = null, itemLng = null;
+
 
     function showMessage(text, type) {
         const box = document.getElementById("message");
         box.textContent = text;
         box.className = type;
     }
+
+
+    function captureLocation() {
+        const status = document.getElementById("locStatus");
+
+        if (!navigator.geolocation) {
+            status.textContent = "Your browser doesn't support location.";
+            return;
+        }
+
+        status.textContent = "Getting your location...";
+
+        navigator.geolocation.getCurrentPosition(
+            function (pos) {
+                // 3 decimals is about 100 m, so exact addresses are not stored
+                itemLat = Number(pos.coords.latitude.toFixed(3));
+                itemLng = Number(pos.coords.longitude.toFixed(3));
+                status.textContent = "Location added ✓ (" + itemLat + ", " + itemLng + ")";
+                document.getElementById("locBtn").textContent = "📍 Update location";
+            },
+            function () {
+                status.textContent = "Location blocked. Allow location in your browser settings and try again.";
+            },
+            { enableHighAccuracy: true, timeout: 10000 }
+        );
+    }
+
+    document.getElementById("locBtn").addEventListener("click", captureLocation);
 
 
     function clearImage() {
@@ -315,6 +363,11 @@
             return;
         }
 
+        if (itemLat === null) {
+            showMessage("Please add the item's location.", "error");
+            return;
+        }
+
         const formData = new FormData();
         formData.append("name", name);
         formData.append("owner", user.name);
@@ -322,6 +375,8 @@
         formData.append("category", category);
         formData.append("price", price);
         formData.append("description", description);
+        formData.append("lat", itemLat);
+        formData.append("lng", itemLng);
 
         if (file) {
             formData.append("image", file);

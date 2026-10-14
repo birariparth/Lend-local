@@ -585,6 +585,7 @@
           </button>
 <select aria-label="Sort items" class="shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" onchange="changeSort(this.value)">
 <option value="default">Sort: Recommended</option>
+<option value="nearest">Nearest first</option>
 <option value="rating">Top rated first</option>
 <option value="price_asc">Price: low to high</option>
 <option value="price_desc">Price: high to low</option>
@@ -856,11 +857,6 @@
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDmIylZ3p6wPqlYq5vVs5xQJ9fvp3n15ULoNeFjGCBYg2YiReNljSAPySKXMZn7sst5BZsCqu235R6ts4N8GcQps2JJ3373DLeOH46HHuLcckSibYhvD0m7XwpOwCzOngP9GTMWUMYCi6X2Uw0FjlMkksbRBthbnvWL3StJvBR6LwdSWiyKEXyyIVq9DESS5oXLiyuMg1qFKdA5zq8Q8xtWMJ5qrboXhyCWi4QOxi0zCBbQBH_Hl_JF"
     }
   ];
-  let itemLat = null, itemLng = null;
-navigator.geolocation.getCurrentPosition(
-  (pos) => { itemLat = pos.coords.latitude; itemLng = pos.coords.longitude; },
-  () => alert('Please allow location so nearby renters can find your item.')
-);
 
   let currentCategoryIndex = 0;
   const totalCategories = categoriesList.length;
@@ -991,6 +987,30 @@ navigator.geolocation.getCurrentPosition(
   let selectedCategory = "all";
   let selectedPill = "all";
   let selectedSort = "default";
+  let userLat = null, userLng = null;
+
+  // Distance between the viewer and an item, in km (haversine formula)
+  function distanceKm(item) {
+    if (userLat === null || item.lat === null || item.lng === null) return null;
+    const R = 6371, rad = d => d * Math.PI / 180;
+    const dLat = rad(item.lat - userLat), dLng = rad(item.lng - userLng);
+    const a = Math.sin(dLat / 2) ** 2 +
+              Math.cos(rad(userLat)) * Math.cos(rad(item.lat)) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+
+  // Asks the browser for the viewer's location, then re-sorts the items
+  function askLocation() {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        userLat = pos.coords.latitude;
+        userLng = pos.coords.longitude;
+        if (allProducts.length) applyFilters();
+      },
+      () => showToast("Location off - showing all items")
+    );
+  }
 
   function safeText(value) {
     return String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -1047,7 +1067,9 @@ navigator.geolocation.getCurrentPosition(
       image: item.image ?? "",
       rating: num(item.rating),
       rating_count: Number(item.rating_count ?? 0),
-      lender_behaviour: num(item.lender_behaviour)
+      lender_behaviour: num(item.lender_behaviour),
+      lat: num(item.lat),
+      lng: num(item.lng)
     };
   }
 
@@ -1086,6 +1108,14 @@ navigator.geolocation.getCurrentPosition(
 
     // Available items first
     list.sort((a, b) => (b.status === "active") - (a.status === "active"));
+
+    // Distance from the viewer (null if location is off or the item has no coordinates)
+    list.forEach(i => { i.distance_km = distanceKm(i); });
+    if (selectedSort === "nearest" || (selectedSort === "default" && userLat !== null)) {
+      list.sort((a, b) =>
+        (b.status === "active") - (a.status === "active") ||
+        (a.distance_km ?? 1e9) - (b.distance_km ?? 1e9));
+    }
 
     if (selectedSort === "rating" || selectedPill === "rated") {
       list.sort((a, b) => ratingScore(b) - ratingScore(a));
@@ -1161,6 +1191,7 @@ navigator.geolocation.getCurrentPosition(
           <h3 class="text-sm font-bold font-display text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-2 mb-1">${safeText(item.name)}</h3>
           <div class="mb-1">${starsHTML(item)}</div>
           <p class="text-xs text-slate-400 mb-3">Owner: ${safeText(item.owner)}${behaviour}</p>
+          ${item.distance_km != null ? `<p class="text-xs text-indigo-600 font-bold mb-2">${item.distance_km.toFixed(1)} km away</p>` : ""}
         </div>
         <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
           <div><span class="text-lg font-bold font-display text-slate-900">₹${Number(item.price)}</span><span class="text-[11px] text-slate-400 font-medium"> / day</span></div>
@@ -1273,20 +1304,6 @@ navigator.geolocation.getCurrentPosition(
       window.location.href = "cart.html";
     }
   }
-  if (itemLat === null) { alert('Location not captured yet'); return; }
-fd.append('lat', itemLat);
-fd.append('lng', itemLng);
-  navigator.geolocation.getCurrentPosition(
-  async (pos) => {
-    await fetch('/api/users/' + user.id + '/location', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude })
-    });
-    loadNearbyItems();
-  },
-  () => alert('Location denied. Enter your area manually.')  // fallback
-  );
 
   function searchItems() {
     const query = document.getElementById("searchInput").value.trim();
@@ -1299,6 +1316,7 @@ fd.append('lng', itemLng);
     const initialSearch = new URLSearchParams(window.location.search).get("search") || "";
     if (initialSearch) document.getElementById("searchInput").value = initialSearch;
     loadProducts(initialSearch);
+    askLocation();
     updateCartCount();
 
     const stage = document.getElementById("popular-categories-showcase");
@@ -1431,35 +1449,7 @@ fd.append('lng', itemLng);
       }
     }
   });
-function loadNearbyItems(lat, lng) {
-  fetch(`/api/items/nearby?lat=${lat}&lng=${lng}&userId=${user.id}&radius=10`)
-    .then(res => res.json())
-    .then(items => {
-      // call your EXISTING function that draws the item cards,
-      // e.g. displayItems(items);
-    });
-}
 
-function askLocation() {
-  navigator.geolocation.getCurrentPosition(
-    async (pos) => {
-      const lat = pos.coords.latitude;
-      const lng = pos.coords.longitude;
-      await fetch('/api/users/' + user.id + '/location', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lat, lng })
-      });
-      loadNearbyItems(lat, lng);
-    },
-    () => {
-      alert('Location denied. Showing all items.');
-      // call your original load-all-items function here
-    }
-  );
-}
-
-askLocation();   // runs when the home page opens
   document.addEventListener("DOMContentLoaded", updateProfileMenu);
 </script>
 
