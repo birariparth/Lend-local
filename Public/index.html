@@ -856,6 +856,11 @@
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDmIylZ3p6wPqlYq5vVs5xQJ9fvp3n15ULoNeFjGCBYg2YiReNljSAPySKXMZn7sst5BZsCqu235R6ts4N8GcQps2JJ3373DLeOH46HHuLcckSibYhvD0m7XwpOwCzOngP9GTMWUMYCi6X2Uw0FjlMkksbRBthbnvWL3StJvBR6LwdSWiyKEXyyIVq9DESS5oXLiyuMg1qFKdA5zq8Q8xtWMJ5qrboXhyCWi4QOxi0zCBbQBH_Hl_JF"
     }
   ];
+  let itemLat = null, itemLng = null;
+navigator.geolocation.getCurrentPosition(
+  (pos) => { itemLat = pos.coords.latitude; itemLng = pos.coords.longitude; },
+  () => alert('Please allow location so nearby renters can find your item.')
+);
 
   let currentCategoryIndex = 0;
   const totalCategories = categoriesList.length;
@@ -1268,7 +1273,9 @@
       window.location.href = "cart.html";
     }
   }
-  
+  if (itemLat === null) { alert('Location not captured yet'); return; }
+fd.append('lat', itemLat);
+fd.append('lng', itemLng);
   navigator.geolocation.getCurrentPosition(
   async (pos) => {
     await fetch('/api/users/' + user.id + '/location', {
