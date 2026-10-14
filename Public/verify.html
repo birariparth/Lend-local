@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verify Identity - LendLocal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ["'Plus Jakarta Sans'", "sans-serif"],
+          display: ["'Space Grotesk'", "sans-serif"]
+        }
+      }
+    }
+  };
+</script>
+<style>
+  body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
+  .neo-grid-bg {
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+      linear-gradient(to right, rgba(226, 232, 255, 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(226, 232, 255, 0.55) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+  }
+</style>
+</head>
+
+<body class="bg-[#F8F9FF] text-slate-900 antialiased selection:bg-indigo-500 selection:text-white">
+
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center shrink-0">
+      <img src="images/logo.jpeg" alt="LendLocal" class="h-12 w-auto max-w-[170px] object-contain">
+    </a>
+    <a href="index.html" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors inline-flex items-center gap-1">
+      <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+      Back to home
+    </a>
+  </div>
+</header>
+
+<main class="neo-grid-bg min-h-[calc(100vh-80px)] py-10 sm:py-14">
+  <div class="max-w-2xl mx-auto px-4 sm:px-6">
+
+    <div class="flex items-start gap-4 mb-6">
+      <div class="w-12 h-12 rounded-2xl bg-[#090D16] text-amber-400 flex items-center justify-center shrink-0 ring-1 ring-indigo-500/30">
+        <span class="material-symbols-outlined text-[26px]">verified_user</span>
+      </div>
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Verify your identity</h1>
+        <p class="text-sm text-slate-500 mt-1">Verified members build more trust with borrowers and lenders.</p>
+      </div>
+    </div>
+
+    <div class="mb-5 flex items-start gap-2.5 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+      <span class="material-symbols-outlined text-[18px] text-amber-600">science</span>
+      <p><strong>Demo mode.</strong> Documents are not checked against any real database, and the file you upload is not stored.</p>
+    </div>
+
+    <div id="panel" class="bg-white rounded-3xl border border-indigo-100 shadow-[0_20px_45px_rgba(9,13,22,0.08)] p-6 sm:p-8"></div>
+
+  </div>
+</main>
+
+<script>
+
+  const MAX_SIZE = 5 * 1024 * 1024;
+  const TYPES = ["image/jpeg", "image/png", "image/webp"];
+  const SEL = ["border-indigo-600", "bg-indigo-50", "ring-2", "ring-indigo-500/20"];
+
+  const BTN_DARK = "px-6 py-3 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white text-xs font-bold uppercase tracking-wider shadow-md transition-all ring-1 ring-white/10 disabled:opacity-50 disabled:cursor-not-allowed";
+  const BTN_LIGHT = "px-6 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold uppercase tracking-wider border border-slate-200 transition-all disabled:opacity-50 disabled:cursor-not-allowed";
+  const INPUT = "w-full rounded-xl border border-slate-200 bg-[#F8F9FF] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600";
+
+  const DOCS = {
+    pan: {
+      label: "PAN Card", icon: "badge", placeholder: "ABCDE1234F",
+      hint: "10 characters: 5 letters, 4 digits, 1 letter.",
+      pattern: /^[A-Z]{5}[0-9]{4}[A-Z]$/
+    },
+    aadhaar: {
+      label: "Aadhaar", icon: "fingerprint", placeholder: "2345 6789 0123",
+      hint: "12 digits, not starting with 0 or 1.",
+      pattern: /^[2-9][0-9]{11}$/
+    },
+    driving_licence: {
+      label: "Driving Licence", icon: "directions_car", placeholder: "MH12 2011 0012345",
+      hint: "State code, RTO code, year and number: 2 letters followed by 13 digits.",
+      pattern: /^[A-Z]{2}[0-9]{13}$/
+    }
+  };
+
+  const panel = document.getElementById("panel");
+  let selectedDoc = null;
+  let previewUrl = null;
+
+  let user = null;
+  try {
+    const stored = localStorage.getItem("loggedInUser");
+    if (stored && stored !== "undefined") user = JSON.parse(stored);
+  } catch (e) {
+    user = null;
+  }
+
+  if (!user || typeof user !== "object" || !user.id) {
+    user = null;
+    alert("Please log in to verify your identity.");
+    window.location.href = "login.html";
+  }
+
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function docLabel(type) {
+    return DOCS[type] ? DOCS[type].label : "Document";
+  }
+
+  function releasePreview() {
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+    }
+  }
+
+  // ---------- Status screens ----------
+
+  function renderLoading(text) {
+    panel.innerHTML = `
+      <div class="py-10 text-center text-sm text-slate-500">
+        <span class="material-symbols-outlined animate-spin text-indigo-600 text-[28px]">progress_activity</span>
+        <p class="mt-3">${esc(text)}</p>
+      </div>`;
+  }
+
+  async function loadStatus() {
+    renderLoading("Checking your verification status...");
+    try {
+      const res = await fetch("/api/identity/status/" + encodeURIComponent(user.id));
+      if (!res.ok) throw new Error("status failed");
+      renderStatus(await res.json());
+    } catch (e) {
+      panel.innerHTML = `<p class="py-8 text-center text-sm text-red-600">Could not load your status. Check that the server is running.</p>`;
+    }
+  }
+
+  function renderStatus(data) {
+    releasePreview();
+    if (data.status === "verified") return renderVerified(data);
+    if (data.status === "pending") return renderPending(data);
+    if (data.status === "failed") return renderFailed(data);
+    renderForm();
+  }
+
+  function renderVerified(d) {
+    panel.innerHTML = `
+      <div class="text-center py-4">
+        <div class="mx-auto w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined text-emerald-600 text-[36px]" style="font-variation-settings:'FILL' 1;">verified</span>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1;">verified</span>
+          Verified
+        </span>
+        <h2 class="text-xl font-bold mt-3">Your identity is verified</h2>
+        <p class="text-sm text-slate-500 mt-1">${esc(docLabel(d.doc_type))} ending ${esc(d.doc_last4)}</p>
+        <a href="index.html" class="${BTN_DARK} inline-block mt-6">Back to home</a>
+      </div>`;
+  }
+
+  function renderPending(d) {
+    const requested = Number(d.review_requested) === 1;
+    const doc = docLabel(d.doc_type);
+    panel.innerHTML = `
+      <div class="text-center py-4">
+        <div class="mx-auto w-16 h-16 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined text-amber-600 text-[34px]">hourglass_top</span>
+        </div>
+        <h2 class="text-xl font-bold">Verification pending</h2>
+        <p class="text-sm text-slate-500 mt-2 max-w-sm mx-auto">
+          ${requested
+            ? "Your review request was received. Your " + esc(doc) + " will be checked and your status updated."
+            : "We need a manual check of your " + esc(doc) + ". This is usually quick."}
+        </p>
+        <p class="text-xs text-slate-400 mt-2">${esc(doc)} ending ${esc(d.doc_last4)}</p>
+        <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+          <button id="btnRefresh" type="button" class="${BTN_DARK}">Check status</button>
+          <button id="btnRetry" type="button" class="${BTN_LIGHT}">Use a different document</button>
+        </div>
+      </div>`;
+    document.getElementById("btnRefresh").addEventListener("click", loadStatus);
+    document.getElementById("btnRetry").addEventListener("click", renderForm);
+  }
+
+  function renderFailed(d) {
+    const reason = d.failure_reason || "We couldn't verify this document. Check the details and try again, or request a review.";
+    panel.innerHTML = `
+      <div class="text-center py-4">
+        <div class="mx-auto w-16 h-16 rounded-full bg-red-50 border border-red-200 flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined text-red-600 text-[34px]">error</span>
+        </div>
+        <h2 class="text-xl font-bold">Verification failed</h2>
+        <p class="text-sm text-slate-500 mt-2 max-w-sm mx-auto">${esc(reason)}</p>
+        <p class="text-xs text-slate-400 mt-2">${esc(docLabel(d.doc_type))} ending ${esc(d.doc_last4)}</p>
+        <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+          <button id="btnRetry" type="button" class="${BTN_DARK}">Try again</button>
+          <button id="btnReview" type="button" class="${BTN_LIGHT}">Request review</button>
+        </div>
+        <p id="reviewMessage" class="text-xs text-red-600 mt-3"></p>
+      </div>`;
+    document.getElementById("btnRetry").addEventListener("click", renderForm);
+    document.getElementById("btnReview").addEventListener("click", requestReview);
+  }
+
+  async function requestReview() {
+    const btn = document.getElementById("btnReview");
+    btn.disabled = true;
+    try {
+      const res = await fetch("/api/identity/request-review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: user.id })
+      });
+      if (!res.ok) {
+        let data = {};
+        try { data = await res.json(); } catch (e) {}
+        throw new Error(data.message || "Could not request a review");
+      }
+      loadStatus();
+    } catch (e) {
+      document.getElementById("reviewMessage").textContent = e.message || "Could not request a review.";
+      btn.disabled = false;
+    }
+  }
+
+  // ---------- Form ----------
+
+  function setFormMessage(text, isError) {
+    const box = document.getElementById("formMessage");
+    if (!box) return;
+    box.textContent = text || "";
+    box.className = "text-sm mt-4 text-center " + (isError ? "text-red-600" : "text-slate-500");
+  }
+
+  function renderForm() {
+    releasePreview();
+    selectedDoc = null;
+
+    const choices = Object.entries(DOCS).map(([key, d]) => `
+      <button type="button" data-doc="${key}" class="doc-choice flex flex-col items-center gap-2 p-4 rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 text-sm font-semibold text-slate-700 transition-all">
+        <span class="material-symbols-outlined text-[26px] text-indigo-600">${d.icon}</span>
+        <span>${d.label}</span>
+      </button>`).join("");
+
+    panel.innerHTML = `
+      <h2 class="text-base font-bold">1. Choose a document</h2>
+      <p class="text-xs text-slate-500 mt-1 mb-4">Any one of these is enough.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">${choices}</div>
+
+      <div id="detailsBlock" class="hidden">
+        <h2 class="text-base font-bold mb-4">2. Enter the details and upload a photo</h2>
+
+        <label for="docNumber" class="block text-xs font-bold text-slate-600 mb-1.5">Document number</label>
+        <input id="docNumber" type="text" autocomplete="off" class="${INPUT}">
+        <p id="docHint" class="text-xs text-slate-400 mt-1.5 mb-5"></p>
+
+        <label for="docFile" class="block text-xs font-bold text-slate-600 mb-1.5">Photo of the document</label>
+        <input id="docFile" type="file" accept="image/jpeg,image/png,image/webp" class="${INPUT}">
+        <p class="text-xs text-slate-400 mt-1.5">JPG, PNG or WEBP, up to 5 MB.</p>
+
+        <div id="previewBox" class="hidden mt-3">
+          <img id="docPreview" alt="Selected document preview" class="w-full max-h-56 object-contain rounded-xl border border-slate-200 bg-[#F8F9FF]">
+          <button id="removeFile" type="button" class="mt-2 text-xs font-bold text-red-600 hover:underline">Remove photo</button>
+        </div>
+
+        <p class="mt-5 text-xs text-slate-400 bg-[#F8F9FF] border border-indigo-50 rounded-xl p-3">
+          Testing the demo? A number whose last digit is 0 fails, a last digit of 1 goes to manual review, and anything else is verified.
+        </p>
+
+        <button id="verifyBtn" type="button" class="${BTN_DARK} w-full mt-5">Verify identity</button>
+      </div>
+
+      <p id="formMessage" class="text-sm mt-4 text-center"></p>`;
+
+    wireForm();
+  }
+
+  function clearFile() {
+    const input = document.getElementById("docFile");
+    if (input) input.value = "";
+    releasePreview();
+    const img = document.getElementById("docPreview");
+    if (img) img.removeAttribute("src");
+    const box = document.getElementById("previewBox");
+    if (box) box.classList.add("hidden");
+  }
+
+  function wireForm() {
+    const choices = panel.querySelectorAll(".doc-choice");
+
+    choices.forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedDoc = btn.dataset.doc;
+        choices.forEach(b => b.classList.remove(...SEL));
+        btn.classList.add(...SEL);
+
+        const d = DOCS[selectedDoc];
+        document.getElementById("detailsBlock").classList.remove("hidden");
+        document.getElementById("docNumber").placeholder = d.placeholder;
+        document.getElementById("docHint").textContent = d.hint;
+        document.getElementById("docNumber").focus();
+        setFormMessage("");
+      });
+    });
+
+    const fileInput = document.getElementById("docFile");
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (!file) { clearFile(); return; }
+
+      if (!TYPES.includes(file.type)) {
+        clearFile();
+        setFormMessage("Please choose a JPG, PNG or WEBP image.", true);
+        return;
+      }
+      if (file.size > MAX_SIZE) {
+        clearFile();
+        setFormMessage("That file is larger than 5 MB.", true);
+        return;
+      }
+
+      releasePreview();
+      previewUrl = URL.createObjectURL(file);
+      document.getElementById("docPreview").src = previewUrl;
+      document.getElementById("previewBox").classList.remove("hidden");
+      setFormMessage("");
+    });
+
+    document.getElementById("removeFile").addEventListener("click", clearFile);
+    document.getElementById("verifyBtn").addEventListener("click", submitVerification);
+  }
+
+  async function submitVerification() {
+    const d = DOCS[selectedDoc];
+    const number = document.getElementById("docNumber").value.toUpperCase().replace(/[\s-]/g, "");
+    const file = document.getElementById("docFile").files[0];
+
+    if (!d) { setFormMessage("Please choose a document first.", true); return; }
+    if (!d.pattern.test(number)) {
+      setFormMessage("That doesn't look like a valid " + d.label + " number. " + d.hint, true);
+      return;
+    }
+    if (!file) { setFormMessage("Please upload a photo of the document.", true); return; }
+
+    const btn = document.getElementById("verifyBtn");
+    btn.disabled = true;
+    btn.textContent = "Verifying...";
+    setFormMessage("");
+
+    const formData = new FormData();
+    formData.append("user_id", user.id);
+    formData.append("doc_type", selectedDoc);
+    formData.append("doc_number", number);
+    formData.append("document", file);
+
+    try {
+      const res = await fetch("/api/identity/verify", { method: "POST", body: formData });
+
+      let data = {};
+      try { data = await res.json(); } catch (e) {}
+
+      if (!res.ok) {
+        setFormMessage(data.message || "Could not verify this document. Please try again.", true);
+        btn.disabled = false;
+        btn.textContent = "Verify identity";
+        return;
+      }
+
+      renderStatus(data);
+
+    } catch (e) {
+      setFormMessage("Could not reach the server. Please try again.", true);
+      btn.disabled = false;
+      btn.textContent = "Verify identity";
+    }
+  }
+
+  if (user) loadStatus();
+
+</script>
+
+</body>
+</html>

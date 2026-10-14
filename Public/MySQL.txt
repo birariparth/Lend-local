@@ -99,3 +99,19 @@ CREATE TABLE IF NOT EXISTS ratings (
   FOREIGN KEY (reviewer_id) REFERENCES users(id),
   FOREIGN KEY (lender_id) REFERENCES users(id)
 );
+
+USE lendlocal;
+
+CREATE TABLE IF NOT EXISTS identity_verifications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  doc_type ENUM('pan', 'aadhaar', 'driving_licence') NOT NULL,
+  doc_last4 VARCHAR(4) NOT NULL,
+  status ENUM('verified', 'pending', 'failed') NOT NULL,
+  failure_reason VARCHAR(200) NULL,
+  review_requested TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_identity_user (user_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
