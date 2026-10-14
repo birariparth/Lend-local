@@ -1,1140 +1,532 @@
 <!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>My Profile - LendLocal</title>
-
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <style>
-
-        html {
-            scrollbar-gutter: stable;
-            scrollbar-width: none;
-        }
-
-        html::-webkit-scrollbar {
-            display: none;
-        }
-
-        body {
-            background: #F3F4F6;
-            color: #1F2937;
-            overflow-x: hidden;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        nav {
-            height: 80px;
-            padding: 0 30px;
-            display: flex;
-            align-items: center;
-            background: #fff;
-            border-bottom: 1px solid #e5e7eb;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            flex-shrink: 0;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 70px;
-            width: auto;
-            display: block;
-            object-fit: contain;
-        }
-
-        .location-box {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            height: 50px;
-            margin-left: 30px;
-            padding: 0 18px;
-            background: #fff;
-            border: 1px solid #d1d5db;
-            border-radius: 999px;
-            color: #111827;
-            font-weight: 500;
-            cursor: pointer;
-        }
-
-        .nav-search {
-            display: flex;
-            align-items: center;
-            flex: 1;
-            max-width: 550px;
-            height: 50px;
-            margin: 0 15px;
-            background: #fff;
-            border: 1px solid #d1d5db;
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .nav-search input {
-            flex: 1;
-            min-width: 0;
-            height: 100%;
-            padding: 0 20px;
-            border: none;
-            outline: none;
-            font-size: 16px;
-        }
-
-        .nav-search button {
-            width: 46px;
-            height: 46px;
-            margin-right: 2px;
-            border: none;
-            border-radius: 50%;
-            background: #2563eb;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .nav-search button:hover {
-            background: #0891b2;
-        }
-
-        .cart-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-left: auto;
-            margin-right: 12px;
-            padding: 8px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .cart-container:hover {
-            background: rgba(6, 182, 212, 0.18);
-            transform: translateY(-2px);
-        }
-
-        .cart-icon {
-            width: 24px;
-            height: 24px;
-            color: #111827;
-        }
-
-        .cart-count {
-            position: absolute;
-            top: 0;
-            right: 0;
-            min-width: 18px;
-            height: 18px;
-            padding: 0 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #e53935;
-            color: #fff;
-            border-radius: 50px;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 2px;
-            white-space: nowrap;
-        }
-
-        .nav-links a {
-            display: flex;
-            align-items: center;
-            gap: 3px;
-            padding: 10px;
-            border-radius: 6px;
-            text-decoration: none;
-            color: #111827;
-            font-size: 15px;
-            font-weight: 500;
-            transition: 0.2s;
-        }
-
-        .nav-links a svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .nav-links a:hover {
-            background: #eff6ff;
-            color: #2563eb;
-            transform: translateY(-1px);
-        }
-
-        .sell-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin: 0 15px;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 50px;
-            background: #2563eb;
-            color: #fff;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .sell-btn:hover {
-            background: #1d4ed8;
-        }
-
-        #userArea {
-            display: flex;
-            align-items: center;
-        }
-
-        .profile-container {
-            position: relative;
-            margin-left: 10px;
-        }
-
-        .profile-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 14px;
-            border: 1px solid transparent;
-            border-radius: 999px;
-            background: #fff;
-            color: #111827;
-            font-size: 15px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .profile-btn span {
-            display: inline-block;
-            max-width: 60px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .profile-btn:hover {
-            background: #eff6ff;
-            color: #2563eb;
-        }
-
-        .profile-btn svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .profile-arrow {
-            width: 16px !important;
-            height: 16px !important;
-        }
-
-        .profile-dropdown {
-            position: absolute;
-            top: 58px;
-            right: 0;
-            z-index: 1000;
-            width: 260px;
-            display: none;
-            overflow: hidden;
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 14px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
-        }
-
-        .profile-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 18px;
-        }
-
-        .profile-header > svg {
-            width: 40px;
-            height: 40px;
-            color: #2563eb;
-        }
-
-        .profile-header h4 {
-            font-size: 16px;
-            margin-bottom: 3px;
-        }
-
-        .profile-header p {
-            font-size: 13px;
-            color: #6b7280;
-        }
-
-        .profile-dropdown hr {
-            border: none;
-            border-top: 1px solid #e5e7eb;
-        }
-
-        .profile-dropdown a {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 18px;
-            text-decoration: none;
-            color: #111827;
-            transition: .2s;
-        }
-
-        .profile-dropdown a:hover {
-            background: #eff6ff;
-            color: #2563eb;
-        }
-
-        .profile-dropdown a svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .logout {
-            color: #dc2626 !important;
-        }
-
-        .logout:hover {
-            background: #fef2f2 !important;
-        }
-
-        .profile-page {
-            width: 85%;
-            max-width: 1000px;
-            margin: 35px auto 60px;
-        }
-
-        .back {
-            margin-bottom: 28px;
-        }
-
-        .back a {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 11px 18px;
-            height: 46px;
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-            color: #1d4ed8;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 600;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, .06);
-            transition: .2s;
-        }
-
-        .back a:hover {
-            background: #f8fafc;
-            border-color: #d1d5db;
-            transform: translateY(-1px);
-            box-shadow: 0 5px 14px rgba(0, 0, 0, .08);
-        }
-
-        .back a svg {
-            width: 21px;
-            height: 21px;
-        }
-
-        .profile-title {
-            margin-bottom: 25px;
-        }
-
-        .profile-title h1 {
-            font-size: 30px;
-            color: #111827;
-            margin-bottom: 6px;
-        }
-
-        .profile-title p {
-            color: #6b7280;
-            font-size: 15px;
-        }
-
-        .profile-card {
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, .06);
-            overflow: hidden;
-        }
-
-        .profile-main {
-            padding: 30px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .profile-avatar {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: #eff6ff;
-            color: #2563eb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .profile-avatar svg {
-            width: 42px;
-            height: 42px;
-        }
-
-        .profile-main h2 {
-            font-size: 24px;
-            color: #111827;
-            margin-bottom: 5px;
-        }
-
-        .profile-main p {
-            color: #6b7280;
-            font-size: 14px;
-        }
-
-        .profile-section {
-            padding: 30px;
-        }
-
-        .profile-section h3 {
-            font-size: 19px;
-            color: #111827;
-            margin-bottom: 20px;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-        }
-
-        .info-box {
-            padding: 17px;
-            background: #f9fafb;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-        }
-
-        .info-label {
-            display: block;
-            font-size: 13px;
-            color: #6b7280;
-            margin-bottom: 7px;
-        }
-
-        .info-value {
-            font-size: 15px;
-            font-weight: 500;
-            color: #111827;
-            word-break: break-word;
-        }
-
-        .profile-actions {
-            margin-top: 25px;
-            display: flex;
-            gap: 12px;
-        }
-
-        .action-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 11px 18px;
-            border-radius: 9px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: .2s;
-        }
-
-        .action-btn svg {
-            width: 17px;
-            height: 17px;
-        }
-
-        .edit-btn {
-            background: #2563eb;
-            color: white;
-            border: 1px solid #2563eb;
-        }
-
-        .edit-btn:hover {
-            background: #1d4ed8;
-        }
-
-        .logout-btn {
-            background: white;
-            color: #dc2626;
-            border: 1px solid #fecaca;
-        }
-
-        .logout-btn:hover {
-            background: #fef2f2;
-        }
-
-        .quick-links {
-            margin-top: 20px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .quick-link {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 18px;
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 14px;
-            text-decoration: none;
-            color: #111827;
-            transition: .2s;
-        }
-
-        .quick-link:hover {
-            border-color: #bfdbfe;
-            background: #f8faff;
-            transform: translateY(-1px);
-        }
-
-        .quick-link-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .quick-link-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: #eff6ff;
-            color: #2563eb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .quick-link-icon svg {
-            width: 19px;
-            height: 19px;
-        }
-
-        .quick-link-text strong {
-            display: block;
-            font-size: 15px;
-            margin-bottom: 3px;
-        }
-
-        .quick-link-text span {
-            font-size: 13px;
-            color: #6b7280;
-        }
-
-        .quick-link > svg {
-            width: 18px;
-            color: #9ca3af;
-        }
-
-        footer {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
-
-        footer h3 {
-            margin-bottom: 3px;
-        }
-
-        @media (max-width: 1000px) {
-
-            .location-box {
-                margin-left: 15px;
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Profile - LendLocal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                obsidian: "#090d16",
+                "obsidian-surface": "#0f172a",
+                "electric-violet": "#6366f1",
+                "electric-violet-hover": "#4f46e5",
+                "neon-violet": "#818cf8",
+                primary: "#4f46e5",
+                "primary-container": "#6366f1",
+                "on-primary": "#ffffff",
+                secondary: "#f59e0b",
+                "secondary-container": "#fbbf24",
+                surface: "#ffffff",
+                background: "#f8f9ff"
+              },
+              fontFamily: {
+                sans: ["'Plus Jakarta Sans'", "sans-serif"],
+                display: ["'Space Grotesk'", "sans-serif"]
+              }
             }
+          }
+        };
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
+        ::-webkit-scrollbar { display: none; }
 
-            .nav-search {
-                max-width: 400px;
-            }
-
-            .nav-links a span,
-            .sell-btn span {
-                display: none;
-            }
-
+        /* Neo-tech subtle grid pattern matching index.html */
+        .neo-grid-bg {
+          background-image: 
+            radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+            linear-gradient(to right, rgba(226, 232, 255, 0.55) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(226, 232, 255, 0.55) 1px, transparent 1px);
+          background-size: 100% 100%, 48px 48px, 48px 48px;
         }
-
-        @media (max-width: 700px) {
-
-            nav {
-                padding: 0 15px;
-            }
-
-            .logo img {
-                height: 60px;
-            }
-
-            .location-box {
-                display: none;
-            }
-
-            .nav-search {
-                margin-left: 15px;
-                max-width: none;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .profile-page {
-                width: 92%;
-            }
-
-            .info-grid,
-            .quick-links {
-                grid-template-columns: 1fr;
-            }
-
-            .profile-main,
-            .profile-section {
-                padding: 25px;
-            }
-
-        }
-
     </style>
 </head>
-
-<body>
-
-    <nav>
-
-        <a href="index.html" class="logo">
-            <img src="images/logo.jpeg" alt="LendLocal Logo">
-        </a>
-
-        <div class="location-box">
-            <i data-lucide="map-pin"></i>
-            <span>Pune</span>
-            <i data-lucide="chevron-down"></i>
-        </div>
-
-        <form class="nav-search" onsubmit="searchItems(); return false;">
-
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search items near you..."
-            >
-
-            <button type="submit">
-                <i data-lucide="search"></i>
-            </button>
-
-        </form>
-
-        <div class="cart-container" onclick="openCart()">
-
-            <i data-lucide="shopping-cart" class="cart-icon"></i>
-
-            <span id="cartCount" class="cart-count">0</span>
-
-        </div>
-
-        <div class="nav-links">
-
-            <a href="help.html">
-                <i data-lucide="circle-help"></i>
-                <span>Help</span>
-            </a>
-
-            <a href="my_rentals.html">
-                <i data-lucide="package"></i>
-                <span>My Rentals</span>
-            </a>
-
-            <button
-                class="sell-btn"
-                onclick="window.location.href='list_item.html'"
-            >
-                <i data-lucide="plus"></i>
-                <span>List Item</span>
-            </button>
-
-            <span id="userArea">
-
-                <a href="login.html">
-                    <i data-lucide="user-round"></i>
-                    <span>Login</span>
+<body class="bg-[#F8F9FF] text-slate-900 antialiased selection:bg-indigo-500 selection:text-white min-h-screen flex flex-col justify-between">
+<!-- Micro-Toast for interactions -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 bg-[#090D16] border border-indigo-500/30 text-white px-5 py-3.5 rounded-full shadow-[0_12px_36px_rgba(9,13,22,0.45)] backdrop-blur-md" id="action-toast">
+<span class="material-symbols-outlined text-amber-400" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-xs sm:text-sm font-semibold tracking-wide" id="toast-message">Action successful!</span>
+</div>
+<!-- 1. TOP NAVIGATION (Synchronized with index.html) -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
+<div class="w-full px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
+<!-- Brand Logo -->
+<div class="flex items-center shrink-0">
+<a class="flex items-center" href="index.html">
+<img
+    src="images/logo.jpeg"
+    alt="LendLocal"
+    class="h-14 w-auto max-w-[180px] object-contain"
+/>
+</a>
+</div>
+<!-- Location Pill -->
+<div class="hidden lg:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#F4F6FF] border border-indigo-100 text-slate-700 cursor-pointer hover:bg-indigo-50 transition-colors shrink-0">
+<span class="material-symbols-outlined text-indigo-600 text-[18px]">near_me</span>
+<div class="text-left leading-tight">
+<span class="block text-[11px] text-[#090D16] font-bold" id="navbarLocationHub">Pune (Within 5 km)</span>
+<span class="block text-[10px] text-slate-500 font-medium">Hyperlocal Hub • &lt;30m Handover</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[16px]">expand_more</span>
+</div>
+<!-- Centered Search Bar -->
+<div class="flex-1 max-w-xl mx-2">
+<div class="relative flex items-center w-full">
+<input class="w-full bg-[#F5F7FD] border border-slate-200/90 rounded-full py-2.5 pl-5 pr-12 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 focus:bg-white transition-all shadow-inner" id="searchInput" onkeydown="if(event.key === 'Enter') searchItems()" placeholder="Search Rentals near you..." type="text"/>
+<button aria-label="Search" class="absolute right-1.5 w-8 h-8 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white flex items-center justify-center transition-all shadow-sm" onclick="searchItems()" type="button">
+<span class="material-symbols-outlined text-[17px]">search</span>
+</button>
+</div>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+<a class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#090D16] hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm ring-1 ring-white/10" href="list_item.html">
+<span class="material-symbols-outlined text-[16px] text-amber-400">add_circle</span>
+<span>List item</span>
+</a>
+<a class="hidden sm:inline-block text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="about.html">
+                    About Us
                 </a>
-
-            </span>
-
-        </div>
-
-    </nav>
-
-
-    <main class="profile-page">
-
-        <div class="back">
-
-            <a href="index.html">
-                <i data-lucide="arrow-left"></i>
-                Back to Home
-            </a>
-
-        </div>
-
-
-        <div class="profile-title">
-
-            <h1>My Profile</h1>
-
-            <p>Manage your LendLocal account information.</p>
-
-        </div>
-
-
-        <div class="profile-card">
-
-            <div class="profile-main">
-
-                <div class="profile-avatar">
-                    <i data-lucide="user-round"></i>
-                </div>
-
-                <div>
-
-                    <h2 id="profileName">User</h2>
-
-                    <p>LendLocal Member</p>
-
-                </div>
-
-            </div>
-
-
-            <div class="profile-section">
-
-                <h3>Personal Information</h3>
-
-                <div class="info-grid">
-
-                    <div class="info-box">
-
-                        <span class="info-label">
-                            Full Name
-                        </span>
-
-                        <span
-                            class="info-value"
-                            id="profileFullName"
-                        >
-                            -
-                        </span>
-
-                    </div>
-
-
-                    <div class="info-box">
-
-                        <span class="info-label">
-                            Email
-                        </span>
-
-                        <span
-                            class="info-value"
-                            id="profileEmail"
-                        >
-                            -
-                        </span>
-
-                    </div>
-
-
-                    <div class="info-box">
-
-                        <span class="info-label">
-                            Phone Number
-                        </span>
-
-                        <span
-                            class="info-value"
-                            id="profilePhone"
-                        >
-                            -
-                        </span>
-
-                    </div>
-
-
-                    <div class="info-box">
-
-                        <span class="info-label">
-                            Account
-                        </span>
-
-                        <span class="info-value">
-                            Active
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                <div class="profile-actions">
-
-                    <button
-                        class="action-btn edit-btn"
-                        onclick="window.location.href='edit_profile.html'"
-                    >
-                        <i data-lucide="pencil"></i>
-                        Edit Profile
-                    </button>
-
-                    <button
-                        class="action-btn logout-btn"
-                        onclick="logout()"
-                    >
-                        <i data-lucide="log-out"></i>
-                        Logout
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="quick-links">
-
-            <a
-                href="my_rentals.html"
-                class="quick-link"
-            >
-
-                <div class="quick-link-left">
-
-                    <div class="quick-link-icon">
-                        <i data-lucide="package"></i>
-                    </div>
-
-                    <div class="quick-link-text">
-
-                        <strong>My Rentals</strong>
-
-                        <span>
-                            View your rented items
-                        </span>
-
-                    </div>
-
-                </div>
-
-                <i data-lucide="chevron-right"></i>
-
-            </a>
-
-
-            <a
-                href="my_listings.html"
-                class="quick-link"
-            >
-
-                <div class="quick-link-left">
-
-                    <div class="quick-link-icon">
-                        <i data-lucide="clipboard-list"></i>
-                    </div>
-
-                    <div class="quick-link-text">
-
-                        <strong>My Listings</strong>
-
-                        <span>
-                            Manage your listed items
-                        </span>
-
-                    </div>
-
-                </div>
-
-                <i data-lucide="chevron-right"></i>
-
-            </a>
-
-        </div>
-
-    </main>
-
-
-    <footer>
-
-        <h3>LendLocal</h3>
-
-        <p>Rent locally. Save money. Share resources.</p>
-
-    </footer>
-
-
-    <script>
-
-        const storedUser = localStorage.getItem("loggedInUser");
-
-        let user = null;
-
-        if (storedUser) {
-
-            try {
-                user = JSON.parse(storedUser);
-            } catch (error) {
-                user = null;
-            }
-
+<button aria-label="Open cart" class="relative flex items-center justify-center w-10 h-10 rounded-full bg-[#F5F7FD] hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 border border-slate-200 transition-colors" onclick="openCart()">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center shadow-[0_2px_8px_rgba(99,102,241,0.5)]" id="cartCount">0</span>
+</button>
+<!-- User Dropdown Area -->
+<div class="relative" id="userArea">
+<button aria-expanded="false" aria-label="Open profile menu" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F5F7FD] border border-indigo-100 hover:bg-indigo-50 transition-colors" id="profileBtn" onclick="toggleProfileMenu(event)" type="button">
+<span class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#090D16] to-[#1E293B] text-white flex items-center justify-center shadow-sm ring-2 ring-indigo-500/20">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</span>
+<span class="text-xs font-bold text-slate-800 max-w-[80px] truncate" id="navbarUsername">User</span>
+<span class="material-symbols-outlined text-[16px] text-slate-400">expand_more</span>
+</button>
+<div class="hidden absolute right-0 top-full mt-3 w-64 bg-white rounded-2xl border border-indigo-100 shadow-[0_20px_40px_rgba(9,13,22,0.15)] z-50 overflow-hidden" id="profileDropdown">
+<div class="px-4 py-4 bg-[#F8F9FF] border-b border-indigo-50">
+<p class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Greetings</p>
+<p class="text-sm font-bold font-display text-slate-900 truncate" id="profileDropdownName">User</p>
+<p class="text-[11px] text-indigo-600 truncate" id="profileUserName">User</p>
+</div>
+<div class="p-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-indigo-600 bg-indigo-50/70" href="profile.html">
+<span class="material-symbols-outlined text-[18px]">person</span>
+                                My Profile
+                            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="my_rentals.html">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+                                My Rentals
+                            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="my_listings.html">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+                                My Listings
+                            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="verify.html">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+                                Verify Identity
+                            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="help.html">
+<span class="material-symbols-outlined text-[18px]">help</span>
+                                Help
+                            </a>
+</div>
+<div class="p-2 border-t border-slate-100">
+<button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 transition-colors" id="dropdownLogoutBtn" onclick="logout()" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Logout</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN PROFILE VIEW -->
+<main class="w-full flex-1 py-10 sm:py-14 neo-grid-bg">
+<div class="w-full px-4 sm:px-6 lg:px-8">
+<!-- Breadcrumb Navigation -->
+<div class="flex items-center gap-2 mb-8 text-xs font-semibold text-slate-500">
+<a class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-indigo-100 text-slate-700 hover:text-indigo-600 shadow-sm transition-all hover:-translate-y-0.5" href="index.html">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Back to Home</span>
+</a>
+<span class="text-slate-300">/</span>
+<span class="text-indigo-600 font-bold">My Account &amp; Profile</span>
+</div>
+<!-- Profile Master Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: User Card & Quick Links -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Obsidian Hero Card -->
+<div class="relative bg-gradient-to-br from-[#090D16] via-[#10172A] to-[#1E293B] text-white rounded-3xl p-6 sm:p-7 border border-indigo-900/60 shadow-[0_20px_50px_rgba(9,13,22,0.18)] overflow-hidden">
+<!-- Ambient backdrop glow -->
+<div class="absolute -top-16 -right-16 w-36 h-36 rounded-full bg-indigo-500/20 blur-2xl pointer-events-none"></div>
+<div class="flex flex-col items-center text-center relative z-10">
+<!-- Avatar -->
+<div class="relative mb-4">
+<div class="w-24 h-24 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 p-0.5 shadow-xl ring-4 ring-indigo-500/20 flex items-center justify-center">
+<div class="w-full h-full bg-[#090D16] rounded-2xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[48px] text-indigo-400">account_circle</span>
+</div>
+</div>
+<span class="absolute bottom-1 right-1 w-5 h-5 bg-emerald-500 border-2 border-[#090D16] rounded-full" title="Active member"></span>
+</div>
+<h2 class="text-xl font-bold font-display text-white tracking-tight" id="profileName">User</h2>
+<p class="text-xs text-indigo-300 font-medium mt-0.5 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-amber-400 text-[15px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span id="profileBadgeText">Verified Pune Lender</span>
+</p>
+<!-- Trust Badges -->
+<div class="w-full mt-6 pt-5 border-t border-slate-800/80 grid grid-cols-2 gap-3 text-center">
+<div class="bg-white/5 border border-white/10 rounded-xl p-2.5">
+<span class="text-[10px] text-slate-400 block uppercase tracking-wider font-semibold">Security Pass</span>
+<span class="text-xs font-bold text-emerald-400 flex items-center justify-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">verified</span> Aadhaar ID
+                                    </span>
+</div>
+<div class="bg-white/5 border border-white/10 rounded-xl p-2.5">
+<span class="text-[10px] text-slate-400 block uppercase tracking-wider font-semibold">Damage Cover</span>
+<span class="text-xs font-bold text-indigo-300 flex items-center justify-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">shield</span> ₹50,000
+                                    </span>
+</div>
+</div>
+<!-- Edit profile action -->
+<div class="w-full mt-6 flex flex-col gap-2.5">
+<button class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center gap-2" onclick="window.location.href='edit_profile.html'" type="button">
+<span class="material-symbols-outlined text-[17px]">edit_note</span>
+<span>Edit Profile Details</span>
+</button>
+<button class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 hover:border-rose-500/50 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5" id="logoutBtn" onclick="logout()" type="button">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+<span>Sign Out</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Navigation Cards -->
+<div class="space-y-3">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider px-1">Activity Shortcuts</h4>
+<a class="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-400 shadow-sm hover:shadow-[0_10px_25px_rgba(99,102,241,0.08)] transition-all group" href="my_rentals.html">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100 group-hover:bg-[#090D16] group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<div>
+<h5 class="text-sm font-bold font-display text-slate-900 group-hover:text-indigo-600 transition-colors">My Rentals</h5>
+<p class="text-xs text-slate-500">Track active bookings &amp; returns</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:translate-x-1 group-hover:text-indigo-600 transition-all text-[20px]">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-400 shadow-sm hover:shadow-[0_10px_25px_rgba(99,102,241,0.08)] transition-all group" href="my_listings.html">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100 group-hover:bg-[#090D16] group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+</div>
+<div>
+<h5 class="text-sm font-bold font-display text-slate-900 group-hover:text-amber-600 transition-colors">My Listings</h5>
+<p class="text-xs text-slate-500">Manage gear, availability &amp; earnings</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:translate-x-1 group-hover:text-amber-600 transition-all text-[20px]">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-400 shadow-sm hover:shadow-[0_10px_25px_rgba(99,102,241,0.08)] transition-all group" href="cart.html">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100 group-hover:bg-[#090D16] group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</div>
+<div>
+<h5 class="text-sm font-bold font-display text-slate-900 group-hover:text-indigo-600 transition-colors">Rental Cart</h5>
+<p class="text-xs text-slate-500">Items ready for handover reservation</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:translate-x-1 group-hover:text-indigo-600 transition-all text-[20px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Right Column: Personal Details & Hub Status -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Main Personal Info Container -->
+<div class="bg-white rounded-3xl p-6 sm:p-8 border border-indigo-100/90 shadow-[0_15px_40px_rgba(9,13,22,0.04)]">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-100 gap-4">
+<div>
+<span class="text-[11px] font-bold text-indigo-600 uppercase tracking-widest flex items-center gap-1.5 mb-1">
+<span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+                                    Account Verification
+                                </span>
+<h3 class="text-xl sm:text-2xl font-bold font-display text-slate-900">Personal Information</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-0.5">Your neighborhood identity used for OTP handovers and deposit-free rentals.</p>
+</div>
+<span class="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                                Active Member
+                            </span>
+</div>
+<!-- 2x2 Clean Neo-Grid for Information -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+<!-- Full Name -->
+<div class="p-4 sm:p-5 rounded-2xl bg-[#F8F9FF] border border-indigo-50/80 hover:border-indigo-200 transition-colors">
+<div class="flex items-center gap-2 mb-2 text-slate-400">
+<span class="material-symbols-outlined text-[18px] text-indigo-600">badge</span>
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Full Name</span>
+</div>
+<p class="text-base font-bold text-slate-900 font-display" id="profileFullName">-</p>
+<span class="text-[11px] text-slate-400 mt-1 block">Government ID matched</span>
+</div>
+<!-- Email Address -->
+<div class="p-4 sm:p-5 rounded-2xl bg-[#F8F9FF] border border-indigo-50/80 hover:border-indigo-200 transition-colors">
+<div class="flex items-center gap-2 mb-2 text-slate-400">
+<span class="material-symbols-outlined text-[18px] text-indigo-600">mail</span>
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Email Address</span>
+</div>
+<p class="text-base font-bold text-slate-900 font-display truncate" id="profileEmail">-</p>
+<span class="text-[11px] text-emerald-600 font-semibold mt-1 block flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">verified</span> Primary &amp; Verified
+                                </span>
+</div>
+<!-- Phone Number -->
+<div class="p-4 sm:p-5 rounded-2xl bg-[#F8F9FF] border border-indigo-50/80 hover:border-indigo-200 transition-colors">
+<div class="flex items-center gap-2 mb-2 text-slate-400">
+<span class="material-symbols-outlined text-[18px] text-indigo-600">call</span>
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Phone Number</span>
+</div>
+<p class="text-base font-bold text-slate-900 font-display" id="profilePhone">-</p>
+<span class="text-[11px] text-slate-400 mt-1 block">Used for Doorstep OTP Handover</span>
+</div>
+<!-- Hyperlocal Hub Region -->
+<div class="p-4 sm:p-5 rounded-2xl bg-[#F8F9FF] border border-indigo-50/80 hover:border-indigo-200 transition-colors">
+<div class="flex items-center gap-2 mb-2 text-slate-400">
+<span class="material-symbols-outlined text-[18px] text-indigo-600">location_on</span>
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Neighborhood Hub</span>
+</div>
+<p class="text-base font-bold text-slate-900 font-display" id="profileHub">Pune, Maharashtra</p>
+<span class="text-[11px] text-indigo-600 font-semibold mt-1 block">Within 5 km Radius Hub</span>
+</div>
+</div>
+<!-- Community Damage Protection Ribbon -->
+<div class="mt-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-start gap-3.5">
+<span class="material-symbols-outlined text-amber-500 text-[24px] mt-0.5">shield</span>
+<div class="text-xs text-slate-600 leading-relaxed">
+<p class="font-bold text-slate-900">Zero Security Deposit Status: Active</p>
+<p>Protected by LendLocal's ₹50,000 neighborhood guarantee. You can borrow verified cameras, consoles, tools, and outdoor camping kits with 1-click doorstep reservations.</p>
+</div>
+</div>
+</div>
+<!-- Peer-to-Peer Community Trust Score Section -->
+<div class="bg-gradient-to-br from-white to-[#F8F9FF] rounded-3xl p-6 sm:p-8 border border-indigo-100 shadow-[0_15px_40px_rgba(9,13,22,0.04)]">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h4 class="text-lg font-bold font-display text-slate-900">Neighbor Trust &amp; Karma Score</h4>
+<p class="text-xs text-slate-500">Calculated from prompt returns, item condition upon handover, and reviews.</p>
+</div>
+<div class="text-right">
+<span class="text-2xl font-extrabold text-indigo-600 font-display">4.95</span>
+<span class="text-xs text-slate-400 block font-medium">/ 5.0 Rating</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="p-4 bg-white rounded-2xl border border-slate-200/80 text-center">
+<span class="material-symbols-outlined text-indigo-600 text-[26px]">task_alt</span>
+<p class="text-xl font-bold font-display text-slate-900 mt-1">100%</p>
+<p class="text-[11px] text-slate-400 font-medium">On-Time Return Rate</p>
+</div>
+<div class="p-4 bg-white rounded-2xl border border-slate-200/80 text-center">
+<span class="material-symbols-outlined text-amber-500 text-[26px]">lock_clock</span>
+<p class="text-xl font-bold font-display text-slate-900 mt-1">&lt; 15m</p>
+<p class="text-[11px] text-slate-400 font-medium">Avg Handshake Speed</p>
+</div>
+<div class="p-4 bg-white rounded-2xl border border-slate-200/80 text-center">
+<span class="material-symbols-outlined text-emerald-600 text-[26px]">handshake</span>
+<p class="text-xl font-bold font-display text-slate-900 mt-1">12+</p>
+<p class="text-[11px] text-slate-400 font-medium">Community Exchanges</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- 8. OBSIDIAN NIGHTSCAPE FOOTER (Matching index.html) -->
+<footer class="w-full bg-[#090D16] text-slate-200 pt-16 pb-12 border-t border-slate-800/80 mt-16">
+<div class="w-full px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-slate-800">
+<div class="lg:col-span-3 space-y-3">
+<div class="flex items-center mb-4">
+<img
+    src="images/logo.jpeg"
+    alt="LendLocal"
+    class="h-12 w-auto max-w-[180px] object-contain"
+/>
+</div>
+<h4 class="text-xs font-bold text-white uppercase tracking-wider font-display">Customer Service</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li><a class="hover:text-indigo-300 transition-colors" href="help.html">Help Center &amp; FAQ</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="my_rentals.html">Track Active Rental</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#">Return Handover Process</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#">Damage Claim Protection</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4 font-display">Explore Categories</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li><a class="hover:text-indigo-300 transition-colors" href="index.html?search=camera">Cameras &amp; Photography</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="index.html?search=gaming">PlayStation &amp; Xbox Consoles</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="index.html?search=tools">Power Tools &amp; Drills</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="index.html?search=camping">Tents &amp; Camping Gear</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4 font-display">Trust &amp; Safety</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li><a class="hover:text-indigo-300 transition-colors" href="#">₹50,000 Damage Guarantee</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="verify.html">Neighbor Identity Verification</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#">Secure OTP Protocol</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#">Community Guidelines</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-4">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider font-display">Neighborhood Support</h4>
+<p class="text-xs text-slate-400 leading-relaxed">
+                        Need urgent assistance with an item handover in Kothrud, Baner, or Aundh?
+                    </p>
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider transition-colors" href="help.html">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+<span>Contact Pune Support</span>
+</a>
+</div>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+<p>© 2025 LendLocal Technologies India Pvt. Ltd. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors" href="#">Security Standards</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Profile and Session Logic -->
+<script>
+        function showToast(msg) {
+            const toast = document.getElementById("action-toast");
+            const toastMsg = document.getElementById("toast-message");
+            if (!toast || !toastMsg) return;
+            toastMsg.innerText = msg;
+            toast.classList.remove("translate-y-24", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+                toast.classList.remove("translate-y-0", "opacity-100");
+            }, 2600);
         }
 
+        function getLoggedInUser() {
+            const stored = localStorage.getItem("loggedInUser");
+            if (!stored) return null;
+            try {
+                const parsed = JSON.parse(stored);
+                if (typeof parsed === "string") return { name: parsed, email: parsed + "@lendlocal.in", phone: "+91 98220 54321" };
+                return parsed;
+            } catch (e) {
+                return { name: stored, email: stored + "@lendlocal.in", phone: "+91 98220 54321" };
+            }
+        }
+
+        // 1. Dynamic User Loading & Population
+        const user = getLoggedInUser();
+
+        // Redirect to login if user is not logged in
         if (!user) {
             window.location.href = "login.html";
+        } else {
+            const displayName = user.name || user.username || "User";
+            const emailVal = user.email || "-";
+            const phoneVal = user.phone || "-";
+            const hubVal = user.location || user.city || "Pune, Maharashtra";
+
+            // Populate Profile Details
+            const profileNameEl = document.getElementById("profileName");
+            if (profileNameEl) profileNameEl.textContent = displayName;
+
+            const profileFullNameEl = document.getElementById("profileFullName");
+            if (profileFullNameEl) profileFullNameEl.textContent = displayName;
+
+            const profileEmailEl = document.getElementById("profileEmail");
+            if (profileEmailEl) profileEmailEl.textContent = emailVal;
+
+            const profilePhoneEl = document.getElementById("profilePhone");
+            if (profilePhoneEl) profilePhoneEl.textContent = phoneVal;
+
+            const profileHubEl = document.getElementById("profileHub");
+            if (profileHubEl) profileHubEl.textContent = hubVal;
+
+            // Navbar User & Dropdown Elements
+            const navbarUsernameEl = document.getElementById("navbarUsername");
+            if (navbarUsernameEl) {
+                navbarUsernameEl.textContent = displayName.split(" ")[0] || displayName;
+            }
+
+            const profileDropdownNameEl = document.getElementById("profileDropdownName");
+            if (profileDropdownNameEl) profileDropdownNameEl.textContent = displayName;
+
+            const profileUserNameEl = document.getElementById("profileUserName");
+            if (profileUserNameEl) profileUserNameEl.textContent = user.username || (user.email ? user.email.split("@")[0] : displayName);
         }
 
-        if (user) {
-
-            document.getElementById("profileName").textContent =
-                user.name || "User";
-
-            document.getElementById("profileFullName").textContent =
-                user.name || "-";
-
-            document.getElementById("profileEmail").textContent =
-                user.email || "-";
-
-            document.getElementById("profilePhone").textContent =
-                user.phone || "-";
-
-
-            const displayName =
-                user.name && user.name.length > 8
-                    ? user.name.substring(0, 6) + "..."
-                    : user.name;
-
-
-            document.getElementById("userArea").innerHTML = `
-
-                <div class="profile-container">
-
-                    <button class="profile-btn" id="profileBtn">
-
-                        <i data-lucide="user-round"></i>
-
-                        <span>${displayName}</span>
-
-                        <i
-                            data-lucide="chevron-down"
-                            class="profile-arrow"
-                        ></i>
-
-                    </button>
-
-
-                    <div
-                        class="profile-dropdown"
-                        id="profileDropdown"
-                    >
-
-                        <div class="profile-header">
-
-                            <i data-lucide="circle-user-round"></i>
-
-                            <div>
-
-                                <h4>${user.name}</h4>
-
-                                <p>Welcome back!</p>
-
-                            </div>
-
-                        </div>
-
-
-                        <hr>
-
-
-                        <a href="profile.html">
-
-                            <i data-lucide="user"></i>
-
-                            <span>My Profile</span>
-
-                        </a>
-
-
-                        <a href="my_rentals.html">
-
-                            <i data-lucide="package"></i>
-
-                            <span>My Rentals</span>
-
-                        </a>
-
-
-                        <a href="my_listings.html">
-
-                            <i data-lucide="clipboard-list"></i>
-
-                            <span>My Listings</span>
-
-                        </a>
-
-
-                        <hr>
-
-
-                        <a
-                            href="#"
-                            class="logout"
-                            id="logoutBtn"
-                        >
-
-                            <i data-lucide="log-out"></i>
-
-                            <span>Logout</span>
-
-                        </a>
-
-                    </div>
-
-                </div>
-            `;
-
-
-            lucide.createIcons();
-
-
-            const profileBtn =
-                document.getElementById("profileBtn");
-
-            const profileDropdown =
-                document.getElementById("profileDropdown");
-
-
-            profileBtn.addEventListener("click", function (e) {
-
-                e.stopPropagation();
-
-                profileDropdown.style.display =
-                    profileDropdown.style.display === "block"
-                        ? "none"
-                        : "block";
-
-            });
-
-
-            document.addEventListener("click", function () {
-
-                profileDropdown.style.display = "none";
-
-            });
-
-
-            document
-                .getElementById("logoutBtn")
-                .addEventListener("click", function (e) {
-
-                    e.preventDefault();
-
-                    localStorage.removeItem("loggedInUser");
-
-                    window.location.href = "login.html";
-
-                });
-
-        }
-
-
+        // 2. Cart Count Sync
         function updateCartCount() {
-
-            const cart =
-                JSON.parse(localStorage.getItem("cart")) || [];
-
-            document.getElementById("cartCount").textContent =
-                cart.length;
-
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const count = cart.length;
+            const counter1 = document.getElementById("cartCount");
+            const counter2 = document.getElementById("cart-counter");
+            if (counter1) counter1.textContent = count;
+            if (counter2) counter2.textContent = count;
         }
-
 
         function openCart() {
-
             window.location.href = "cart.html";
-
         }
 
-
+        // 3. Search Handler
         function searchItems() {
-
-            const search =
-                document
-                    .getElementById("searchInput")
-                    .value
-                    .trim();
-
-            if (!search) return;
-
-            window.location.href =
-                "index.html?search=" +
-                encodeURIComponent(search);
-
+            const searchInput = document.getElementById("searchInput");
+            const q = searchInput ? searchInput.value.trim() : "";
+            if (!q) return;
+            window.location.href = "index.html?search=" + encodeURIComponent(q);
         }
 
-
+        // 4. Logout Handler
         function logout() {
-
             localStorage.removeItem("loggedInUser");
-
             window.location.href = "login.html";
-
         }
 
+        // Dropdown toggle
+        function toggleProfileMenu(e) {
+            if (e) e.stopPropagation();
+            const dd = document.getElementById("profileDropdown");
+            if (dd) dd.classList.toggle("hidden");
+        }
 
+        document.addEventListener("click", function(e) {
+            const area = document.getElementById("userArea");
+            const dd = document.getElementById("profileDropdown");
+            if (area && !area.contains(e.target) && dd) {
+                dd.classList.add("hidden");
+            }
+        });
+
+        // Initialize cart count
         updateCartCount();
-
-        lucide.createIcons();
-
     </script>
-
-</body>
-
-</html>
+</body></html>
