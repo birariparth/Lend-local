@@ -36,7 +36,7 @@
       }
     };
   </script>
-  <script src="js/stars.js"></script>
+<script src="js/stars.js"></script>
 <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
@@ -49,6 +49,17 @@
         linear-gradient(to right, rgba(226, 232, 255, 0.55) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(226, 232, 255, 0.55) 1px, transparent 1px);
       background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Luxury obsidian texture */
+    .luxury-textured-bg {
+      background-color: #070a12;
+      background-image: 
+        radial-gradient(circle at 50% 15%, rgba(245, 158, 11, 0.07) 0%, transparent 55%),
+        radial-gradient(circle at 85% 75%, rgba(99, 102, 241, 0.09) 0%, transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
     }
 
     /* Culture Circle 3D perspective stage */
@@ -68,6 +79,23 @@
     }
 
     .culture-card {
+      position: absolute;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Luxury Stage Track */
+    .luxury-track-container {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .luxury-card {
       position: absolute;
       transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
@@ -122,6 +150,44 @@
     @media (max-width: 639px) {
       .carousel-fixed-arrow { width: 42px; height: 42px; top: 215px; }
       .carousel-fixed-arrow .material-symbols-outlined { font-size: 22px; }
+    }
+
+    /* Luxury Carousel Nav Arrows */
+    .luxury-arrow {
+      position: absolute;
+      top: 260px;
+      transform: translateY(-50%);
+      z-index: 50;
+      width: 54px;
+      height: 54px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111726;
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 16px rgba(245, 158, 11, 0.18);
+      transition: all .25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .luxury-arrow:hover {
+      background: #f59e0b;
+      color: #090d16;
+      border-color: #fcd34d;
+      transform: translateY(-50%) scale(1.08);
+      box-shadow: 0 12px 32px rgba(245, 158, 11, 0.4);
+    }
+    .luxury-arrow:active {
+      transform: translateY(-50%) scale(.96);
+    }
+    .luxury-arrow .material-symbols-outlined {
+      font-size: 26px;
+    }
+    .luxury-arrow-left { left: 4px; }
+    .luxury-arrow-right { right: 4px; }
+    @media (max-width: 639px) {
+      .luxury-arrow { width: 42px; height: 42px; top: 230px; }
+      .luxury-arrow .material-symbols-outlined { font-size: 22px; }
     }
   </style>
 </head>
@@ -187,17 +253,11 @@
 <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
 <div class="w-full px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
 <!-- Brand Logo -->
-
 <div class="flex items-center shrink-0">
-  <a href="index.html" class="flex items-center">
-    <img
-      src="images/logo.jpeg"
-      alt="LendLocal"
-      class="h-14 w-auto max-w-[180px] object-contain"
-    />
-  </a>
+<a class="flex items-center" href="index.html">
+<img alt="LendLocal" class="h-14 w-auto max-w-[180px] object-contain" src="images/logo.jpeg"/>
+</a>
 </div>
-
 <!-- Location / Delivery Pill -->
 <div class="hidden lg:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#F4F6FF] border border-indigo-100 text-slate-700 cursor-pointer hover:bg-indigo-50 transition-colors shrink-0">
 <span class="material-symbols-outlined text-indigo-600 text-[18px]">near_me</span>
@@ -230,25 +290,13 @@
 <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center shadow-[0_2px_8px_rgba(99,102,241,0.5)]" id="cart-counter">0</span>
 </button>
 <div class="relative" id="userArea">
-
-
-<button
-  aria-expanded="false"
-  aria-label="Open profile menu"
-  class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F5F7FD] border border-indigo-100 hover:bg-indigo-50 transition-colors max-w-[190px]"
-  id="profileBtn"
-  onclick="toggleProfileMenu(event)"
-  type="button"
->
-  <span class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#090D16] to-[#1E293B] text-white flex items-center justify-center shadow-sm ring-2 ring-indigo-500/20">
-    <span class="material-symbols-outlined text-[20px]">person</span>
-  </span>
-
-  <span class="block min-w-0 max-w-[80px] truncate text-xs font-bold text-slate-800" id="navbarUsername"></span>
-
-  <span class="material-symbols-outlined text-[16px] text-slate-400 shrink-0">expand_more</span>
+<button aria-expanded="false" aria-label="Open profile menu" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F5F7FD] border border-indigo-100 hover:bg-indigo-50 transition-colors max-w-[190px]" id="profileBtn" onclick="toggleProfileMenu(event)" type="button">
+<span class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#090D16] to-[#1E293B] text-white flex items-center justify-center shadow-sm ring-2 ring-indigo-500/20">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</span>
+<span class="block min-w-0 max-w-[80px] truncate text-xs font-bold text-slate-800" id="navbarUsername"></span>
+<span class="material-symbols-outlined text-[16px] text-slate-400 shrink-0">expand_more</span>
 </button>
-
 <div class="hidden absolute right-0 top-full mt-3 w-64 bg-white rounded-2xl border border-indigo-100 shadow-[0_20px_40px_rgba(9,13,22,0.15)] z-50 overflow-hidden" id="profileDropdown">
 <div class="px-4 py-4 bg-[#F8F9FF] border-b border-indigo-50">
 <p class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider"> Greetings </p>
@@ -350,9 +398,9 @@
 <span>EXPLORE CATEGORIES</span>
 <span class="material-symbols-outlined text-[17px] text-amber-400">arrow_forward</span>
 </a>
-<a class="px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs uppercase tracking-wider border border-slate-200/90 shadow-sm transition-all flex items-center gap-1.5" href="#how-it-works">
-<span class="material-symbols-outlined text-indigo-600 text-[18px]">play_circle</span>
-<span>How it works</span>
+<a class="px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs uppercase tracking-wider border border-slate-200/90 shadow-sm transition-all flex items-center gap-1.5" href="#luxury-collection">
+<span class="material-symbols-outlined text-amber-500 text-[18px]" style="font-variation-settings: 'FILL' 1;">diamond</span>
+<span>Luxury Collection</span>
 </a>
 </div>
 <div class="pt-3 flex flex-wrap items-center gap-6 text-xs text-slate-500 font-medium border-t border-indigo-100/60">
@@ -576,6 +624,7 @@
 </div>
 </div>
 </section>
+
 <!-- 5. HYPERLOCAL GEAR SHOWCASE ("Trending Near You in Pune") -->
 <section class="py-16 bg-white" id="trending-gear">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -620,6 +669,68 @@
 </div>
 </div>
 </section>
+
+<!-- REPLACED: LUXURY ITEMS SCROLL SECTION (Dark Textured Neo-Luxury Perspective Carousel) -->
+<section class="py-20 luxury-textured-bg text-white border-t border-b border-amber-500/20 relative overflow-hidden" id="luxury-collection">
+<!-- Glowing ambient light sources for luxury feel -->
+<div class="absolute -top-40 left-1/4 w-[500px] h-[500px] bg-amber-500/10 blur-[130px] rounded-full pointer-events-none"></div>
+<div class="absolute -bottom-32 right-1/4 w-[500px] h-[500px] bg-indigo-600/15 blur-[140px] rounded-full pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<!-- Section Header with Watermark -->
+<div class="flex flex-col items-center text-center mb-6">
+<div class="relative inline-block mb-1">
+<!-- Stylized luxury watermark -->
+<span class="text-6xl sm:text-7xl md:text-8xl font-black font-display text-transparent tracking-widest uppercase select-none pointer-events-none opacity-25" style="-webkit-text-stroke: 1.5px #f59e0b; text-shadow: 0 4px 30px rgba(245,158,11,0.25);">
+          PRESTIGE
+        </span>
+<span class="absolute inset-0 flex items-center justify-center text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-amber-400 bg-transparent px-3 py-1 border-0 shadow-none translate-y-12">
+          THE LUXURY COLLECTION
+        </span>
+</div>
+<p class="text-xs sm:text-sm text-slate-400 font-medium max-w-lg mt-8">
+        Flagship cinema gear, ultra-premium acoustics, and high-end tech rented securely with white-glove doorstep delivery across Pune.
+      </p>
+</div>
+<!-- Luxury Carousel 3D Perspective Stage -->
+<div class="relative carousel-perspective-stage max-w-5xl mx-auto px-2 sm:px-12">
+<!-- Left Navigation Arrow -->
+<button aria-label="Previous Luxury Item" class="luxury-arrow luxury-arrow-left" id="lux-prev-btn" onclick="prevLuxuryItem()">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<!-- Right Navigation Arrow -->
+<button aria-label="Next Luxury Item" class="luxury-arrow luxury-arrow-right" id="lux-next-btn" onclick="nextLuxuryItem()">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<!-- Track Container -->
+<div class="luxury-track-container" id="luxury-carousel-stage">
+<!-- Rendered dynamically by JavaScript with infinite 3D perspective cycling -->
+</div>
+<!-- Luxury Active Item Meta Card -->
+<div class="max-w-lg mx-auto mt-4 bg-[#0d1322]/90 backdrop-blur-xl rounded-2xl p-5 border border-amber-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.7)] flex flex-col sm:flex-row items-center justify-between gap-4 transition-all duration-300" id="current-luxury-meta">
+<div class="text-left w-full sm:w-auto">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500/20 to-amber-400/10 text-amber-300 text-[10px] font-black uppercase tracking-wider flex items-center gap-1 border border-amber-500/40">
+<span class="material-symbols-outlined text-[13px] text-amber-400" style="font-variation-settings: 'FILL' 1;">diamond</span>
+<span id="active-lux-badge">CONCIERGE VERIFIED</span>
+</span>
+<span class="text-xs text-slate-400 font-medium" id="active-lux-coverage">₹2,50,000 Insurance</span>
+</div>
+<h3 class="text-lg font-bold font-display text-white mt-1.5" id="active-lux-name">RED Komodo 6K Cinema Package</h3>
+<p class="text-xs text-amber-400 font-bold" id="active-lux-pricing">₹4,200/day • Dedicated Handover</p>
+</div>
+<button class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider shadow-[0_10px_25px_rgba(245,158,11,0.35)] transition-all flex items-center justify-center gap-2 shrink-0" id="active-lux-btn" onclick="reserveCurrentLuxury()">
+<span>Reserve Exclusive</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Dot Indicators -->
+<div class="flex items-center justify-center gap-2 mt-6" id="luxury-dots">
+<!-- Injected dynamically -->
+</div>
+</div>
+</div>
+</section>
+
 <!-- 6. VISUAL SHOWCASE / LIFESTYLE BANNERS -->
 <section class="py-14 bg-[#F8F9FF] border-t border-slate-100">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -630,7 +741,7 @@
 </div>
 <div class="absolute inset-0 bg-gradient-to-r from-[#090D16]/95 via-[#090D16]/80 to-transparent"></div>
 <div class="relative z-10 max-w-sm space-y-2">
-<span class="px-3 py-1 rounded-full bg-indigo-500 text-white text-[10px] font-black uppercase tracking-wider inline-block">
+<span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-black uppercase tracking-wider inline-block">
               Weekend Creators
             </span>
 <h3 class="text-2xl font-bold font-display leading-tight">
@@ -716,53 +827,16 @@
 </div>
 </div>
 </section>
-<!-- HOW IT WORKS -->
-<section class="py-16 bg-[#F4F6FD] border-t border-slate-200/70 neo-grid-bg" id="how-it-works">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center max-w-2xl mx-auto mb-12">
-<span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Simple &amp; Safe</span>
-<h2 class="text-2xl sm:text-3xl font-bold font-display text-slate-900 tracking-tight mt-1">How Local Renting Works</h2>
-<p class="text-xs sm:text-sm text-slate-500 mt-1.5">No paperwork, no massive cash deposits. Secured by neighborhood trust.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-<div class="bg-white/90 backdrop-blur-sm p-6 rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] text-left hover:border-indigo-400 transition-all">
-<span class="text-3xl font-bold font-display text-indigo-500/30">01</span>
-<h4 class="text-sm font-bold font-display text-slate-900 mt-2 mb-1">Search Nearby</h4>
-<p class="text-xs text-slate-500 leading-relaxed">Find Rentals available within 5 km of your home in Pune.</p>
-</div>
-<div class="bg-white/90 backdrop-blur-sm p-6 rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] text-left hover:border-indigo-400 transition-all">
-<span class="text-3xl font-bold font-display text-indigo-500/30">02</span>
-<h4 class="text-sm font-bold font-display text-slate-900 mt-2 mb-1">Instant Reserve</h4>
-<p class="text-xs text-slate-500 leading-relaxed">Select your rental dates. Quick digital Aadhaar check unlocks zero security deposit.</p>
-</div>
-<div class="bg-white/90 backdrop-blur-sm p-6 rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] text-left hover:border-indigo-400 transition-all">
-<span class="text-3xl font-bold font-display text-indigo-500/30">03</span>
-<h4 class="text-sm font-bold font-display text-slate-900 mt-2 mb-1">Doorstep OTP Handoff</h4>
-<p class="text-xs text-slate-500 leading-relaxed">Meet your neighbor down the street, inspect gear condition, and verify handover.</p>
-</div>
-<div class="bg-white/90 backdrop-blur-sm p-6 rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] text-left hover:border-indigo-400 transition-all">
-<span class="text-3xl font-bold font-display text-indigo-500/30">04</span>
-<h4 class="text-sm font-bold font-display text-slate-900 mt-2 mb-1">Return &amp; Earn Karma</h4>
-<p class="text-xs text-slate-500 leading-relaxed">Hand back when done. Leave a community review to unlock exclusive discounts.</p>
-</div>
-</div>
-</div>
-</section>
+
 </main>
 <!-- 8. OBSIDIAN NIGHTSCAPE FOOTER -->
 <footer class="w-full bg-[#090D16] text-slate-200 pt-16 pb-12 border-t border-slate-800/80">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-slate-800">
 <div class="lg:col-span-3 space-y-3">
-
 <div class="flex items-center mb-4">
-  <img
-    src="images/logo.jpeg"
-    alt="LendLocal"
-    class="h-12 w-auto max-w-[180px] object-contain"
-  />
+<img alt="LendLocal" class="h-12 w-auto max-w-[180px] object-contain" src="images/logo.jpeg"/>
 </div>
-
 <h4 class="text-xs font-bold text-white uppercase tracking-wider font-display">Customer Service</h4>
 <ul class="space-y-2 text-xs text-slate-400">
 <li><a class="hover:text-indigo-300 transition-colors" href="#">Help Center &amp; FAQ</a></li>
@@ -882,7 +956,6 @@
     if (!stage) return;
     stage.innerHTML = "";
 
-    // Render cards positioned relative to currentCategoryIndex for infinite 3D loop feel
     categoriesList.forEach((cat, index) => {
       let diff = (index - currentCategoryIndex) % totalCategories;
       if (diff < -Math.floor(totalCategories / 2)) diff += totalCategories;
@@ -990,6 +1063,176 @@
     const activeCat = categoriesList[currentCategoryIndex];
     filterByCategory(activeCat.id);
     document.getElementById("trending-gear").scrollIntoView({ behavior: "smooth" });
+  }
+
+  // ---------- LUXURY COLLECTION SCROLL SYSTEM ----------
+  const luxuryItemsList = [
+    {
+      id: "lux-red-komodo",
+      title: "RED Komodo 6K Cinema Package",
+      pricing: "₹4,200/day • 0 Deposit with Aadhaar",
+      badge: "CINEMA PRO",
+      coverage: "₹3,50,000 Coverage",
+      description: "Full production kit: Canon RF mount, 2x 512GB CFast 2.0 cards, 4x BP batteries, and SmallRig cage with top handle.",
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBOGgGXCbUBXU5xYOBigA8x7P-GWmtkPORs7cfjQvRIZixMXEAlzDr_PJCrPQA2AkfJGJZDWPwxupogxoFDMdWCx9QHAZx3-EshkbUgb3bnrb-QrYH0tc3oozKCaR6kjX7fgmuwLsAnmv5EmG0EBtGofCXmdZIvbs8UZudHcqfR4p6MuHaL6MQJBwVEJwwDjNLZHu40tADoQ4sabZVkzffm5Hv0efqyFMQ0-VVHVH2zwXiIY0MXJbUw"
+    },
+    {
+      id: "lux-dji-inspire",
+      title: "DJI Inspire 3 Cinema Drone Combo",
+      pricing: "₹6,800/day • Dual Pilot Remote",
+      badge: "AERIAL MASTER",
+      coverage: "₹6,00,000 Coverage",
+      description: "Full-frame 8K ProRes RAW cinema camera, RTK centimeter-level positioning, and 6 high-capacity flight batteries.",
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDflJA_Qghvcj7_e3KANSq2vR4cQ-QOkUDPhUbXPJ7TU9nyuPBA7dhm-rmlM5dFD7orBjkvhprix-iMSA4gKj5CLBdtBPRUGfooeJyntL6irB9cQmpJgwFkNQuwahrx-9zn1kZ57c2drMxIZj71UUjfXkdsb2iKJNMyjit1HfJeq3ulTPdBu827UoeTBwTY-QDGn2NytyWT82LPxGwyzDOctCcZSNz4lesohginSUT8UxCaAAbwowh6"
+    },
+    {
+      id: "lux-hasselblad",
+      title: "Hasselblad X2D 100C Medium Format",
+      pricing: "₹5,500/day • 100MP Sensor",
+      badge: "COUTURE PHOTOGRAPHY",
+      coverage: "₹5,00,000 Coverage",
+      description: "100-megapixel medium-format back, 16-bit color, and prime XCD 55mm f/2.5 lens. The gold standard for luxury shoots.",
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuASRUq9hfZ2UUMX7N67qGaoX71sqjk1weUqebERzsIiPzJBvMo_AgWNOOyI5ZSAekP4XHjAuROUvaclHKex7V0jX1PJ5h9--12bGYOQl_dv_MCx8Dqx3rxEor6h32uc1pOKKG80wgEAksAzgOvuDDhzsFPO7cnj1yX-yJwKa8SGVM4iJ57RO91DwcdLhfjSlqpVgyLOzETtzALe2NiBZyZejkXO-T__3hZ96bNeNiHYiumSjMxyH5Jv"
+    },
+    {
+      id: "lux-devialet",
+      title: "Devialet Phantom I 108dB Hi-Fi Pair",
+      pricing: "₹3,200/day • Stereo Link Hub",
+      badge: "ULTRA ACOUSTICS",
+      coverage: "₹2,00,000 Coverage",
+      description: "Pristine 108dB titanium tweeter drivers, zero distortion, zero background hiss. For upscale private galas and penthouses.",
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuD1MwK-dw3zTbHLBvn6ETauh9jFYe-1kxGa8g2svJmnGnrKkU0ZmP3UOA1Ug0oyb6lqWcCXKtNnZZRZCh-tXaOodUur9HHKBvIr4rWsHpmXWKB0RvRBy0bYeyZb_t4zNJXomVxvo7zXpytn651ezQLWEam7_eWNQc_Jj9_JZT5qtEGfHEKfxeRGw1E1Mmb4c4y6QFO6BdIbbF-6DKVuEGDwa652N3rUz54u-5lGOv1KMKqrHc4Tqqdm"
+    },
+    {
+      id: "lux-apple-vision",
+      title: "Apple Vision Pro 1TB Spatial Rig",
+      pricing: "₹3,900/day • Travel Case & Battery Pack",
+      badge: "SPATIAL LUXURY",
+      coverage: "₹3,00,000 Coverage",
+      description: "Ultra-high-resolution 4K micro-OLED displays per eye, dual-loop headbands, and developer USB-C audio strap.",
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDmIylZ3p6wPqlYq5vVs5xQJ9fvp3n15ULoNeFjGCBYg2YiReNljSAPySKXMZn7sst5BZsCqu235R6ts4N8GcQps2JJ3373DLeOH46HHuLcckSibYhvD0m7XwpOwCzOngP9GTMWUMYCi6X2Uw0FjlMkksbRBthbnvWL3StJvBR6LwdSWiyKEXyyIVq9DESS5oXLiyuMg1qFKdA5zq8Q8xtWMJ5qrboXhyCWi4QOxi0zCBbQBH_Hl_JF"
+    }
+  ];
+
+  let currentLuxuryIndex = 0;
+  const totalLuxuryItems = luxuryItemsList.length;
+
+  function renderLuxuryCarousel() {
+    const stage = document.getElementById("luxury-carousel-stage");
+    if (!stage) return;
+    stage.innerHTML = "";
+
+    luxuryItemsList.forEach((item, index) => {
+      let diff = (index - currentLuxuryIndex) % totalLuxuryItems;
+      if (diff < -Math.floor(totalLuxuryItems / 2)) diff += totalLuxuryItems;
+      if (diff > Math.floor(totalLuxuryItems / 2)) diff -= totalLuxuryItems;
+
+      const card = document.createElement("div");
+      card.className = "luxury-card";
+      card.onclick = () => selectLuxuryIndex(index);
+
+      let translateX = diff * 300;
+      let scale = 1 - Math.abs(diff) * 0.20;
+      let opacity = Math.abs(diff) > 2 ? 0 : (1 - Math.abs(diff) * 0.35);
+      let zIndex = 25 - Math.abs(diff) * 5;
+      let pointerEvents = Math.abs(diff) > 2 ? 'none' : 'auto';
+
+      if (window.innerWidth < 640) {
+        translateX = diff * 200;
+        scale = 1 - Math.abs(diff) * 0.28;
+      }
+
+      card.style.transform = `translateX(${translateX}px) scale(${Math.max(scale, 0.5)})`;
+      card.style.opacity = Math.max(opacity, 0);
+      card.style.zIndex = zIndex;
+      card.style.pointerEvents = pointerEvents;
+
+      const isActive = diff === 0;
+
+      card.innerHTML = `
+        <div class="w-72 sm:w-84 md:w-96 rounded-3xl p-4 sm:p-5 transition-all duration-500 ${
+          isActive 
+            ? 'bg-gradient-to-b from-[#141b2d] to-[#0c101c] border-2 border-amber-500/80 shadow-[0_25px_60px_-10px_rgba(245,158,11,0.35)] ring-4 ring-amber-500/15' 
+            : 'bg-[#0f1424]/90 border border-slate-800 hover:border-amber-500/40 shadow-xl'
+        }">
+          <div class="relative w-full h-60 sm:h-72 rounded-2xl overflow-hidden bg-gradient-to-b from-[#172036] to-[#0b0e17] flex items-center justify-center p-4 mb-3 border border-amber-500/20">
+            <img 
+              src="${item.image}" 
+              alt="${item.title}"
+              class="w-full h-full object-contain filter drop-shadow-[0_15px_25px_rgba(0,0,0,0.8)] transition-transform duration-500 ${isActive ? 'scale-105' : 'scale-95 group-hover:scale-100'}"
+            />
+            <div class="absolute top-3 left-3">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                isActive ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-md' : 'bg-slate-900/90 text-amber-300 border border-amber-500/30'
+              }">
+                ${item.badge}
+              </span>
+            </div>
+            ${isActive ? `
+              <div class="absolute bottom-3 right-3 bg-black/80 backdrop-blur-md border border-amber-500/40 text-amber-300 text-[11px] font-bold px-3 py-1 rounded-full shadow-lg flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                <span>Tier 1 Insured</span>
+              </div>
+            ` : ''}
+          </div>
+          <div class="text-center pt-2">
+            <h4 class="text-base sm:text-lg font-bold font-display text-white truncate">${item.title}</h4>
+            <p class="text-xs text-amber-400/90 font-medium mt-1">${item.pricing}</p>
+          </div>
+        </div>
+      `;
+
+      stage.appendChild(card);
+    });
+
+    const activeItem = luxuryItemsList[currentLuxuryIndex];
+    const nameEl = document.getElementById("active-lux-name");
+    const pricingEl = document.getElementById("active-lux-pricing");
+    const badgeEl = document.getElementById("active-lux-badge");
+    const coverageEl = document.getElementById("active-lux-coverage");
+
+    if (nameEl) nameEl.textContent = activeItem.title;
+    if (pricingEl) pricingEl.textContent = activeItem.pricing;
+    if (badgeEl) badgeEl.textContent = activeItem.badge;
+    if (coverageEl) coverageEl.textContent = activeItem.coverage;
+
+    renderLuxuryDots();
+  }
+
+  function renderLuxuryDots() {
+    const dotsContainer = document.getElementById("luxury-dots");
+    if (!dotsContainer) return;
+    dotsContainer.innerHTML = "";
+
+    luxuryItemsList.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.className = `h-2 rounded-full transition-all duration-300 ${
+        idx === currentLuxuryIndex ? "w-8 bg-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.6)]" : "w-2 bg-slate-700 hover:bg-slate-600"
+      }`;
+      dot.onclick = () => selectLuxuryIndex(idx);
+      dot.setAttribute("aria-label", `Go to luxury item ${idx + 1}`);
+      dotsContainer.appendChild(dot);
+    });
+  }
+
+  function nextLuxuryItem() {
+    currentLuxuryIndex = (currentLuxuryIndex + 1) % totalLuxuryItems;
+    renderLuxuryCarousel();
+  }
+
+  function prevLuxuryItem() {
+    currentLuxuryIndex = (currentLuxuryIndex - 1 + totalLuxuryItems) % totalLuxuryItems;
+    renderLuxuryCarousel();
+  }
+
+  function selectLuxuryIndex(idx) {
+    currentLuxuryIndex = idx;
+    renderLuxuryCarousel();
+  }
+
+  function reserveCurrentLuxury() {
+    const activeItem = luxuryItemsList[currentLuxuryIndex];
+    showToast(`VIP Concierge requested for ${activeItem.title}! Doorstep handover arranged.`);
   }
 
   window.addEventListener("keydown", (e) => {
@@ -1264,7 +1507,6 @@
     return true;
   }
 
-  // Removes the logged-in user's own listings from the cart (older carts may contain them)
   function removeOwnItemsFromCart() {
     const user = getLoggedInUser();
     if (!user) return;
@@ -1312,7 +1554,6 @@
     document.getElementById("rent-modal-card").classList.add("scale-95");
   }
 
-  // "Confirm" adds the item to the cart and opens it, where the payment flow starts
   function confirmRental() {
     if (!currentRentalItem) return;
     closeRentModal();
@@ -1329,6 +1570,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     renderCultureCarousel();
+    renderLuxuryCarousel();
     const initialSearch = new URLSearchParams(window.location.search).get("search") || "";
     if (initialSearch) document.getElementById("searchInput").value = initialSearch;
     loadProducts(initialSearch);
@@ -1344,10 +1586,21 @@
         autoLoop = setInterval(nextCategory, 4500);
       });
     }
+
+    const luxStage = document.getElementById("luxury-collection");
+    let autoLuxLoop = setInterval(nextLuxuryItem, 5000);
+    if (luxStage) {
+      luxStage.addEventListener("mouseenter", () => clearInterval(autoLuxLoop));
+      luxStage.addEventListener("mouseleave", () => {
+        clearInterval(autoLuxLoop);
+        autoLuxLoop = setInterval(nextLuxuryItem, 5000);
+      });
+    }
   });
 
   window.addEventListener("resize", () => {
     renderCultureCarousel();
+    renderLuxuryCarousel();
   });
 
   function toggleProfileMenu(event) {
@@ -1435,11 +1688,9 @@
           profileButton.title = isLoggedIn ? userName : "Guest Account";
       }
 
-      
       if (navbarUsername) {
           navbarUsername.textContent = isLoggedIn ? userName : "Guest";
       }
-
   }
 
   function handleProfileAuth() {
@@ -1469,24 +1720,10 @@
 
   document.addEventListener("DOMContentLoaded", updateProfileMenu);
 </script>
-
-
 <!-- Floating AI Assistant Button -->
-<button
-  id="aiAssistantBtn"
-  type="button"
-  aria-label="Open LendLocal AI Assistant"
-  title="LendLocal AI"
-  class="fixed bottom-14 right-10 z-[100] w-16 h-16 rounded-full
-         bg-gradient-to-br from-slate-900 via-indigo-900 to-violet-800
-         hover:from-slate-800 hover:to-violet-700
-         text-white shadow-lg shadow-indigo-900/25
-         flex items-center justify-center
-         transition-all duration-300 hover:scale-105"
->
-  <span class="material-symbols-outlined text-[32px]">
+<button aria-label="Open LendLocal AI Assistant" class="fixed bottom-14 right-10 z-[100] w-16 h-16 rounded-full bg-gradient-to-br from-slate-900 via-indigo-900 to-violet-800 hover:from-slate-800 hover:to-violet-700 text-white shadow-lg shadow-indigo-900/25 flex items-center justify-center transition-all duration-300 hover:scale-105" id="aiAssistantBtn" title="LendLocal AI" type="button">
+<span class="material-symbols-outlined text-[32px]">
     auto_awesome
   </span>
 </button>
-
 </body></html>
