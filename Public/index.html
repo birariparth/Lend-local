@@ -36,6 +36,7 @@
       }
     };
   </script>
+  <script src="js/stars.js"></script>
 <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
@@ -221,8 +222,8 @@
 <span class="material-symbols-outlined text-[16px] text-amber-400">add_circle</span>
 <span>List item</span>
 </a>
-<a class="hidden sm:inline-block text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="help.html">
-        Help
+<a class="hidden sm:inline-block text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="about.html">
+        About Us
       </a>
 <button class="relative flex items-center justify-center w-10 h-10 rounded-full bg-[#F5F7FD] hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 border border-slate-200 transition-colors" onclick="openCart()">
 <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
@@ -248,6 +249,10 @@
 <span class="material-symbols-outlined text-[18px]">person</span>
               My Profile
             </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="my_rentals.html">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+              My Rentals
+            </a>
 <a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="my_listings.html">
 <span class="material-symbols-outlined text-[18px]">inventory_2</span>
               My Listings
@@ -255,6 +260,14 @@
 <a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="cart.html">
 <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
               My Cart
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="help.html">
+<span class="material-symbols-outlined text-[18px]">help</span>
+              Help
+            </a>
+<a class="sm:hidden flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="about.html">
+<span class="material-symbols-outlined text-[18px]">info</span>
+              About Us
             </a>
 </div>
 <div class="p-2 border-t border-slate-100">
@@ -565,14 +578,18 @@
             All Items
           </button>
 <button class="pill-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition-colors" onclick="applyPillFilter(this, 'rated')">
-            ⭐ Top Rated
-          </button>
-<button class="pill-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition-colors" onclick="applyPillFilter(this, 'walking')">
-            📍 Under 2 km
+            Top Rated
           </button>
 <button class="pill-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition-colors" onclick="applyPillFilter(this, 'budget')">
-            💰 Under ₹300
+            Under ₹300
           </button>
+<select aria-label="Sort items" class="shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" onchange="changeSort(this.value)">
+<option value="default">Sort: Recommended</option>
+<option value="rating">Top rated first</option>
+<option value="price_asc">Price: low to high</option>
+<option value="price_desc">Price: high to low</option>
+<option value="newest">Newest first</option>
+</select>
 </div>
 </div>
 <!-- Product Grid: 8 Polished Neo-Tech Cards -->
@@ -963,160 +980,33 @@
     if (e.key === "ArrowRight") nextCategory();
   });
 
-  const sampleItems = [
-    {
-      id: 1,
-      name: "Canon EOS 1500D DSLR Camera with 18-55mm Kit Lens",
-      category: "cameras",
-      price: 500,
-      owner: "Rahul P. (Kothrud)",
-      rating: 4.9,
-      distance: 1.2,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBOGgGXCbUBXU5xYOBigA8x7P-GWmtkPORs7cfjQvRIZixMXEAlzDr_PJCrPQA2AkfJGJZDWPwxupogxoFDMdWCx9QHAZx3-EshkbUgb3bnrb-QrYH0tc3oozKCaR6kjX7fgmuwLsAnmv5EmG0EBtGofCXmdZIvbs8UZudHcqfR4p6MuHaL6MQJBwVEJwwDjNLZHu40tADoQ4sabZVkzffm5Hv0efqyFMQ0-VVHVH2zwXiIY0MXJbUw"
-    },
-    {
-      id: 2,
-      name: "Sony PlayStation 5 Console with 2 Wireless DualSense Controllers",
-      category: "gaming",
-      price: 750,
-      owner: "Aditya S. (Baner)",
-      rating: 5.0,
-      distance: 2.1,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDflJA_Qghvcj7_e3KANSq2vR4cQ-QOkUDPhUbXPJ7TU9nyuPBA7dhm-rmlM5dFD7orBjkvhprix-iMSA4gKj5CLBdtBPRUGfooeJyntL6irB9cQmpJgwFkNQuwahrx-9zn1kZ57c2drMxIZj71UUjfXkdsb2iKJNMyjit1HfJeq3ulTPdBu827UoeTBwTY-QDGn2NytyWT82LPxGwyzDOctCcZSNz4lesohginSUT8UxCaAAbwowh6"
-    },
-    {
-      id: 3,
-      name: "Bosch GSB 550 Professional Impact Drill Kit & Tool Set",
-      category: "tools",
-      price: 220,
-      owner: "Vikram D. (Aundh)",
-      rating: 4.8,
-      distance: 0.9,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBtlZeDIXcue5dztaFPpTFxI4Dw2Ff82HUSDdj4Q5pKfG3QIJyyRQJkElZNqgqmILWwgVa7SGwcEz8F1A5e-3FwVce16g49nmU0_Q8KtwVKTAkG-thV2lLXYuJrPckX37569RihuWkoso14Ew9Su4x6-nJRxsF2PIi273yCCT-R-d7oPc9K9OkmwLKgmhrLi8bOU9c648-_cDMLaZpGhsabLDY2yIicWhVcAxgRPbNBsNzosyJ6WEfl"
-    },
-    {
-      id: 4,
-      name: "Quechua 4-Person Waterproof Camping Dome Tent + Mat",
-      category: "camping",
-      price: 350,
-      owner: "Neha K. (Viman Nagar)",
-      rating: 4.9,
-      distance: 3.4,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCuzd4pB0Qy45XTqKlXwEbfz4tKA1-WGZiBOK4joLHvo3lDbuAlDmZoGnIIVfDpynz98_Tl85krGxCkCNl6tAA2-PI6LCsAbX4yWoOK3ONkZSKpSOe5DkpYn0b_rsxvi0D7AEpoQNfRCH3_mXcsJtmPayln-5hA03_vi2caCv5-NHG3fGdUyEqOh_TebHoXlOjejJHwPlpVfwr28ju2hfn2Ya4KtJ-Ze0RFGq1H76KiRPTt4ZxNrsiP"
-    },
-    {
-      id: 5,
-      name: "JBL PartyBox 110 High-Power Bluetooth Party Speaker with Lights",
-      category: "audio",
-      price: 600,
-      owner: "Kunal M. (Koregaon Park)",
-      rating: 4.9,
-      distance: 4.0,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuD1MwK-dw3zTbHLBvn6ETauh9jFYe-1kxGa8g2svJmnGnrKkU0ZmP3UOA1Ug0oyb6lqWcCXKtNnZZRZCh-tXaOodUur9HHKBvIr4rWsHpmXWKB0RvRBy0bYeyZb_t4zNJXomVxvo7zXpytn651ezQLWEam7_eWNQc_Jj9_JZT5qtEGfHEKfxeRGw1E1Mmb4c4y6QFO6BdIbbF-6DKVuEGDwa652N3rUz54u-5lGOv1KMKqrHc4Tqqdm"
-    },
-    {
-      id: 6,
-      name: "Yamaha F280 Acoustic Guitar with Padded Gig Bag & Tuner",
-      category: "musical",
-      price: 250,
-      owner: "Tanvi S. (Kothrud)",
-      rating: 4.7,
-      distance: 1.5,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDmIylZ3p6wPqlYq5vVs5xQJ9fvp3n15ULoNeFjGCBYg2YiReNljSAPySKXMZn7sst5BZsCqu235R6ts4N8GcQps2JJ3373DLeOH46HHuLcckSibYhvD0m7XwpOwCzOngP9GTMWUMYCi6X2Uw0FjlMkksbRBthbnvWL3StJvBR6LwdSWiyKEXyyIVq9DESS5oXLiyuMg1qFKdA5zq8Q8xtWMJ5qrboXhyCWi4QOxi0zCBbQBH_Hl_JF"
-    },
-    {
-      id: 7,
-      name: "GoPro HERO11 Black Action Camera + Dual Battery & Chest Mount",
-      category: "cameras",
-      price: 450,
-      owner: "Amit J. (Baner)",
-      rating: 5.0,
-      distance: 2.3,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBOGgGXCbUBXU5xYOBigA8x7P-GWmtkPORs7cfjQvRIZixMXEAlzDr_PJCrPQA2AkfJGJZDWPwxupogxoFDMdWCx9QHAZx3-EshkbUgb3bnrb-QrYH0tc3oozKCaR6kjX7fgmuwLsAnmv5EmG0EBtGofCXmdZIvbs8UZudHcqfR4p6MuHaL6MQJBwVEJwwDjNLZHu40tADoQ4sabZVkzffm5Hv0efqyFMQ0-VVHVH2zwXiIY0MXJbUw"
-    },
-    {
-      id: 8,
-      name: "Karcher K2 Universal High Pressure Car & Patio Washer",
-      category: "tools",
-      price: 280,
-      owner: "Sunil R. (Wakad)",
-      rating: 4.8,
-      distance: 3.8,
-      status: "Available Today",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBtlZeDIXcue5dztaFPpTFxI4Dw2Ff82HUSDdj4Q5pKfG3QIJyyRQJkElZNqgqmILWwgVa7SGwcEz8F1A5e-3FwVce16g49nmU0_Q8KtwVKTAkG-thV2lLXYuJrPckX37569RihuWkoso14Ew9Su4x6-nJRxsF2PIi273yCCT-R-d7oPc9K9OkmwLKgmhrLi8bOU9c648-_cDMLaZpGhsabLDY2yIicWhVcAxgRPbNBsNzosyJ6WEfl"
-    }
-  ];
+  // ---------- Helpers and state ----------
+  let allProducts = [];
+  let currentRentalItem = null;
+  let selectedCategory = "all";
+  let selectedPill = "all";
+  let selectedSort = "default";
 
-  let allProducts = sampleItems;
-
-  function normalizeApiItem(item, index) {
-    return {
-      id: item.id ?? item.item_id ?? item.listing_id ?? (index + 1),
-      name: item.name ?? item.title ?? item.item_name ?? "Untitled item",
-      category: String(item.category ?? item.category_name ?? "other").toLowerCase(),
-      price: Number(item.price ?? item.daily_price ?? item.rent_per_day ?? item.price_per_day ?? 0),
-      owner: item.owner ?? item.owner_name ?? item.lender_name ?? "Local lender",
-      rating: Number(item.rating ?? item.average_rating ?? 4.5),
-      distance: Number(item.distance ?? item.distance_km ?? 0),
-      status: item.status ?? "Available",
-      image: item.image ?? item.image_url ?? item.imageUrl ?? item.photo_url ?? ""
-    };
+  function safeText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
   }
 
-  async function loadProducts(search = "") {
+  function getLoggedInUser() {
     try {
-      const url = `/items${search ? `?search=${encodeURIComponent(search)}` : ""}`;
-      const response = await fetch(url, {
-        method: "GET",
-        headers: { "Accept": "application/json" }
-      });
-
-      if (!response.ok) {
-        throw new Error(`Listings API returned ${response.status}`);
-      }
-
-      const result = await response.json();
-      const rows = Array.isArray(result)
-        ? result
-        : (result.items ?? result.data ?? result.listings ?? []);
-
-      if (!Array.isArray(rows)) {
-        throw new Error("Unexpected listings API response");
-      }
-
-      allProducts = rows.map(normalizeApiItem);
-      renderProducts(allProducts);
-    } catch (error) {
-      console.warn("Could not load listings from API; using sample listings.", error);
-      allProducts = sampleItems;
-      const query = search.trim().toLowerCase();
-      const fallbackItems = query
-        ? sampleItems.filter(item =>
-            item.name.toLowerCase().includes(query) ||
-            item.category.toLowerCase().includes(query)
-          )
-        : sampleItems;
-      renderProducts(fallbackItems);
+      const stored = localStorage.getItem("loggedInUser");
+      const parsed = stored && stored !== "undefined" ? JSON.parse(stored) : null;
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (e) {
+      return null;
     }
   }
-  navigator.geolocation.getCurrentPosition(
-  async (pos) => {
-    await fetch('/api/users/' + user.id + '/location', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude })
-    });
-    loadNearbyItems();
-  },
-  () => alert('Location denied. Enter your area manually.')  // fallback
-);
+
+  function isOwnItem(item) {
+    const user = getLoggedInUser();
+    return Boolean(user) && item.owner_id !== null && Number(item.owner_id) === Number(user.id);
+  }
 
   function showToast(msg) {
     const toast = document.getElementById("action-toast");
@@ -1132,28 +1022,100 @@
     }, 2600);
   }
 
-  function filterByCategory(cat) {
-    let filtered = allProducts;
-    if (cat !== 'all') {
-      filtered = allProducts.filter(item => item.category === cat);
+  const STATUS_UI = {
+    active:  { text: "Available", cls: "bg-emerald-500/90 text-white" },
+    rented:  { text: "Rented",    cls: "bg-rose-600/90 text-white" },
+    pending: { text: "Reserved",  cls: "bg-amber-400/95 text-slate-950" }
+  };
+
+  // ---------- Listings ----------
+  function normalizeApiItem(item) {
+    const num = v => (v === null || v === undefined ? null : Number(v));
+    return {
+      id: item.id,
+      name: item.name ?? "Untitled item",
+      category: String(item.category ?? "other").toLowerCase(),
+      price: Number(item.price ?? 0),
+      owner: item.owner ?? "Local lender",
+      owner_id: item.owner_id ?? null,
+      status: String(item.status ?? "active").toLowerCase(),
+      image: item.image ?? "",
+      rating: num(item.rating),
+      rating_count: Number(item.rating_count ?? 0),
+      lender_behaviour: num(item.lender_behaviour)
+    };
+  }
+
+  async function loadProducts(search = "") {
+    try {
+      const url = "/items" + (search ? "?search=" + encodeURIComponent(search) : "");
+      const response = await fetch(url, { headers: { "Accept": "application/json" } });
+      if (!response.ok) throw new Error("Listings API returned " + response.status);
+
+      const rows = await response.json();
+      if (!Array.isArray(rows)) throw new Error("Unexpected listings response");
+
+      allProducts = rows.map(normalizeApiItem);
+      removeOwnItemsFromCart();
+      applyFilters();
+    } catch (error) {
+      console.error(error);
+      allProducts = [];
+      document.getElementById("listings-grid").innerHTML =
+        '<p class="col-span-full text-center text-red-600 py-10">Could not load items. Check that the server is running.</p>';
     }
-    renderProducts(filtered);
-    showToast(`Showing ${cat === 'all' ? 'all' : cat} gear in Pune`);
+  }
+
+  // An item with one 5-star rating should not beat an item with many 4.9 ratings,
+  // so every item starts with 3 imaginary 4.0 ratings.
+  function ratingScore(item) {
+    if (!item.rating_count) return -1;
+    return (item.rating * item.rating_count + 4 * 3) / (item.rating_count + 3);
+  }
+
+  function applyFilters() {
+    let list = allProducts.filter(item => selectedCategory === "all" || item.category === selectedCategory);
+
+    if (selectedPill === "budget") list = list.filter(i => i.price <= 300);
+    if (selectedPill === "rated") list = list.filter(i => i.rating_count > 0 && i.rating >= 4);
+
+    // Available items first
+    list.sort((a, b) => (b.status === "active") - (a.status === "active"));
+
+    if (selectedSort === "rating" || selectedPill === "rated") {
+      list.sort((a, b) => ratingScore(b) - ratingScore(a));
+    }
+    if (selectedSort === "price_asc") list.sort((a, b) => a.price - b.price);
+    if (selectedSort === "price_desc") list.sort((a, b) => b.price - a.price);
+    if (selectedSort === "newest") list.sort((a, b) => b.id - a.id);
+
+    renderProducts(list);
+  }
+
+  function filterByCategory(cat) {
+    selectedCategory = cat;
+    applyFilters();
+    showToast("Showing " + (cat === "all" ? "all" : cat) + " gear in Pune");
   }
 
   function applyPillFilter(btn, filterType) {
+    selectedPill = filterType;
     document.querySelectorAll(".pill-btn").forEach(b => {
       b.classList.remove("bg-[#090D16]", "text-white", "ring-1", "ring-indigo-500/30");
       b.classList.add("bg-slate-100", "text-slate-700");
     });
     btn.classList.add("bg-[#090D16]", "text-white", "ring-1", "ring-indigo-500/30");
     btn.classList.remove("bg-slate-100", "text-slate-700");
+    applyFilters();
+  }
 
-    let list = [...allProducts];
-    if (filterType === 'rated') list = list.filter(i => i.rating >= 4.9);
-    if (filterType === 'walking') list = list.filter(i => i.distance <= 2.0);
-    if (filterType === 'budget') list = list.filter(i => i.price <= 300);
-    renderProducts(list);
+  function changeSort(value) {
+    selectedSort = value;
+    applyFilters();
+  }
+
+  function starsHTML(item) {
+    return window.LLStars ? LLStars.readOnly(item.rating, item.rating_count) : "";
   }
 
   function renderProducts(items) {
@@ -1167,49 +1129,103 @@
     }
 
     items.forEach(item => {
+      const available = item.status === "active";
+      const own = isOwnItem(item);
+      const canRent = available && !own;
+      const ui = STATUS_UI[item.status] || { text: safeText(item.status), cls: "bg-slate-700/90 text-white" };
+      const mainLabel = own ? "Your listing" : (available ? "Rent Now" : ui.text);
+      const behaviour = item.lender_behaviour !== null
+        ? " &middot; Behaviour " + item.lender_behaviour.toFixed(1)
+        : "";
+
       const card = document.createElement("div");
       card.className = "product-card group bg-white rounded-3xl p-4 border border-slate-200/80 hover:border-indigo-400 hover:shadow-[0_15px_35px_rgba(99,102,241,0.12)] transition-all duration-300 flex flex-col justify-between";
       card.innerHTML = `
         <div>
           <div class="relative w-full h-48 rounded-2xl overflow-hidden bg-[#F8F9FF] mb-3.5 border border-indigo-50">
-            <img alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${item.image}">
+            <img alt="${safeText(item.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${available ? "" : "opacity-60"}" src="${safeText(item.image)}" onerror="this.onerror=null;this.src='https://placehold.co/600x430?text=Item'">
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider backdrop-blur-md ${ui.cls}">${ui.text}</span>
             <button class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white text-slate-600 hover:text-red-500 flex items-center justify-center transition-colors shadow-sm" onclick="showToast('Saved to wishlist!')" type="button">
               <span class="material-symbols-outlined text-[16px]">favorite</span>
             </button>
-            <div class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#090D16]/80 backdrop-blur-md text-white text-[10px] font-bold border border-white/10">
-              📍 ${item.distance} km away
-            </div>
           </div>
           <div class="flex items-center justify-between text-xs mb-1.5">
-            <span class="text-indigo-600 font-bold uppercase tracking-wider text-[10px]">${item.category}</span>
-            <span class="text-amber-500 font-bold text-[11px] flex items-center gap-0.5">
-              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
-              ${item.rating}
-            </span>
+            <span class="text-indigo-600 font-bold uppercase tracking-wider text-[10px]">${safeText(item.category)}</span>
+            ${own ? '<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold">Your listing</span>' : ""}
           </div>
-          <h3 class="text-sm font-bold font-display text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-2 mb-1">${item.name}</h3>
-          <p class="text-xs text-slate-400 mb-3">Owner: ${item.owner}</p>
+          <h3 class="text-sm font-bold font-display text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-2 mb-1">${safeText(item.name)}</h3>
+          <div class="mb-1">${starsHTML(item)}</div>
+          <p class="text-xs text-slate-400 mb-3">Owner: ${safeText(item.owner)}${behaviour}</p>
         </div>
         <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-          <div><span class="text-lg font-bold font-display text-slate-900">₹${item.price}</span><span class="text-[11px] text-slate-400 font-medium"> / day</span></div>
+          <div><span class="text-lg font-bold font-display text-slate-900">₹${Number(item.price)}</span><span class="text-[11px] text-slate-400 font-medium"> / day</span></div>
           <div class="flex items-center gap-1.5">
-            <button class="w-8 h-8 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 flex items-center justify-center transition-colors" onclick="addToCart(this, ${item.id})" title="Add to Cart" type="button">
+            <button class="w-8 h-8 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed" onclick="addToCart(this, ${Number(item.id)})" title="${own ? "This is your own listing" : "Add to Cart"}" type="button" ${canRent ? "" : "disabled"}>
               <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
             </button>
-            <button class="px-3.5 py-1.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white text-xs font-bold transition-all shadow-sm ring-1 ring-white/10" onclick="openRentModal(${item.id})" type="button">Rent Now</button>
+            <button class="px-3.5 py-1.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white text-xs font-bold transition-all shadow-sm ring-1 ring-white/10 disabled:opacity-40 disabled:cursor-not-allowed" onclick="openRentModal(${Number(item.id)})" type="button" ${canRent ? "" : "disabled"}>${mainLabel}</button>
           </div>
         </div>`;
       container.appendChild(card);
     });
   }
 
+  // ---------- Cart ----------
   function addToCart(btn, itemId) {
+    const user = getLoggedInUser();
+    if (!user) {
+      alert("Please log in to add items to your cart.");
+      window.location.href = "login.html";
+      return false;
+    }
+
+    const item = allProducts.find(i => Number(i.id) === Number(itemId));
+    if (!item) return false;
+
+    if (isOwnItem(item)) {
+      showToast("You can't add your own listing to the cart.");
+      return false;
+    }
+    if (item.status !== "active") {
+      showToast(item.name + " is not available right now.");
+      return false;
+    }
+
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
-    const item = allProducts.find(i => i.id === itemId) || sampleItems[0];
-    cart.push(item);
+    if (cart.some(c => Number(c.id) === Number(item.id))) {
+      showToast("Already in your cart.");
+      return false;
+    }
+
+    cart.push({
+      id: item.id,
+      name: item.name,
+      owner: item.owner,
+      owner_id: item.owner_id,
+      price: item.price,
+      image_url: item.image,
+      category: item.category
+    });
     localStorage.setItem("cart", JSON.stringify(cart));
     updateCartCount();
-    showToast(`"${item.name}" added to your cart!`);
+    showToast('"' + item.name + '" added to your cart!');
+    return true;
+  }
+
+  // Removes the logged-in user's own listings from the cart (older carts may contain them)
+  function removeOwnItemsFromCart() {
+    const user = getLoggedInUser();
+    if (!user) return;
+
+    const ownIds = allProducts.filter(isOwnItem).map(i => Number(i.id));
+    if (!ownIds.length) return;
+
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cleaned = cart.filter(c => !ownIds.includes(Number(c.id)));
+    if (cleaned.length !== cart.length) {
+      localStorage.setItem("cart", JSON.stringify(cleaned));
+      updateCartCount();
+    }
   }
 
   function updateCartCount() {
@@ -1222,26 +1238,48 @@
     window.location.href = "cart.html";
   }
 
+  // ---------- Rent modal ----------
   function openRentModal(itemId) {
-    const modal = document.getElementById("rent-modal");
-    const item = allProducts.find(i => i.id === itemId) || sampleItems[0];
+    const item = allProducts.find(i => Number(i.id) === Number(itemId));
+    if (!item) return;
+    currentRentalItem = item;
     document.getElementById("modal-title").textContent = item.name;
-    document.getElementById("modal-price").textContent = `₹${item.price}`;
+    document.getElementById("modal-price").textContent = "₹" + item.price;
+    document.getElementById("modal-owner").textContent = "Owner: " + item.owner;
     document.getElementById("modal-img").src = item.image;
+    const modal = document.getElementById("rent-modal");
     modal.classList.remove("opacity-0", "pointer-events-none");
     modal.classList.add("opacity-100");
+    document.getElementById("rent-modal-card").classList.remove("scale-95");
   }
 
   function closeRentModal() {
     const modal = document.getElementById("rent-modal");
     modal.classList.add("opacity-0", "pointer-events-none");
     modal.classList.remove("opacity-100");
+    document.getElementById("rent-modal-card").classList.add("scale-95");
   }
 
+  // "Confirm" adds the item to the cart and opens it, where the payment flow starts
   function confirmRental() {
+    if (!currentRentalItem) return;
     closeRentModal();
-    showToast("Neighborhood reservation verified! OTP sent to your phone.");
+    if (addToCart(null, currentRentalItem.id)) {
+      window.location.href = "cart.html";
+    }
   }
+  
+  navigator.geolocation.getCurrentPosition(
+  async (pos) => {
+    await fetch('/api/users/' + user.id + '/location', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude })
+    });
+    loadNearbyItems();
+  },
+  () => alert('Location denied. Enter your area manually.')  // fallback
+  );
 
   function searchItems() {
     const query = document.getElementById("searchInput").value.trim();
