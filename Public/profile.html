@@ -107,7 +107,7 @@
 <span class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#090D16] to-[#1E293B] text-white flex items-center justify-center shadow-sm ring-2 ring-indigo-500/20">
 <span class="material-symbols-outlined text-[20px]">person</span>
 </span>
-<span class="text-xs font-bold text-slate-800 max-w-[80px] truncate" id="navbarUsername">User</span>
+<span class="block min-w-0 max-w-[80px] truncate text-xs font-bold text-slate-800" id="navbarUsername">User</span>
 <span class="material-symbols-outlined text-[16px] text-slate-400">expand_more</span>
 </button>
 <div class="hidden absolute right-0 top-full mt-3 w-64 bg-white rounded-2xl border border-indigo-100 shadow-[0_20px_40px_rgba(9,13,22,0.15)] z-50 overflow-hidden" id="profileDropdown">
@@ -516,7 +516,7 @@
             // Navbar User & Dropdown Elements
             const navbarUsernameEl = document.getElementById("navbarUsername");
             if (navbarUsernameEl) {
-                navbarUsernameEl.textContent = displayName.split(" ")[0] || displayName;
+                navbarUsernameEl.textContent = displayName;
             }
 
             const profileDropdownNameEl = document.getElementById("profileDropdownName");
