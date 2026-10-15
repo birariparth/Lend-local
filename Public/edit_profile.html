@@ -410,9 +410,8 @@
       }
 
       const updatedUser = {
-        id: user ? user.id : 1,
+        ...(user || {}),
         name: name,
-        email: user ? user.email : "",
         phone: phone
       };
 

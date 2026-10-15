@@ -1,376 +1,264 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Create Account - LendLocal</title>
-
-    <style>
-
-        html {
-            scrollbar-gutter: stable;
-            scrollbar-width: none;
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create account - LendLocal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["'Plus Jakarta Sans'", "sans-serif"],
+            display: ["'Space Grotesk'", "sans-serif"]
+          }
         }
+      }
+    };
+</script>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
+    ::-webkit-scrollbar { display: none; }
 
-        html::-webkit-scrollbar {
-            display: none;
-        }
+    .neo-grid-bg {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.10) 0%, transparent 60%),
+        linear-gradient(to right, rgba(226, 232, 255, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 255, 0.55) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
 
-        body {
-            overflow-x: hidden;
-        }
+    .ll-field {
+      width: 100%;
+      background: #F5F7FD;
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14px;
+      color: #1e293b;
+      transition: all .2s ease;
+    }
+    .ll-field.has-icon { padding-left: 46px; }
+    .ll-field::placeholder { color: #94a3b8; }
+    .ll-field:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+    .ll-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 9999px;
+      background: #090D16;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 25px rgba(9, 13, 22, 0.25);
+      border: 0;
+      cursor: pointer;
+      transition: all .25s ease;
+    }
+    .ll-btn:hover { background: #4f46e5; box-shadow: 0 12px 28px rgba(99, 102, 241, 0.4); transform: translateY(-1px); }
+    .ll-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 
-        body{
-            background:#F3F4F6;
-            color:#111827;
-        }
+    /* Customer / Lender choice cards */
+    .role-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .role-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .role-option:hover { border-color: #a5b4fc; }
+    .role-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .role-option .role-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: #F5F7FD; color: #64748b; flex-shrink: 0;
+      transition: all .2s ease;
+    }
+    .role-option:has(input:checked) {
+      border-color: #4f46e5;
+      background: #eef2ff;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+    .role-option:has(input:checked) .role-icon { background: #090D16; color: #fbbf24; }
+    .role-option:has(input:focus-visible) { outline: 2px solid #4f46e5; outline-offset: 2px; }
 
-        nav{
-            background:#FFFFFF;
-            height:80px;
-            padding:0 30px;
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            border-bottom:1px solid #E5E7EB;
-            box-shadow:0 2px 10px rgba(0,0,0,.05);
-        }
+    #message { min-height: 20px; margin-top: 16px; text-align: center; font-size: 13px; font-weight: 600; }
+    #message.error { color: #dc2626; }
+    #message.success { color: #059669; }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            flex-shrink: 0;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 70px;
-            width: auto;
-            display: block;
-            object-fit: contain;
-        }
-
-        .home-link{
-            display:inline-flex;
-            align-items:center;
-            text-decoration:none;
-            color:#111827;
-            font-size:15px;
-            font-weight:500;
-            padding:10px 16px;
-            border-radius:8px;
-            transition:background-color .2s ease,
-                    color .2s ease,
-                    transform .2s ease;
-        }
-
-        .home-link:hover {
-            background:#EFF6FF;
-            color:#2563EB;
-            transform: translateY(-1px);
-        }
-
-        .register-container {
-            min-height: calc(100vh - 83px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 40px 30px;
-        }
-
-        .register-card{
-            width:100%;
-            max-width:450px;
-            background:#FFFFFF;
-            padding:40px;
-            border:1px solid #E5E7EB;
-            border-radius:18px;
-            box-shadow:0 10px 30px rgba(0,0,0,.08);
-        }
-
-        .register-card h1 {
-            text-align: center;
-            margin-bottom: 10px;
-            color:#111827;
-        }
-
-        .subtitle {
-            text-align: center;
-            color:#6B7280;
-            margin-bottom: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: bold;
-        }
-
-        .form-group input{
-            width:100%;
-            padding:14px;
-            border:1px solid #D1D5DB;
-            border-radius:10px;
-            font-size:15px;
-            transition:.2s;
-        }
-
-        .form-group input:focus{
-            outline:none;
-            border-color:#2563EB;
-            box-shadow:0 0 0 3px rgba(37,99,235,.15);
-        }
-
-        .register-btn{
-            width:100%;
-            padding:14px;
-            border:none;
-            border-radius:10px;
-            background:#2563EB;
-            color:white;
-            font-size:16px;
-            font-weight:600;
-            cursor:pointer;
-            transition:.2s;
-        }
-
-        .register-btn:hover {
-            background:#1D4ED8;
-        }
-
-        #message {
-            margin-top: 15px;
-            text-align: center;
-            font-size: 14px;
-        }
-
-        .login-link {
-            text-align: center;
-            margin-top: 25px;
-        }
-
-        .login-link a {
-            text-decoration: none;
-            color:#2563EB;
-            font-weight:600;
-        }
-
-        .login-link a:hover {
-            text-decoration: underline;
-        }
-
-        .role-toggle { 
-            display:flex; 
-            gap:12px; 
-            margin-bottom:20px; 
-        }
-        .role-option { 
-            flex:1; 
-            border:1px solid #ccc; 
-            border-radius:10px; 
-            padding:12px; 
-            cursor:pointer; 
-            text-align:center; 
-        }
-        .role-option input { 
-            display:none; 
-        }
-        .role-option small { 
-            color:#777;    
-            font-weight:normal; 
-        }
-        .role-option:has(input:checked) { 
-            border-color:#2E7D32; 
-            background:#E8F5E9; 
-        }
-
-        @media (max-width: 600px) {
-
-            nav {
-                padding: 5px 4%;
-            }
-
-            .logo img {
-                height: 50px;
-            }
-
-            .register-container {
-                padding: 25px 20px;
-            }
-
-            .register-card {
-                padding: 30px 25px;
-            }
-        }
-
-    </style>
-
+    @media (max-width: 480px) {
+      .role-toggle { grid-template-columns: 1fr; }
+    }
+</style>
 </head>
+<body class="bg-[#F8F9FF] text-slate-900 antialiased selection:bg-indigo-500 selection:text-white">
 
-<body>
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
+  <div class="w-full px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <a class="flex items-center" href="index.html">
+      <img alt="LendLocal" class="h-14 w-auto max-w-[180px] object-contain" src="images/logo.jpeg"/>
+    </a>
+    <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white font-bold text-xs transition-all shadow-md ring-1 ring-white/10 hover:-translate-y-0.5" aria-label="Return to Home">
+        <span class="material-symbols-outlined text-[18px]">home</span>
+        <span>Home</span>
+    </a>
+  </div>
+</header>
 
-    <nav>
+<main class="neo-grid-bg min-h-[calc(100vh-5rem)] flex items-center justify-center px-4 py-12">
+  <div class="w-full max-w-lg">
 
-        <a href="index.html" class="logo">
-            <img src="images/logo.jpeg" alt="LendLocal Logo">
-        </a>
+    <div class="flex justify-center mb-5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-indigo-200/90 shadow-[0_4px_14px_rgba(99,102,241,0.12)] text-xs font-bold text-indigo-900 backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+        <span>Join your neighbourhood rental network</span>
+      </div>
+    </div>
 
-        <a href="index.html" class="home-link">
-            Home
-        </a>
+    <div class="bg-white rounded-3xl border border-indigo-100 shadow-[0_20px_50px_rgba(9,13,22,0.12)] p-7 sm:p-9">
 
-    </nav>
+      <h1 class="text-3xl font-bold font-display text-slate-900 tracking-tight text-center">Create your account</h1>
+      <p class="text-sm text-slate-500 text-center mt-2 mb-7">Rent gear nearby, or list what you own and earn from it.</p>
 
-    <div class="register-container">
+      <form id="registerForm" class="space-y-4">
 
-        <div class="register-card">
+        <div>
+          <span class="block text-xs font-bold text-slate-700 mb-1.5">I want to</span>
+          <div class="role-toggle">
+            <label class="role-option">
+              <input checked name="role" type="radio" value="customer"/>
+              <span class="role-icon"><span class="material-symbols-outlined text-[22px]">shopping_bag</span></span>
+              <span class="leading-tight">
+                <span class="block text-sm font-bold text-slate-900">Rent items</span>
+                <span class="block text-[11px] text-slate-500">Customer account</span>
+              </span>
+            </label>
+            <label class="role-option">
+              <input name="role" type="radio" value="lender"/>
+              <span class="role-icon"><span class="material-symbols-outlined text-[22px]">inventory_2</span></span>
+              <span class="leading-tight">
+                <span class="block text-sm font-bold text-slate-900">List items</span>
+                <span class="block text-[11px] text-slate-500">Lender account</span>
+              </span>
+            </label>
+          </div>
+        </div>
 
-            <h1>Create Account</h1>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" for="name">Full name</label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[20px] text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">person</span>
+            <input autocomplete="name" class="ll-field has-icon" id="name" name="name" placeholder="Enter your full name" required type="text"/>
+          </div>
+        </div>
 
-            <p class="subtitle">
-                Join the LendLocal community
-            </p>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" for="email">Email</label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[20px] text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">mail</span>
+            <input autocomplete="email" class="ll-field has-icon" id="email" name="email" placeholder="you@example.com" required type="email"/>
+          </div>
+        </div>
 
-            <form id="registerForm">
-                <div class="role-toggle">
-                    <label class="role-option">
-                        <input type="radio" name="role" value="customer" checked>
-                        <span>Customer<br><small>I want to rent items</small></span>
-                    </label>
-                    <label class="role-option">
-                        <input type="radio" name="role" value="lender">
-                        <span>Lender<br><small>I want to list items</small></span>
-                    </label>
-                </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" for="phone">Phone number</label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[20px] text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">call</span>
+            <input autocomplete="tel" class="ll-field has-icon" id="phone" name="phone" placeholder="Enter your phone number" required type="tel"/>
+          </div>
+        </div>
 
-                <div class="form-group">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" for="password">Password</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">lock</span>
+              <input autocomplete="new-password" class="ll-field has-icon" id="password" name="password" placeholder="Create password" required type="password"/>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" for="confirmPassword">Confirm password</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">lock_reset</span>
+              <input autocomplete="new-password" class="ll-field has-icon" id="confirmPassword" name="confirmPassword" placeholder="Repeat password" required type="password"/>
+            </div>
+          </div>
+        </div>
 
-                    <label for="name">Full Name</label>
-
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        placeholder="Enter your full name"
-                        autocomplete="name"
-                        required
-                    >
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="email">Email</label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="Enter your email"
-                        autocomplete="email"
-                        required
-                    >
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="phone">Phone Number</label>
-
-                    <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        placeholder="Enter your phone number"
-                        autocomplete="tel"
-                        required
-                    >
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="password">Password</label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Create password"
-                        autocomplete="new-password"
-                        required
-                    >
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="confirmPassword">Confirm Password</label>
-
-                    <input
-                        type="password"
-                        id="confirmPassword"
-                        name="confirmPassword"
-                        placeholder="Confirm password"
-                        autocomplete="new-password"
-                        required
-                    >
-
-                </div>
-
-                <div id="lenderFields" style="display:none;">
-                    <div class="form-group">
-                        <label>UPI ID (required for payouts)</label>
-                        <input type="text" id="upiId" placeholder="e.g. name@okaxis">
-                    </div>
-                    <div class="form-group">
-                        <label>Bank Account Number (optional)</label>
-                        <input type="text" id="bankAccount" placeholder="Account number">
-                    </div>
-                    <div class="form-group">
-                        <label>IFSC Code (optional)</label>
-                        <input type="text" id="bankIfsc" placeholder="e.g. HDFC0001234">
-                    </div>
-                </div>
-
-                <button
-                    type="submit"
-                    class="register-btn"
-                >
-                    Create Account
-                </button>
-
-                <p id="message"></p>
-
-            </form>
-
-            <div class="login-link">
-                Already have an account?
-                <a href="login.html">Login</a>
+        <!-- Shown by js/register.js when "List items" is chosen -->
+        <div id="lenderFields" style="display:none;">
+          <div class="rounded-2xl bg-[#F8F9FF] border border-indigo-100 p-4 space-y-4">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-amber-500 text-[22px] mt-0.5">account_balance_wallet</span>
+              <div>
+                <p class="text-sm font-bold text-slate-900">Payout details</p>
+                <p class="text-xs text-slate-500">Customers pay your UPI ID when they rent your items.</p>
+              </div>
             </div>
 
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" for="upiId">UPI ID (required)</label>
+              <input class="ll-field" id="upiId" placeholder="e.g. name@okaxis" type="text"/>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5" for="bankAccount">Bank account number (optional)</label>
+                <input class="ll-field" id="bankAccount" placeholder="Account number" type="text"/>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5" for="bankIfsc">IFSC code (optional)</label>
+                <input class="ll-field" id="bankIfsc" placeholder="e.g. HDFC0001234" type="text"/>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <button class="ll-btn" type="submit">
+          <span>Create account</span>
+          <span class="material-symbols-outlined text-[18px] text-amber-400">arrow_forward</span>
+        </button>
+
+        <p id="message"></p>
+
+      </form>
+
+      <div class="mt-6 pt-6 border-t border-slate-100 text-center text-sm text-slate-500">
+        Already have an account?
+        <a class="font-bold text-indigo-600 hover:text-indigo-800 hover:underline" href="login.html">Log in</a>
+      </div>
 
     </div>
 
-    <script src="js/register.js"></script>
+    <p class="text-center text-xs text-slate-400 mt-6">Rent locally. Save money. Share resources.</p>
 
+  </div>
+</main>
+
+<script src="js/register.js"></script>
 </body>
-
 </html>

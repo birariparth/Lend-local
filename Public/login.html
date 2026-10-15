@@ -1,302 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Login - LendLocal</title>
-
-
-    <style>
-
-        html {
-            scrollbar-gutter: stable;
-            scrollbar-width: none;
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Log in - LendLocal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["'Plus Jakarta Sans'", "sans-serif"],
+            display: ["'Space Grotesk'", "sans-serif"]
+          }
         }
+      }
+    };
+</script>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
+    ::-webkit-scrollbar { display: none; }
 
-        html::-webkit-scrollbar {
-            display: none;
-        }
+    .neo-grid-bg {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.10) 0%, transparent 60%),
+        linear-gradient(to right, rgba(226, 232, 255, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 255, 0.55) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
 
-        body {
-            overflow-x: hidden;
-        }
+    .ll-field {
+      width: 100%;
+      background: #F5F7FD;
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14px;
+      color: #1e293b;
+      transition: all .2s ease;
+    }
+    .ll-field.has-icon { padding-left: 46px; }
+    .ll-field.has-action { padding-right: 46px; }
+    .ll-field::placeholder { color: #94a3b8; }
+    .ll-field:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+    .ll-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 9999px;
+      background: #090D16;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 25px rgba(9, 13, 22, 0.25);
+      border: 0;
+      cursor: pointer;
+      transition: all .25s ease;
+    }
+    .ll-btn:hover { background: #4f46e5; box-shadow: 0 12px 28px rgba(99, 102, 241, 0.4); transform: translateY(-1px); }
+    .ll-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 
-        body {
-            background: #F3F4F6;
-            color: #111827;
-        }
-
-        nav{
-            background:#FFFFFF;
-            height:80px;
-            padding:0 30px;
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            border-bottom:1px solid #E5E7EB;
-            box-shadow:0 2px 10px rgba(0,0,0,.05);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            flex-shrink: 0;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 70px;
-            width: auto;
-            display: block;
-            object-fit: contain;
-        }
-
-        .home-link{
-            text-decoration:none;
-            color:#111827;
-            font-size:15px;
-            padding:10px 14px;
-            border-radius:8px;
-            font-weight:500;
-            transition:.2s;
-        }
-
-        .home-link:hover{
-            background:#EFF6FF;
-            color:#2563EB;
-            transform: translateY(-1px);
-        }
-
-        .login-container {
-            min-height: calc(100vh - 83px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 40px 30px;
-        }
-
-        .login-card{
-            width:100%;
-            max-width:420px;
-            padding:40px;
-            background:#FFFFFF;
-            border:1px solid #E5E7EB;
-            border-radius:18px;
-            box-shadow:0 10px 30px rgba(0,0,0,.08);
-        }
-
-        .login-card h1 {
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color:#6B7280;
-            margin-bottom: 30px;
-        }
-
-        .form-group{
-            width:100%;
-            margin-bottom:20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: bold;
-        }
-
-        .form-group input{
-            width:100%;
-            height:46px;
-            padding:0 14px;
-            border:1px solid #D1D5DB;
-            border-radius:10px;
-            font-size:15px;
-            color:#111827;
-            background:#FFFFFF;
-            transition:border-color .2s ease,
-                    box-shadow .2s ease;
-        }
-
-        .form-group input:focus{
-            outline:none;
-            border-color:#2563EB;
-            box-shadow:0 0 0 3px rgba(37,99,235,.15);
-        }
-
-        .forgot {
-            text-align: right;
-            margin-bottom: 20px;
-        }
-
-        .forgot a {
-            text-decoration: none;
-            color:#2563EB;
-            font-size: 14px;
-        }
-
-        .forgot a:hover {
-            text-decoration: underline;
-        }
-
-        .login-button {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            background:#2563EB;
-            color: white;
-            font-size: 16px;
-            border-radius: 10px;
-            font-weight:600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .login-button:hover {
-            background:#1D4ED8;
-        }
-
-        .register {
-            text-align: center;
-            margin-top: 25px;
-        }
-
-        .register a {
-            color:#2563EB;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .register a:hover {
-            text-decoration: underline;
-        }
-
-        #message {
-            margin-top: 15px;
-            text-align: center;
-            font-size: 14px;
-        }
-
-        @media (max-width: 600px) {
-            nav {
-                padding: 5px 4%;
-            }
-
-            .logo img {
-                height: 60px;
-            }
-
-            .login-container {
-                padding: 25px 20px;
-            }
-
-            .login-card {
-                padding: 30px 25px;
-            }
-        }
-
-    </style>
-
+    #message { min-height: 20px; margin-top: 16px; text-align: center; font-size: 13px; font-weight: 600; }
+    #message.error { color: #dc2626; }
+    #message.success { color: #059669; }
+</style>
 </head>
+<body class="bg-[#F8F9FF] text-slate-900 antialiased selection:bg-indigo-500 selection:text-white">
 
-<body>
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
+  <div class="w-full px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <a class="flex items-center" href="index.html">
+      <img alt="LendLocal" class="h-14 w-auto max-w-[180px] object-contain" src="images/logo.jpeg"/>
+    </a>
+    <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white font-bold text-xs transition-all shadow-md ring-1 ring-white/10 hover:-translate-y-0.5" aria-label="Return to Home">
+        <span class="material-symbols-outlined text-[18px]">home</span>
+        <span>Home</span>
+    </a>
+  </div>
+</header>
 
-    <nav>
+<main class="neo-grid-bg min-h-[calc(100vh-5rem)] flex items-center justify-center px-4 py-12">
+  <div class="w-full max-w-md">
 
-        <a href="index.html" class="logo">
-            <img src="images/logo.jpeg" alt="LendLocal Logo">
-        </a>
+    <div class="flex justify-center mb-5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-indigo-200/90 shadow-[0_4px_14px_rgba(99,102,241,0.12)] text-xs font-bold text-indigo-900 backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+        <span>Hyperlocal Pune rental network</span>
+      </div>
+    </div>
 
-        <a href="index.html" class="home-link">
-            Home
-        </a>
+    <div class="bg-white rounded-3xl border border-indigo-100 shadow-[0_20px_50px_rgba(9,13,22,0.12)] p-7 sm:p-9">
 
-    </nav>
+      <h1 class="text-3xl font-bold font-display text-slate-900 tracking-tight text-center">Welcome back</h1>
+      <p class="text-sm text-slate-500 text-center mt-2 mb-7">Log in to rent nearby gear or manage your listings.</p>
 
-    <div class="login-container">
+      <form id="loginForm" class="space-y-4">
 
-        <div class="login-card">
-
-            <h1>Welcome Back</h1>
-
-            <p class="subtitle">
-                Login to continue to LendLocal
-            </p>
-
-            <form id="loginForm">
-
-                <div class="form-group">
-
-                    <label for="email">Email</label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="Enter your email"
-                        autocomplete="email"
-                        required
-                    >
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="password">Password</label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Enter your password"
-                        autocomplete="current-password"
-                        required
-                    >
-
-                </div>
-
-                <div class="forgot">
-                    <a href="forgot_password.html">
-                        Forgot password?
-                    </a>
-                </div>
-
-                <button
-                    type="submit"
-                    class="login-button"
-                >
-                    Login
-                </button>
-
-                <p id="message"></p>
-
-            </form>
-
-            <div class="register">
-                Don't have an account?
-                <a href="register.html">Create Account</a>
-            </div>
-
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" for="email">Email</label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[20px] text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">mail</span>
+            <input autocomplete="email" class="ll-field has-icon" id="email" name="email" placeholder="you@example.com" required type="email"/>
+          </div>
         </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" for="password">Password</label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[20px] text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">lock</span>
+            <input autocomplete="current-password" class="ll-field has-icon has-action" id="password" name="password" placeholder="Enter your password" required type="password"/>
+            <button aria-label="Show or hide password" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors" id="togglePassword" type="button">
+              <span class="material-symbols-outlined text-[20px]">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="text-right">
+          <a class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 hover:underline" href="forgot_password.html">Forgot password?</a>
+        </div>
+
+        <button class="ll-btn" type="submit">
+          <span>Log in</span>
+          <span class="material-symbols-outlined text-[18px] text-amber-400">arrow_forward</span>
+        </button>
+
+        <p id="message"></p>
+
+      </form>
+
+      <div class="mt-6 pt-6 border-t border-slate-100 text-center text-sm text-slate-500">
+        New to LendLocal?
+        <a class="font-bold text-indigo-600 hover:text-indigo-800 hover:underline" href="register.html">Create an account</a>
+      </div>
 
     </div>
 
-    <script src="js/login.js"></script>
+    <p class="text-center text-xs text-slate-400 mt-6">Rent locally. Save money. Share resources.</p>
 
+  </div>
+</main>
+
+<script>
+  document.getElementById("togglePassword").addEventListener("click", function () {
+    const field = document.getElementById("password");
+    const show = field.type === "password";
+    field.type = show ? "text" : "password";
+    this.querySelector(".material-symbols-outlined").textContent = show ? "visibility_off" : "visibility";
+  });
+</script>
+<script src="js/login.js"></script>
 </body>
-
 </html>
