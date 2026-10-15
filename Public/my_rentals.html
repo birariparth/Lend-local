@@ -1,1191 +1,663 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>My Rentals - LendLocal</title>
-
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <style>
-
-        html {
-            scrollbar-gutter: stable;
-            scrollbar-width: none;
-        }
-
-        html::-webkit-scrollbar {
-            display: none;
-        }
-
-        body {
-            background: #F3F4F6;
-            color: #1F2937;
-            overflow-x: hidden;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        nav {
-            height: 80px;
-            padding: 0 30px;
-            display: flex;
-            align-items: center;
-            background: #fff;
-            border-bottom: 1px solid #e5e7eb;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            flex-shrink: 0;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 70px;
-            width: auto;
-            display: block;
-            object-fit: contain;
-        }
-
-        .location-box {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            height: 50px;
-            margin-left: 30px;
-            padding: 0 18px;
-            background: #fff;
-            border: 1px solid #d1d5db;
-            border-radius: 999px;
-            color: #111827;
-            font-weight: 500;
-            cursor: pointer;
-        }
-
-        .nav-search {
-            display: flex;
-            align-items: center;
-            flex: 1;
-            max-width: 550px;
-            height: 50px;
-            margin: 0 15px;
-            background: #fff;
-            border: 1px solid #d1d5db;
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .nav-search input {
-            flex: 1;
-            min-width: 0;
-            height: 100%;
-            padding: 0 20px;
-            border: none;
-            outline: none;
-            font-size: 16px;
-        }
-
-        .nav-search button {
-            width: 46px;
-            height: 46px;
-            margin-right: 2px;
-            border: none;
-            border-radius: 50%;
-            background: #2563eb;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .nav-search button:hover {
-            background: #0891b2;
-        }
-
-        .cart-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-left: auto;
-            margin-right: 12px;
-            padding: 8px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .cart-container:hover {
-            background: rgba(6, 182, 212, 0.18);
-            transform: translateY(-2px);
-        }
-
-        .cart-icon {
-            width: 24px;
-            height: 24px;
-            color: #111827;
-        }
-
-        .cart-count {
-            position: absolute;
-            top: 0;
-            right: 0;
-            min-width: 18px;
-            height: 18px;
-            padding: 0 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #e53935;
-            color: #fff;
-            border-radius: 50px;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 2px;
-            white-space: nowrap;
-        }
-
-        .nav-links a {
-            display: flex;
-            align-items: center;
-            gap: 3px;
-            padding: 10px;
-            border-radius: 6px;
-            text-decoration: none;
-            color: #111827;
-            font-size: 15px;
-            font-weight: 500;
-            transition: 0.2s;
-        }
-
-        .nav-links a svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .nav-links a:hover {
-            background: #eff6ff;
-            color: #2563eb;
-            transform: translateY(-1px);
-        }
-
-        .sell-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin: 0 15px;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 50px;
-            background: #2563eb;
-            color: #fff;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .sell-btn:hover {
-            background: #1d4ed8;
-        }
-
-        #userArea {
-            display: flex;
-            align-items: center;
-        }
-
-        .profile-container {
-            position: relative;
-            margin-left: 10px;
-        }
-
-        .profile-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 14px;
-            border: 1px solid transparent;
-            border-radius: 999px;
-            background: #fff;
-            color: #111827;
-            font-size: 15px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .profile-btn span {
-            display: inline-block;
-            max-width: 60px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .profile-btn:hover {
-            background: #eff6ff;
-            color: #2563eb;
-        }
-
-        .profile-btn svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .profile-arrow {
-            width: 16px !important;
-            height: 16px !important;
-        }
-
-        .profile-dropdown {
-            position: absolute;
-            top: 58px;
-            right: 0;
-            z-index: 1000;
-            width: 260px;
-            display: none;
-            overflow: hidden;
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 14px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
-        }
-
-        .profile-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 18px;
-        }
-
-        .profile-header > svg {
-            width: 40px;
-            height: 40px;
-            color: #2563eb;
-        }
-
-        .profile-header h4 {
-            font-size: 16px;
-            margin-bottom: 3px;
-        }
-
-        .profile-header p {
-            font-size: 13px;
-            color: #6b7280;
-        }
-
-        .profile-dropdown hr {
-            border: none;
-            border-top: 1px solid #e5e7eb;
-        }
-
-        .profile-dropdown a {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 18px;
-            text-decoration: none;
-            color: #111827;
-            transition: .2s;
-        }
-
-        .profile-dropdown a:hover {
-            background: #eff6ff;
-            color: #2563eb;
-        }
-
-        .profile-dropdown a svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .logout {
-            color: #dc2626 !important;
-        }
-
-        .logout:hover {
-            background: #fef2f2 !important;
-        }
-
-        .rentals-page {
-            width: 85%;
-            max-width: 1100px;
-            margin: 35px auto 60px;
-        }
-
-        .back {
-            margin-bottom: 28px;
-        }
-
-        .back a {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 11px 18px;
-            height: 46px;
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-            color: #1d4ed8;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 600;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, .06);
-            transition: .2s;
-        }
-
-        .back a:hover {
-            background: #f8fafc;
-            border-color: #d1d5db;
-            transform: translateY(-1px);
-            box-shadow: 0 5px 14px rgba(0, 0, 0, .08);
-        }
-
-        .back a svg {
-            width: 21px;
-            height: 21px;
-        }
-
-        .rentals-title {
-            margin-bottom: 25px;
-        }
-
-        .rentals-title h1 {
-            font-size: 30px;
-            color: #111827;
-            margin-bottom: 6px;
-        }
-
-        .rentals-title p {
-            color: #6b7280;
-            font-size: 15px;
-        }
-
-        .rental-tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
-
-        .rental-tab {
-            padding: 10px 18px;
-            border: 1px solid #d1d5db;
-            border-radius: 50px;
-            background: #fff;
-            color: #374151;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: .2s;
-        }
-
-        .rental-tab:hover {
-            background: #eff6ff;
-            color: #2563eb;
-            border-color: #bfdbfe;
-        }
-
-        .rental-tab.active {
-            background: #2563eb;
-            color: #fff;
-            border-color: #2563eb;
-        }
-
-        .rentals-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
-
-        .rental-card {
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 16px;
-            box-shadow: 0 5px 18px rgba(0, 0, 0, .05);
-            overflow: hidden;
-        }
-
-        .rental-image {
-            width: 100%;
-            height: 210px;
-            background: #f9fafb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .rental-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .rental-image svg {
-            width: 55px;
-            height: 55px;
-            color: #9ca3af;
-        }
-
-        .rental-content {
-            padding: 20px;
-        }
-
-        .rental-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 10px;
-            border-radius: 50px;
-            background: #ecfdf5;
-            color: #15803d;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .rental-status.completed {
-            background: #f3f4f6;
-            color: #6b7280;
-        }
-
-        .rental-status.waiting {
-            background: #fffbeb;
-            color: #b45309;
-        }
-
-        .return-btn {
-            background: #fef2f2;
-            color: #dc2626;
-            border: 1px solid #dc2626;
-        }
-
-        .return-btn:hover {
-            background: #fee2e2;
-        }
-
-        .rental-content h3 {
-            font-size: 19px;
-            color: #111827;
-            margin-bottom: 7px;
-        }
-
-        .rental-category {
-            color: #6b7280;
-            font-size: 13px;
-            margin-bottom: 15px;
-        }
-
-        .rental-info {
-            border-top: 1px solid #e5e7eb;
-            padding-top: 15px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .rental-info-box span {
-            display: block;
-            color: #6b7280;
-            font-size: 12px;
-            margin-bottom: 4px;
-        }
-
-        .rental-info-box strong {
-            color: #111827;
-            font-size: 14px;
-        }
-
-        .rental-actions {
-            margin-top: 18px;
-            display: flex;
-            gap: 10px;
-        }
-
-        .rental-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            padding: 10px 14px;
-            border-radius: 9px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: .2s;
-        }
-
-        .rental-btn svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        .view-btn {
-            background: #2563eb;
-            color: #fff;
-            border: 1px solid #2563eb;
-        }
-
-        .view-btn:hover {
-            background: #1d4ed8;
-        }
-
-        .empty-state {
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, .05);
-            padding: 60px 25px;
-            text-align: center;
-        }
-
-        .empty-icon {
-            width: 70px;
-            height: 70px;
-            margin: 0 auto 18px;
-            border-radius: 50%;
-            background: #eff6ff;
-            color: #2563eb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .empty-icon svg {
-            width: 34px;
-            height: 34px;
-        }
-
-        .empty-state h2 {
-            font-size: 22px;
-            color: #111827;
-            margin-bottom: 8px;
-        }
-
-        .empty-state p {
-            max-width: 450px;
-            margin: 0 auto 22px;
-            color: #6b7280;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        .browse-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 18px;
-            background: #2563eb;
-            color: #fff;
-            border: 1px solid #2563eb;
-            border-radius: 9px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            transition: .2s;
-        }
-
-        .browse-btn:hover {
-            background: #1d4ed8;
-        }
-
-        footer {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
-
-        footer h3 {
-            margin-bottom: 3px;
-        }
-
-        @media (max-width: 1000px) {
-
-            .location-box {
-                margin-left: 15px;
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>My Rentals - LendLocal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                obsidian: "#090d16",
+                "obsidian-surface": "#0f172a",
+                "electric-violet": "#6366f1",
+                "electric-violet-hover": "#4f46e5",
+                "neon-violet": "#818cf8",
+                primary: "#4f46e5",
+                "primary-container": "#6366f1",
+                "on-primary": "#ffffff",
+                secondary: "#f59e0b",
+                "secondary-container": "#fbbf24",
+                surface: "#ffffff",
+                background: "#f8f9ff"
+              },
+              fontFamily: {
+                sans: ["'Plus Jakarta Sans'", "sans-serif"],
+                display: ["'Space Grotesk'", "sans-serif"]
+              }
             }
-
-            .nav-search {
-                max-width: 400px;
-            }
-
-            .nav-links a span,
-            .sell-btn span {
-                display: none;
-            }
-
+          }
+        };
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
+        ::-webkit-scrollbar { display: none; }
+        
+        .neo-grid-bg {
+          background-image: 
+            radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+            linear-gradient(to right, rgba(226, 232, 255, 0.55) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(226, 232, 255, 0.55) 1px, transparent 1px);
+          background-size: 100% 100%, 48px 48px, 48px 48px;
         }
 
-        @media (max-width: 700px) {
-
-            nav {
-                padding: 0 15px;
-            }
-
-            .logo img {
-                height: 60px;
-            }
-
-            .location-box {
-                display: none;
-            }
-
-            .nav-search {
-                margin-left: 15px;
-                max-width: none;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .rentals-page {
-                width: 92%;
-            }
-
-            .rentals-grid {
-                grid-template-columns: 1fr;
-            }
-
+        .tab-btn.active {
+          background-color: #090D16;
+          color: #ffffff;
+          box-shadow: 0 4px 14px rgba(9, 13, 22, 0.25);
+          border-color: #090D16;
         }
-
-        @media (max-width: 500px) {
-
-            .rental-tabs {
-                overflow-x: auto;
-                scrollbar-width: none;
-            }
-
-            .rental-tabs::-webkit-scrollbar {
-                display: none;
-            }
-
-            .rental-tab {
-                white-space: nowrap;
-            }
-
-            .rental-info {
-                grid-template-columns: 1fr;
-            }
-
-            .rental-actions {
-                flex-direction: column;
-            }
-
-            .rental-btn {
-                width: 100%;
-            }
-
+        .tab-btn.active .tab-count {
+          background-color: #4f46e5;
+          color: #ffffff;
         }
-
     </style>
 </head>
-
-<body>
-
-    <nav>
-
-        <a href="index.html" class="logo">
-            <img src="images/logo.jpeg" alt="LendLocal Logo">
-        </a>
-
-        <div class="location-box">
-
-            <i data-lucide="map-pin"></i>
-
-            <span>Pune</span>
-
-            <i data-lucide="chevron-down"></i>
-
-        </div>
-
-        <form
-            class="nav-search"
-            onsubmit="searchItems(); return false;"
-        >
-
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search items near you..."
-            >
-
-            <button type="submit">
-                <i data-lucide="search"></i>
-            </button>
-
-        </form>
-
-        <div
-            class="cart-container"
-            onclick="openCart()"
-        >
-
-            <i
-                data-lucide="shopping-cart"
-                class="cart-icon"
-            ></i>
-
-            <span
-                id="cartCount"
-                class="cart-count"
-            >
-                0
-            </span>
-
-        </div>
-
-        <div class="nav-links">
-
-            <a href="help.html">
-
-                <i data-lucide="circle-help"></i>
-
-                <span>Help</span>
-
-            </a>
-
-            <a href="my_rentals.html">
-
-                <i data-lucide="package"></i>
-
-                <span>My Rentals</span>
-
-            </a>
-
-            <button
-                class="sell-btn"
-                onclick="window.location.href='list_item.html'"
-            >
-
-                <i data-lucide="plus"></i>
-
-                <span>List Item</span>
-
-            </button>
-
-            <span id="userArea">
-
-                <a href="login.html">
-
-                    <i data-lucide="user-round"></i>
-
-                    <span>Login</span>
-
-                </a>
-
-            </span>
-
-        </div>
-
-    </nav>
-
-
-    <main class="rentals-page">
-
-        <div class="back">
-
-            <a href="index.html">
-
-                <i data-lucide="arrow-left"></i>
-
-                Back to Home
-
-            </a>
-
-        </div>
-
-
-        <div class="rentals-title">
-
-            <h1>My Rentals</h1>
-
-            <p>
-                View and manage the items you have rented.
-            </p>
-
-        </div>
-
-
-        <div class="rental-tabs">
-
-            <button
-                class="rental-tab active"
-                onclick="showRentals('active', this)"
-            >
-                Active Rentals
-            </button>
-
-            <button
-                class="rental-tab"
-                onclick="showRentals('completed', this)"
-            >
-                Completed
-            </button>
-
-        </div>
-
-
-        <div id="rentalsContainer"></div>
-
-    </main>
-
-
-    <footer>
-
-        <h3>LendLocal</h3>
-
-        <p>
-            Rent locally. Save money. Share resources.
+<body class="bg-[#F8F9FF] text-slate-900 antialiased selection:bg-indigo-500 selection:text-white flex flex-col min-h-screen">
+<!-- Micro-Toast for Action Notifications -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 bg-[#090D16] border border-indigo-500/30 text-white px-5 py-3.5 rounded-full shadow-[0_12px_36px_rgba(9,13,22,0.45)] backdrop-blur-md" id="action-toast">
+<span class="material-symbols-outlined text-amber-400" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-xs sm:text-sm font-semibold tracking-wide" id="toast-message">Action successful!</span>
+</div>
+<!-- 1. TOP NAVIGATION & HEADER (Matches index.html exactly) -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
+<div class="w-full px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
+<!-- Brand Logo -->
+<div class="flex items-center shrink-0">
+<a class="flex items-center" href="index.html">
+<img
+    src="images/logo.jpeg"
+    alt="LendLocal"
+    class="h-14 w-auto max-w-[180px] object-contain"
+>
+</a>
+</div>
+<!-- Location / Delivery Pill -->
+<div class="hidden lg:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#F4F6FF] border border-indigo-100 text-slate-700 cursor-pointer hover:bg-indigo-50 transition-colors shrink-0">
+<span class="material-symbols-outlined text-indigo-600 text-[18px]">near_me</span>
+<div class="text-left leading-tight">
+<span class="block text-[11px] text-[#090D16] font-bold">Pune (Within 5 km)</span>
+<span class="block text-[10px] text-slate-500 font-medium">Hyperlocal Hub • &lt;30m Handover</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[16px]">expand_more</span>
+</div>
+<!-- Centered Neo-Tech Pill Search Bar -->
+<div class="flex-1 max-w-xl mx-2">
+<form class="relative flex items-center w-full" onsubmit="searchItems(); return false;">
+<input class="w-full bg-[#F5F7FD] border border-slate-200/90 rounded-full py-2.5 pl-5 pr-12 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 focus:bg-white transition-all shadow-inner" id="searchInput" placeholder="Search Rentals near you..." type="text">
+<button class="absolute right-1.5 w-8 h-8 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white flex items-center justify-center transition-all shadow-sm" type="submit">
+<span class="material-symbols-outlined text-[17px]">search</span>
+</button>
+</form>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+<a class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#090D16] hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm ring-1 ring-white/10" href="list_item.html">
+<span class="material-symbols-outlined text-[16px] text-amber-400">add_circle</span>
+<span class="">List item</span>
+</a>
+<a class="hidden sm:inline-block text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="about.html">
+      About Us
+    </a>
+<button class="relative flex items-center justify-center w-10 h-10 rounded-full bg-[#F5F7FD] hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 border border-slate-200 transition-colors" onclick="openCart()">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center shadow-[0_2px_8px_rgba(99,102,241,0.5)]" id="cartCount">0</span>
+</button>
+<!-- User Profile Area -->
+<div class="relative" id="userArea">
+<button aria-expanded="false" aria-label="Open profile menu" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F5F7FD] border border-indigo-100 hover:bg-indigo-50 transition-colors max-w-[190px]" id="profileBtn" onclick="toggleProfileMenu(event)" type="button">
+<span class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#090D16] to-[#1E293B] text-white flex items-center justify-center shadow-sm ring-2 ring-indigo-500/20">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</span>
+<span class="block min-w-0 max-w-[80px] truncate text-xs font-bold text-slate-800" id="navbarUsername">User</span>
+<span class="material-symbols-outlined text-[16px] text-slate-400 shrink-0">expand_more</span>
+</button>
+<div class="hidden absolute right-0 top-full mt-3 w-64 bg-white rounded-2xl border border-indigo-100 shadow-[0_20px_40px_rgba(9,13,22,0.15)] z-50 overflow-hidden" id="profileDropdown">
+<div class="px-4 py-4 bg-[#F8F9FF] border-b border-indigo-50">
+<p class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Greetings</p>
+<p class="text-sm font-bold font-display text-slate-900 truncate" id="profileUserName">Guest User</p>
+</div>
+<div class="p-2">
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="profile.html">
+<span class="material-symbols-outlined text-[18px]">person</span>
+            My Profile
+          </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 transition-colors" href="my_rentals.html">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+            My Rentals
+          </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="my_listings.html">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+            My Listings
+          </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="cart.html">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+            My Cart
+          </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="favourites.html">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+            Favourites
+          </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="verify.html">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+            Verify Identity
+          </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="help.html">
+<span class="material-symbols-outlined text-[18px]">help</span>
+            Help
+          </a>
+</div>
+<div class="p-2 border-t border-slate-100">
+<button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 transition-colors" id="logoutBtn" onclick="handleLogout()" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span class="">Logout</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT AREA -->
+<main class="flex-1 w-full neo-grid-bg py-8 sm:py-12">
+<div class="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Top Action Breadcrumb & Quick Stats -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+<div>
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-indigo-100/90 text-slate-700 hover:text-indigo-600 hover:border-indigo-300 text-xs font-bold transition-all shadow-sm group mb-3" href="index.html">
+<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+<span class="">Back to Marketplace</span>
+</a>
+<div class="flex items-center gap-3">
+<h1 class="text-3xl sm:text-4xl font-extrabold font-display text-slate-900 tracking-tight">My Rentals</h1>
+<span class="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-700 text-xs font-bold font-display" id="totalRentalsBadge">
+            0 Total
+          </span>
+</div>
+<p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl">
+          Track active gear, verify return handovers, and review your neighborhood rental history.
         </p>
+</div>
+</div>
+<!-- Filter Tabs & Quick Controls -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-indigo-100/80">
+<div class="flex items-center gap-2.5">
+<button class="tab-btn active px-5 py-2.5 rounded-full text-xs font-bold border border-slate-200 transition-all flex items-center gap-2" id="tabActiveBtn" onclick="showRentals('active', this)">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="">Active Rentals</span>
+<span class="tab-count px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-200 text-slate-700" id="activeCountBadge">0</span>
+</button>
+<button class="tab-btn px-5 py-2.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 transition-all flex items-center gap-2" id="tabCompletedBtn" onclick="showRentals('completed', this)">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="">Completed</span>
+<span class="tab-count px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600" id="completedCountBadge">0</span>
+</button>
+</div>
+<div class="text-xs text-slate-500 font-medium flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="">Hyperlocal Pune Handover Active</span>
+</div>
+</div>
+<!-- Rentals Grid / Dynamic Container -->
+<div class="min-h-[350px]" id="rentalsContainer"><div class="w-full max-w-5xl mx-auto my-4 bg-white/95 rounded-3xl border border-indigo-100 shadow-[0_20px_50px_rgba(9,13,22,0.06)] backdrop-blur-xl overflow-hidden p-8 sm:p-12 text-center relative">
+  <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold tracking-wide uppercase mb-6 shadow-sm">
+      <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+      <span class="">Ready For Your First Gear</span>
+    </div>
+    <div class="relative mb-6 flex items-center justify-center">
+      <div class="absolute w-24 h-24 rounded-3xl bg-indigo-500/20 animate-pulse blur-md"></div>
+      <div class="relative w-20 h-20 rounded-2xl bg-gradient-to-tr from-[#090D16] to-[#1E293B] text-white flex items-center justify-center shadow-[0_12px_28px_rgba(9,13,22,0.35)] ring-4 ring-indigo-500/20">
+        <span class="material-symbols-outlined text-[38px] text-amber-400">package_2</span>
+      </div>
+    </div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 tracking-tight mb-3">No Rentals Yet</h2>
+    <p class="text-sm text-slate-500 max-w-md mx-auto mb-8 leading-relaxed">
+      You don't have any active rentals at the moment. Rent verified cameras, PS5 consoles, camping gear, and power tools from trusted neighbors near you in Pune.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+      <a href="index.html" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg">
+        <span class="material-symbols-outlined text-[18px]">search</span>
+        <span class="">Browse Pune Gear</span>
+        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+      </a>
+    </div>
+    <div class="w-full pt-6 border-t border-indigo-50">
+      <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Popular Instant Handover Categories</p>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <a href="index.html?search=cameras" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F6FF] hover:bg-indigo-50 border border-indigo-100 text-slate-700 hover:text-indigo-600 text-xs font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[15px] text-indigo-600">photo_camera</span>
+          <span class="">Cameras &amp; Lenses</span>
+        </a>
+        <a href="index.html?search=gaming" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F6FF] hover:bg-indigo-50 border border-indigo-100 text-slate-700 hover:text-indigo-600 text-xs font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[15px] text-indigo-600">sports_esports</span>
+          <span class="">Gaming &amp; PS5</span>
+        </a>
+        <a href="index.html?search=tools" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F6FF] hover:bg-indigo-50 border border-indigo-100 text-slate-700 hover:text-indigo-600 text-xs font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[15px] text-indigo-600">build</span>
+          <span class="">Power Tools</span>
+        </a>
+        <a href="index.html?search=camping" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F6FF] hover:bg-indigo-50 border border-indigo-100 text-slate-700 hover:text-indigo-600 text-xs font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[15px] text-indigo-600">camping</span>
+          <span class="">Camping Gear</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="mt-8 pt-6 border-t border-indigo-100/80 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+    <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F8F9FF] border border-indigo-50">
+      <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]">shield</span>
+      </div>
+      <div>
+        <span class="block text-xs font-bold text-slate-900">Zero Deposit</span>
+        <span class="block text-[11px] text-slate-500">Verified Aadhaar KYC</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F8F9FF] border border-indigo-50">
+      <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]">verified</span>
+      </div>
+      <div>
+        <span class="block text-xs font-bold text-slate-900">₹50,000 Cover</span>
+        <span class="block text-[11px] text-slate-500">Handover Protection</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F8F9FF] border border-indigo-50">
+      <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]">near_me</span>
+      </div>
+      <div>
+        <span class="block text-xs font-bold text-slate-900">&lt;30m Handover</span>
+        <span class="block text-[11px] text-slate-500">Hyperlocal Pune Hubs</span>
+      </div>
+    </div>
+  </div>
+</div></div>
+</div>
+</main>
+<!-- 8. OBSIDIAN NIGHTSCAPE FOOTER (Exact copy of index.html) -->
+<footer class="w-full bg-[#090D16] text-slate-200 pt-16 pb-12 border-t border-slate-800/80 mt-auto">
+<div class="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-slate-800">
+<div class="lg:col-span-3 space-y-3">
+<div class="flex items-center mb-4">
+<img alt="LendLocal" class="h-12 w-auto max-w-[180px] object-contain" onerror="this.onerror=null;this.src='https://placehold.co/180x48/090d16/ffffff?text=LendLocal'" src="images/logo.jpeg">
+</div>
+<h4 class="text-xs font-bold text-white uppercase tracking-wider font-display">Customer Service</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="help.html">Help Center &amp; FAQ</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="my_rentals.html">Track Active Rental</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="help.html">Return Handover Process</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="help.html">Damage Claim Protection</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="help.html">Contact Pune Support</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4 font-display">Explore Categories</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html?search=cameras">Cameras &amp; Photography</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html?search=gaming">PlayStation &amp; Xbox Consoles</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html?search=tools">Power Tools &amp; Drills</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html?search=camping">Tents &amp; Camping Gear</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html?search=party">Party Sound &amp; Projectors</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4 font-display">Trust &amp; Safety</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="help.html">₹50,000 Damage Guarantee</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="verify.html">Neighbor Identity Verification</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="help.html">Secure OTP Protocol</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="help.html">Community Guidelines</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-4">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider font-display">Keep in Touch</h4>
+<p class="text-xs text-slate-400 leading-relaxed">
+        Get instant notifications when verified neighbors add new gaming, camera, or tool gear in Pune.
+      </p>
+<form class="space-y-2" onsubmit="event.preventDefault(); showToast('Subscribed! Gear drop alerts activated for Pune.');">
+<input class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter your email address" required="" type="email">
+<button class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm" type="submit">
+          Subscribe
+        </button>
+</form>
+</div>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+<p class="">© 2025 LendLocal Technologies India Pvt. Ltd. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors" href="#">Security Standards</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Interactive Scripts & API Calls (100% Preserved) -->
+<script>
+    // ---------- User Authentication Checks ----------
+    const storedUser = localStorage.getItem("loggedInUser");
+    let user = null;
 
-    </footer>
+    if (storedUser && storedUser !== "undefined") {
+        try {
+            user = JSON.parse(storedUser);
+        } catch (error) {
+            user = null;
+        }
+    }
 
+    if (!user) {
+        window.location.href = "login.html";
+    }
 
-        <script>
+    function esc(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+    }
 
-        const storedUser = localStorage.getItem("loggedInUser");
-        let user = null;
+    function showToast(msg) {
+        const toast = document.getElementById("action-toast");
+        const toastMsg = document.getElementById("toast-message");
+        if (!toast || !toastMsg) return;
+        toastMsg.innerText = msg;
+        toast.classList.remove("translate-y-24", "opacity-0");
+        toast.classList.add("translate-y-0", "opacity-100");
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(() => {
+            toast.classList.add("translate-y-24", "opacity-0");
+            toast.classList.remove("translate-y-0", "opacity-100");
+        }, 2600);
+    }
 
-        if (storedUser && storedUser !== "undefined") {
-            try {
-                user = JSON.parse(storedUser);
-            } catch (error) {
-                user = null;
+    // ---------- Profile Menu Interaction ----------
+    function toggleProfileMenu(event) {
+        if (event) event.stopPropagation();
+        const dropdown = document.getElementById("profileDropdown");
+        const button = document.getElementById("profileBtn");
+        if (!dropdown || !button) return;
+        const isHidden = dropdown.classList.contains("hidden");
+        dropdown.classList.toggle("hidden");
+        button.setAttribute("aria-expanded", String(isHidden));
+    }
+
+    function handleLogout() {
+        localStorage.removeItem("loggedInUser");
+        window.location.href = "login.html";
+    }
+
+    document.addEventListener("click", function (event) {
+        const userArea = document.getElementById("userArea");
+        const dropdown = document.getElementById("profileDropdown");
+        const button = document.getElementById("profileBtn");
+        if (userArea && !userArea.contains(event.target) && dropdown) {
+            dropdown.classList.add("hidden");
+            if (button) button.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    if (user) {
+        const displayName = user.name || user.username || "User";
+        const navUsernameEl = document.getElementById("navbarUsername");
+        const profNameEl = document.getElementById("profileUserName");
+        if (navUsernameEl) navUsernameEl.textContent = displayName;
+        if (profNameEl) profNameEl.textContent = displayName;
+    }
+
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const countEl = document.getElementById("cartCount");
+        if (countEl) countEl.textContent = cart.length;
+    }
+
+    function openCart() {
+        window.location.href = "cart.html";
+    }
+
+    function searchItems() {
+        const search = document.getElementById("searchInput").value.trim();
+        if (!search) return;
+        window.location.href = "index.html?search=" + encodeURIComponent(search);
+    }
+
+    // ---------- Rentals Logic & Exact API Calls ----------
+    let allRentals = [];
+    let currentTab = "active";
+
+    // active = waiting for the lender, or paid and still with me
+    function isActiveRental(r) {
+        if (r.payment_status === "submitted") return true;
+        return r.payment_status === "paid"
+            && r.item_status === "rented"
+            && Number(r.item_renter_id) === Number(user.id);
+    }
+
+    function rentalBadgeInfo(r) {
+        if (r.payment_status === "submitted") {
+            return {
+                label: "Awaiting confirmation",
+                icon: "hourglass_top",
+                pillClass: "bg-amber-400 text-slate-950 font-bold"
+            };
+        }
+        if (r.payment_status === "rejected") {
+            return {
+                label: "Payment rejected",
+                icon: "cancel",
+                pillClass: "bg-rose-500 text-white font-bold"
+            };
+        }
+        if (isActiveRental(r)) {
+            return {
+                label: "Active Rental",
+                icon: "verified",
+                pillClass: "bg-emerald-500 text-white font-bold"
+            };
+        }
+        return {
+            label: "Returned",
+            icon: "check_circle",
+            pillClass: "bg-slate-700/80 text-white font-bold"
+        };
+    }
+
+    async function loadRentals() {
+        try {
+            // Exact original API call: /api/rentals/mine/${user.id}
+            const res = await fetch("/api/rentals/mine/" + user.id);
+
+            if (!res.ok) {
+                throw new Error("Failed to load rentals");
             }
+
+            allRentals = await res.json();
+        } catch (err) {
+            console.log("Could not load rentals", err);
+            allRentals = [];
         }
 
-        if (!user) {
-            window.location.href = "login.html";
+        updateStatsBadges();
+        showRentals(currentTab, document.getElementById(currentTab === "active" ? "tabActiveBtn" : "tabCompletedBtn"));
+    }
+
+    function updateStatsBadges() {
+        const activeCount = allRentals.filter(isActiveRental).length;
+        const completedCount = allRentals.filter(r => !isActiveRental(r)).length;
+        
+        const activeBadge = document.getElementById("activeCountBadge");
+        const completedBadge = document.getElementById("completedCountBadge");
+        const totalBadge = document.getElementById("totalRentalsBadge");
+
+        if (activeBadge) activeBadge.textContent = activeCount;
+        if (completedBadge) completedBadge.textContent = completedCount;
+        if (totalBadge) totalBadge.textContent = `${allRentals.length} Total`;
+    }
+
+    // Exact original API call: /items/${itemId}/return
+    async function returnRental(itemId) {
+        if (!confirm("Return this item now?")) {
+            return;
         }
 
-
-        function esc(value) {
-            return String(value ?? "").replace(/[&<>"']/g, function (c) {
-                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-            });
+        try {
+            const res = await fetch("/items/" + itemId + "/return", { method: "POST" });
+            const data = await res.json();
+            showToast(data.message || "Item returned successfully!");
+        } catch (err) {
+            showToast("Something went wrong. Please try again.");
         }
 
+        loadRentals();
+    }
 
-        if (user) {
+    function showRentals(type, selectedButton) {
+        currentTab = type;
 
-            const displayName =
-                user.name && user.name.length > 8
-                    ? user.name.substring(0, 6) + "..."
-                    : user.name;
+        document.querySelectorAll(".tab-btn").forEach(function (button) {
+            button.classList.remove("active", "bg-[#090D16]", "text-white");
+            button.classList.add("bg-white", "text-slate-700");
+        });
 
-            document.getElementById("userArea").innerHTML = `
-
-                <div class="profile-container">
-
-                    <button class="profile-btn" id="profileBtn">
-                        <i data-lucide="user-round"></i>
-                        <span>${esc(displayName)}</span>
-                        <i data-lucide="chevron-down" class="profile-arrow"></i>
-                    </button>
-
-                    <div class="profile-dropdown" id="profileDropdown">
-
-                        <div class="profile-header">
-                            <i data-lucide="circle-user-round"></i>
-                            <div>
-                                <h4>${esc(user.name)}</h4>
-                                <p>Welcome back!</p>
-                            </div>
-                        </div>
-
-                        <hr>
-
-                        <a href="profile.html">
-                            <i data-lucide="user"></i>
-                            <span>My Profile</span>
-                        </a>
-
-                        <a href="my_rentals.html">
-                            <i data-lucide="package"></i>
-                            <span>My Rentals</span>
-                        </a>
-
-                        <a href="my_listings.html">
-                            <i data-lucide="clipboard-list"></i>
-                            <span>My Listings</span>
-                        </a>
-
-                        <hr>
-
-                        <a href="#" class="logout" id="logoutBtn">
-                            <i data-lucide="log-out"></i>
-                            <span>Logout</span>
-                        </a>
-
-                    </div>
-
-                </div>
-
-            `;
-
-            lucide.createIcons();
-
-            const profileBtn = document.getElementById("profileBtn");
-            const profileDropdown = document.getElementById("profileDropdown");
-
-            profileBtn.addEventListener("click", function (e) {
-                e.stopPropagation();
-                profileDropdown.style.display =
-                    profileDropdown.style.display === "block" ? "none" : "block";
-            });
-
-            document.addEventListener("click", function () {
-                profileDropdown.style.display = "none";
-            });
-
-            document.getElementById("logoutBtn").addEventListener("click", function (e) {
-                e.preventDefault();
-                localStorage.removeItem("loggedInUser");
-                window.location.href = "login.html";
-            });
-
+        if (selectedButton) {
+            selectedButton.classList.add("active");
+            selectedButton.classList.remove("bg-white", "text-slate-700");
         }
 
+        const rentals = allRentals.filter(function (r) {
+            return type === "active" ? isActiveRental(r) : !isActiveRental(r);
+        });
 
-        function updateCartCount() {
-            const cart = JSON.parse(localStorage.getItem("cart")) || [];
-            document.getElementById("cartCount").textContent = cart.length;
-        }
+        const container = document.getElementById("rentalsContainer");
 
-
-        function openCart() {
-            window.location.href = "cart.html";
-        }
-
-
-        function searchItems() {
-            const search = document.getElementById("searchInput").value.trim();
-
-            if (!search) return;
-
-            window.location.href = "index.html?search=" + encodeURIComponent(search);
-        }
-
-
-        let allRentals = [];
-        let currentTab = "active";
-
-
-        // active = waiting for the lender, or paid and still with me
-        function isActiveRental(r) {
-            if (r.payment_status === "submitted") return true;
-
-            return r.payment_status === "paid"
-                && r.item_status === "rented"
-                && Number(r.item_renter_id) === Number(user.id);
-        }
-
-
-        function rentalLabel(r) {
-            if (r.payment_status === "submitted") return "Awaiting lender confirmation";
-            if (r.payment_status === "rejected") return "Payment not received";
-            if (isActiveRental(r)) return "Active";
-            return "Returned";
-        }
-
-
-        async function loadRentals() {
-            try {
-                const res = await fetch("/api/rentals/mine/" + user.id);
-
-                if (!res.ok) {
-                    throw new Error("Failed to load rentals");
-                }
-
-                allRentals = await res.json();
-
-            } catch (err) {
-                console.log("Could not load rentals", err);
-                allRentals = [];
-            }
-
-            showRentals(currentTab, document.querySelector(".rental-tab.active"));
-        }
-
-
-        async function returnRental(itemId) {
-            if (!confirm("Return this item now?")) {
-                return;
-            }
-
-            try {
-                const res = await fetch("/items/" + itemId + "/return", { method: "POST" });
-                const data = await res.json();
-                alert(data.message);
-            } catch (err) {
-                alert("Something went wrong. Please try again.");
-            }
-
-            loadRentals();
-        }
-
-
-        function showRentals(type, selectedButton) {
-
-            currentTab = type;
-
-            document.querySelectorAll(".rental-tab").forEach(function (button) {
-                button.classList.remove("active");
-            });
-
-            if (selectedButton) {
-                selectedButton.classList.add("active");
-            }
-
-            const rentals = allRentals.filter(function (r) {
-                return type === "active" ? isActiveRental(r) : !isActiveRental(r);
-            });
-
-            const container = document.getElementById("rentalsContainer");
-
-            if (rentals.length === 0) {
-
-                container.innerHTML = `
-
-                    <div class="empty-state">
-
-                        <div class="empty-icon">
-                            <i data-lucide="package-open"></i>
-                        </div>
-
-                        <h2>No Rentals Yet</h2>
-
-                        <p>
-                            You don't have any ${type === "active" ? "active" : "completed"}
-                            rentals at the moment. Browse nearby items and
-                            start renting something useful.
-                        </p>
-
-                        <a href="index.html" class="browse-btn">
-                            <i data-lucide="search"></i>
-                            Browse Items
-                        </a>
-
-                    </div>
-
-                `;
-
-                lucide.createIcons();
-                return;
-            }
-
+        if (rentals.length === 0) {
             container.innerHTML = `
+                <div class="bg-white rounded-3xl p-10 sm:p-14 text-center border border-indigo-100/90 shadow-[0_15px_40px_rgba(9,13,22,0.04)] max-w-2xl mx-auto">
+                    <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4 border border-indigo-100">
+                        <span class="material-symbols-outlined text-[32px]">inventory_2</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold font-display text-slate-900 mb-2">
+                        No ${type === "active" ? "Active" : "Completed"} Rentals
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mb-6 leading-relaxed">
+                        You don't have any ${type === "active" ? "active gear checked out" : "completed rental history"} at the moment. Browse top rated cameras, gaming rigs, and power tools near you in Pune.
+                    </p>
+                    <a href="index.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md">
+                        <span class="material-symbols-outlined text-[17px]">search</span>
+                        <span>Browse Pune Gear</span>
+                    </a>
+                </div>
+            `;
+            return;
+        }
 
-                <div class="rentals-grid">
+        container.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${rentals.map(function (r) {
+                    const active = isActiveRental(r);
+                    const badge = rentalBadgeInfo(r);
+                    const canReturn = active && r.payment_status === "paid";
+                    const rentalDate = r.created_at ? new Date(r.created_at).toLocaleDateString("en-IN", { day: 'numeric', month: 'short', year: 'numeric' }) : "Recently";
 
-                    ${rentals.map(function (r) {
-
-                        const active = isActiveRental(r);
-                        const waiting = r.payment_status === "submitted";
-                        const statusClass = waiting ? "waiting" : (active ? "" : "completed");
-                        const canReturn = active && r.payment_status === "paid";
-
-                        return `
-
-                            <div class="rental-card">
-
-                                <div class="rental-image">
+                    return `
+                        <div class="bg-white rounded-3xl p-5 border border-slate-200/90 hover:border-indigo-400 hover:shadow-[0_15px_35px_rgba(99,102,241,0.12)] transition-all duration-300 flex flex-col justify-between group">
+                            <div>
+                                <!-- Image & Status Pill -->
+                                <div class="relative w-full h-52 rounded-2xl overflow-hidden bg-[#F8F9FF] mb-4 border border-indigo-50">
                                     ${r.image
-                                        ? `<img src="${esc(r.image)}" alt="${esc(r.name)}">`
-                                        : `<i data-lucide="package"></i>`}
+                                        ? `<img src="${esc(r.image)}" alt="${esc(r.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null;this.src='https://placehold.co/600x430?text=Gear';">`
+                                        : `<div class="w-full h-full flex items-center justify-center text-slate-400 bg-slate-100">
+                                             <span class="material-symbols-outlined text-[48px]">package_2</span>
+                                           </div>`}
+                                    
+                                    <div class="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] uppercase tracking-wider shadow-sm backdrop-blur-md ${badge.pillClass}">
+                                        <span class="material-symbols-outlined text-[13px]">${badge.icon}</span>
+                                        <span>${esc(badge.label)}</span>
+                                    </div>
+                                    
+                                    <div class="absolute bottom-3 right-3 bg-black/75 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[13px] text-amber-400">verified</span>
+                                        <span>Insured Handover</span>
+                                    </div>
                                 </div>
 
-                                <div class="rental-content">
-
-                                    <span class="rental-status ${statusClass}">
-                                        ${esc(rentalLabel(r))}
+                                <!-- Metadata -->
+                                <div class="flex items-center justify-between text-xs mb-1.5">
+                                    <span class="text-indigo-600 font-bold uppercase tracking-wider text-[10px]">
+                                        ${esc(r.category || "Item")}
                                     </span>
-
-                                    <h3>${esc(r.name)}</h3>
-
-                                    <p class="rental-category">
-                                        ${esc(r.category || "Item")} · Owner: ${esc(r.owner)}
-                                    </p>
-
-                                    <div class="rental-info">
-
-                                        <div class="rental-info-box">
-                                            <span>Rented for</span>
-                                            <strong>
-                                                ${esc(r.days)} day(s) from
-                                                ${esc(new Date(r.created_at).toLocaleDateString())}
-                                            </strong>
-                                        </div>
-
-                                        <div class="rental-info-box">
-                                            <span>Amount paid</span>
-                                            <strong>₹${esc(r.amount)}</strong>
-                                        </div>
-
-                                    </div>
-
-                                    <div class="rental-actions">
-
-                                        <button class="rental-btn view-btn"
-                                                onclick="window.location.href='item-details.html?id=${Number(r.item_id)}'">
-                                            <i data-lucide="eye"></i>
-                                            View Item
-                                        </button>
-
-                                        ${canReturn ? `
-                                            <button class="rental-btn return-btn"
-                                                    onclick="returnRental(${Number(r.item_id)})">
-                                                <i data-lucide="undo-2"></i>
-                                                Return Item
-                                            </button>
-                                        ` : ""}
-
-                                    </div>
-
+                                    <span class="text-slate-400 text-[11px] flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[13px]">person</span>
+                                        Owner: <strong class="text-slate-700">${esc(r.owner || "Neighbor")}</strong>
+                                    </span>
                                 </div>
 
+                                <h3 class="text-base font-bold font-display text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-1 mb-3">
+                                    ${esc(r.name)}
+                                </h3>
+
+                                <!-- Rental Specs Details Box -->
+                                <div class="p-3 rounded-2xl bg-[#F8F9FF] border border-indigo-50/80 mb-4 grid grid-cols-2 gap-3 text-left">
+                                    <div>
+                                        <span class="block text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Duration</span>
+                                        <span class="text-xs font-bold text-slate-800 flex items-center gap-1 mt-0.5">
+                                            <span class="material-symbols-outlined text-[14px] text-indigo-600">calendar_today</span>
+                                            ${esc(r.days)} day(s)
+                                        </span>
+                                        <span class="block text-[10px] text-slate-400 font-medium mt-0.5">from ${esc(rentalDate)}</span>
+                                    </div>
+                                    <div class="border-l border-indigo-100/70 pl-3">
+                                        <span class="block text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Paid Total</span>
+                                        <span class="text-sm font-extrabold font-display text-indigo-600 mt-0.5 block">
+                                            ₹${esc(r.amount)}
+                                        </span>
+                                        <span class="block text-[10px] text-emerald-600 font-semibold">Zero deposit</span>
+                                    </div>
+                                </div>
                             </div>
 
-                        `;
+                            <!-- Action Buttons -->
+                            <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+                                <button class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 text-xs font-bold transition-all flex items-center justify-center gap-1.5"
+                                        onclick="window.location.href='item-details.html?id=${Number(r.item_id)}'" type="button">
+                                    <span class="material-symbols-outlined text-[16px]">visibility</span>
+                                    <span>View Listing</span>
+                                </button>
 
-                    }).join("")}
+                                ${canReturn ? `
+                                    <button class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5"
+                                            onclick="returnRental(${Number(r.item_id)})" type="button">
+                                        <span class="material-symbols-outlined text-[16px]">assignment_return</span>
+                                        <span>Return Item</span>
+                                    </button>
+                                ` : ""}
+                            </div>
+                        </div>
+                    `;
+                }).join("")}
+            </div>
+        `;
+    }
 
-                </div>
+    // Initialize Page
+    updateCartCount();
+    if (user) {
+        loadRentals();
+    }
+</script>
 
-            `;
-
-            lucide.createIcons();
-
-        }
 
 
-        updateCartCount();
-        lucide.createIcons();
 
-        if (user) {
-            loadRentals();
-        }
 
-    </script>
 
-</body>
-
-</html>
+</body></html>

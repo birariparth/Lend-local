@@ -1,13 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>About Us - LendLocal</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -45,194 +43,218 @@
   @media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }
 </style>
 </head>
-
 <body class="bg-[#F8F9FF] text-slate-900 antialiased selection:bg-indigo-500 selection:text-white">
-
-<!-- Header -->
-<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-    <a href="index.html" class="flex items-center shrink-0">
-      <img src="images/logo.jpeg" alt="LendLocal" class="h-12 w-auto max-w-[170px] object-contain">
-    </a>
-    <nav class="flex items-center gap-2 sm:gap-4 text-xs font-semibold">
-      <a href="index.html" class="px-3 py-2 rounded-full text-slate-500 hover:text-indigo-600 transition-colors">Home</a>
-      <a href="help.html" class="hidden sm:inline-block px-3 py-2 rounded-full text-slate-500 hover:text-indigo-600 transition-colors">Help</a>
-      <a href="list_item.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#090D16] hover:bg-indigo-700 text-white font-bold transition-all shadow-sm ring-1 ring-white/10">
-        <span class="material-symbols-outlined text-[16px] text-amber-400">add_circle</span>
-        <span>List item</span>
-      </a>
-    </nav>
-  </div>
-</header>
-
+<!-- Header (Simplified: Only Home Button) -->
+<a href="index.html" class="fixed top-6 left-6 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white font-bold text-xs transition-all shadow-md ring-1 ring-white/10 hover:-translate-y-0.5" aria-label="Return to Home"><span class="material-symbols-outlined text-[18px]">home</span><span class="">Home</span></a>
 <main>
-
-  <!-- Hero -->
-  <section class="relative bg-gradient-to-b from-[#EEF2FF] via-[#F8F9FF] to-white pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden neo-grid-bg">
-    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gradient-to-b from-indigo-400/20 to-transparent blur-3xl pointer-events-none"></div>
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-      <div class="fade-up inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-indigo-200/90 shadow-[0_4px_14px_rgba(99,102,241,0.12)] text-xs font-bold text-indigo-900">
-        <span class="w-2 h-2 rounded-full bg-indigo-600 animate-ping"></span>
-        <span>About LendLocal</span>
-      </div>
-      <h1 class="fade-up d1 mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.08]">
-        Share more. <br/>
-        <span class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600 bg-clip-text text-transparent">Own less.</span>
-      </h1>
-      <p class="fade-up d2 mt-6 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+<!-- Hero -->
+<section class="relative bg-gradient-to-b from-[#EEF2FF] via-[#F8F9FF] to-white pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden neo-grid-bg">
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gradient-to-b from-indigo-400/20 to-transparent blur-3xl pointer-events-none"></div>
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+<div class="fade-up inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-indigo-200/90 shadow-[0_4px_14px_rgba(99,102,241,0.12)] text-xs font-bold text-indigo-900">
+<span class="w-2 h-2 rounded-full bg-indigo-600 animate-ping"></span>
+<span class="">About LendLocal</span>
+</div>
+<h1 class="fade-up d1 mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.08]">
+        Share more. <br>
+<span class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600 bg-clip-text text-transparent">Own less.</span>
+</h1>
+<p class="fade-up d2 mt-6 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
         LendLocal is a neighbourhood rental marketplace for Pune. Borrow the things you need from people nearby, and earn from the things you already own.
       </p>
-      <div class="fade-up d3 mt-8 flex flex-wrap items-center justify-center gap-3.5">
-        <a href="index.html#trending-gear" class="px-7 py-3.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white font-bold text-xs uppercase tracking-widest shadow-[0_10px_25px_rgba(9,13,22,0.3)] hover:shadow-[0_12px_28px_rgba(99,102,241,0.4)] transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2 ring-1 ring-white/10">
-          <span>Browse rentals</span>
-          <span class="material-symbols-outlined text-[17px] text-amber-400">arrow_forward</span>
-        </a>
-        <a href="#how-it-works" class="px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs uppercase tracking-wider border border-slate-200/90 shadow-sm transition-all inline-flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-indigo-600 text-[18px]">play_circle</span>
-          <span>How it works</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Story -->
-  <section class="py-16 sm:py-20 bg-white border-t border-slate-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-      <div class="space-y-4">
-        <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Our story</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Why we built it</h2>
-        <p class="text-sm text-slate-600 leading-relaxed">
+<div class="fade-up d3 mt-8 flex flex-wrap items-center justify-center gap-3.5">
+<a class="px-7 py-3.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white font-bold text-xs uppercase tracking-widest shadow-[0_10px_25px_rgba(9,13,22,0.3)] hover:shadow-[0_12px_28px_rgba(99,102,241,0.4)] transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2 ring-1 ring-white/10" href="index.html#trending-gear">
+<span class="">Browse rentals</span>
+<span class="material-symbols-outlined text-[17px] text-amber-400">arrow_forward</span>
+</a>
+<a class="px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs uppercase tracking-wider border border-slate-200/90 shadow-sm transition-all inline-flex items-center gap-1.5" href="#how-it-works">
+<span class="material-symbols-outlined text-indigo-600 text-[18px]">play_circle</span>
+<span class="">How it works</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Story -->
+<section class="py-16 sm:py-20 bg-white border-t border-slate-100">
+<div class="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+<div class="space-y-4">
+<span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Our story</span>
+<h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Why we built it</h2>
+<p class="text-sm text-slate-600 leading-relaxed">
           Most homes hold things that sit unused for months: a drill, a camera, a tent. A few streets away, someone is about to buy the same thing for a single weekend. LendLocal connects the two.
         </p>
-        <p class="text-sm text-slate-600 leading-relaxed">
+<p class="text-sm text-slate-600 leading-relaxed">
           Renting nearby saves money for the borrower, gives the owner a return on idle gear, and keeps useful things in use instead of in a cupboard.
         </p>
-        <p class="text-xs text-slate-400 pt-2">Built by a small team in Pune.</p>
-      </div>
-
-      <div class="relative bg-gradient-to-br from-[#090D16] to-[#161D2F] text-white rounded-3xl p-7 sm:p-8 border border-indigo-950 shadow-[0_20px_50px_rgba(9,13,22,0.18)]">
-        <h3 class="text-base font-bold font-display mb-5">What you can do on LendLocal</h3>
-        <ul class="space-y-4 text-sm">
-          <li class="flex items-start gap-3">
-            <span class="material-symbols-outlined text-amber-400 text-[20px] mt-0.5">add_photo_alternate</span>
-            <span class="text-slate-300">List an item with photos, a category and a daily price.</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="material-symbols-outlined text-amber-400 text-[20px] mt-0.5">travel_explore</span>
-            <span class="text-slate-300">Search and filter rentals near you, and sort by price or rating.</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="material-symbols-outlined text-amber-400 text-[20px] mt-0.5">qr_code_2</span>
-            <span class="text-slate-300">Pay the lender directly by UPI QR, and the lender confirms the payment.</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="material-symbols-outlined text-amber-400 text-[20px] mt-0.5">star_rate</span>
-            <span class="text-slate-300">Rate the product and the lender's behaviour after every rental.</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Values -->
-  <section class="py-16 sm:py-20 bg-[#F8F9FF] border-t border-indigo-100/70 neo-grid-bg">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">What we believe</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">Three ideas behind LendLocal</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white/90 backdrop-blur-sm p-7 rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] hover:border-indigo-400 hover:-translate-y-1 transition-all duration-300">
-          <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center mb-4">
-            <span class="material-symbols-outlined text-[26px]">eco</span>
-          </div>
-          <h3 class="text-base font-bold text-slate-900 mb-1.5">Reuse over buy</h3>
-          <p class="text-xs text-slate-500 leading-relaxed">Every rental is one fewer new purchase. Sharing what already exists is the simplest sustainability habit there is.</p>
-        </div>
-        <div class="bg-white/90 backdrop-blur-sm p-7 rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] hover:border-indigo-400 hover:-translate-y-1 transition-all duration-300">
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center mb-4">
-            <span class="material-symbols-outlined text-[26px]">groups</span>
-          </div>
-          <h3 class="text-base font-bold text-slate-900 mb-1.5">Neighbours first</h3>
-          <p class="text-xs text-slate-500 leading-relaxed">Local by design. Pickup is a short trip, and you deal with people from your own area.</p>
-        </div>
-        <div class="bg-white/90 backdrop-blur-sm p-7 rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] hover:border-indigo-400 hover:-translate-y-1 transition-all duration-300">
-          <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center mb-4">
-            <span class="material-symbols-outlined text-[26px]">star_rate</span>
-          </div>
-          <h3 class="text-base font-bold text-slate-900 mb-1.5">Trust you can see</h3>
-          <p class="text-xs text-slate-500 leading-relaxed">Borrowers rate the product and the lender's behaviour, so good lenders and good gear rise to the top.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="py-16 sm:py-20 bg-white border-t border-slate-100" id="how-it-works">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Simple steps</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">How LendLocal works</h2>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-[#F8F9FF] p-6 rounded-3xl border border-indigo-100 hover:border-indigo-400 transition-all">
-          <span class="text-3xl font-bold font-display text-indigo-500/30">01</span>
-          <h4 class="text-sm font-bold text-slate-900 mt-2 mb-1">List your gear</h4>
-          <p class="text-xs text-slate-500 leading-relaxed">Add a photo, a category and a daily price. Lenders add a UPI ID to get paid.</p>
-        </div>
-        <div class="bg-[#F8F9FF] p-6 rounded-3xl border border-indigo-100 hover:border-indigo-400 transition-all">
-          <span class="text-3xl font-bold font-display text-indigo-500/30">02</span>
-          <h4 class="text-sm font-bold text-slate-900 mt-2 mb-1">Rent what you need</h4>
-          <p class="text-xs text-slate-500 leading-relaxed">Find an item nearby, add it to your cart and choose how many days you need it.</p>
-        </div>
-        <div class="bg-[#F8F9FF] p-6 rounded-3xl border border-indigo-100 hover:border-indigo-400 transition-all">
-          <span class="text-3xl font-bold font-display text-indigo-500/30">03</span>
-          <h4 class="text-sm font-bold text-slate-900 mt-2 mb-1">Pay by UPI</h4>
-          <p class="text-xs text-slate-500 leading-relaxed">Scan the lender's QR code, submit your payment reference, and the lender confirms.</p>
-        </div>
-        <div class="bg-[#F8F9FF] p-6 rounded-3xl border border-indigo-100 hover:border-indigo-400 transition-all">
-          <span class="text-3xl font-bold font-display text-indigo-500/30">04</span>
-          <h4 class="text-sm font-bold text-slate-900 mt-2 mb-1">Return and rate</h4>
-          <p class="text-xs text-slate-500 leading-relaxed">Hand it back, then rate the product and the lender to help the next borrower.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Call to action -->
-  <section class="py-16 sm:py-20 bg-[#F8F9FF] border-t border-slate-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="relative overflow-hidden bg-gradient-to-br from-[#090D16] to-[#1A2345] rounded-3xl p-8 sm:p-12 text-center text-white border border-indigo-900/60 shadow-[0_20px_50px_rgba(9,13,22,0.2)]">
-        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[480px] h-[240px] bg-indigo-500/25 blur-3xl pointer-events-none"></div>
-        <div class="relative z-10 max-w-xl mx-auto space-y-4">
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Got something sitting idle?</h2>
-          <p class="text-sm text-indigo-100/80">Put it to work for your neighbours, or find what you need without buying it.</p>
-          <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-            <a href="list_item.html" class="px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold uppercase tracking-wider shadow-md transition-all inline-flex items-center gap-1.5">
-              <span>List an item</span>
-              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-            </a>
-            <a href="index.html#trending-gear" class="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider border border-white/20 transition-all">Browse rentals</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<p class="text-xs text-slate-400 pt-2">Built by a small team in Pune.</p>
+</div>
+<div class="relative bg-gradient-to-br from-[#090D16] to-[#161D2F] text-white rounded-3xl p-7 sm:p-8 border border-indigo-950 shadow-[0_20px_50px_rgba(9,13,22,0.18)]">
+<h3 class="text-base font-bold font-display mb-5">What you can do on LendLocal</h3>
+<ul class="space-y-4 text-sm">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-amber-400 text-[20px] mt-0.5">add_photo_alternate</span>
+<span class="text-slate-300">List an item with photos, a category and a daily price.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-amber-400 text-[20px] mt-0.5">travel_explore</span>
+<span class="text-slate-300">Search and filter rentals near you, and sort by price or rating.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-amber-400 text-[20px] mt-0.5">qr_code_2</span>
+<span class="text-slate-300">Pay the lender directly by UPI QR, and the lender confirms the payment.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-amber-400 text-[20px] mt-0.5">star_rate</span>
+<span class="text-slate-300">Rate the product and the lender's behaviour after every rental.</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Values -->
+<section class="py-16 sm:py-20 bg-[#F8F9FF] border-t border-indigo-100/70 neo-grid-bg">
+<div class="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">What we believe</span>
+<h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">Three ideas behind LendLocal</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white/90 backdrop-blur-sm p-7 rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] hover:border-indigo-400 hover:-translate-y-1 transition-all duration-300">
+<div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-[26px]">eco</span>
+</div>
+<h3 class="text-base font-bold text-slate-900 mb-1.5">Reuse over buy</h3>
+<p class="text-xs text-slate-500 leading-relaxed">Every rental is one fewer new purchase. Sharing what already exists is the simplest sustainability habit there is.</p>
+</div>
+<div class="bg-white/90 backdrop-blur-sm p-7 rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] hover:border-indigo-400 hover:-translate-y-1 transition-all duration-300">
+<div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-[26px]">groups</span>
+</div>
+<h3 class="text-base font-bold text-slate-900 mb-1.5">Neighbours first</h3>
+<p class="text-xs text-slate-500 leading-relaxed">Local by design. Pickup is a short trip, and you deal with people from your own area.</p>
+</div>
+<div class="bg-white/90 backdrop-blur-sm p-7 rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] hover:border-indigo-400 hover:-translate-y-1 transition-all duration-300">
+<div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-[26px]">star_rate</span>
+</div>
+<h3 class="text-base font-bold text-slate-900 mb-1.5">Trust you can see</h3>
+<p class="text-xs text-slate-500 leading-relaxed">Borrowers rate the product and the lender's behaviour, so good lenders and good gear rise to the top.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How it works -->
+<section class="py-16 sm:py-20 bg-white border-t border-slate-100" id="how-it-works">
+<div class="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Simple steps</span>
+<h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">How LendLocal works</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-[#F8F9FF] p-6 rounded-3xl border border-indigo-100 hover:border-indigo-400 transition-all">
+<span class="text-3xl font-bold font-display text-indigo-500/30">01</span>
+<h4 class="text-sm font-bold text-slate-900 mt-2 mb-1">List your gear</h4>
+<p class="text-xs text-slate-500 leading-relaxed">Add a photo, a category and a daily price. Lenders add a UPI ID to get paid.</p>
+</div>
+<div class="bg-[#F8F9FF] p-6 rounded-3xl border border-indigo-100 hover:border-indigo-400 transition-all">
+<span class="text-3xl font-bold font-display text-indigo-500/30">02</span>
+<h4 class="text-sm font-bold text-slate-900 mt-2 mb-1">Rent what you need</h4>
+<p class="text-xs text-slate-500 leading-relaxed">Find an item nearby, add it to your cart and choose how many days you need it.</p>
+</div>
+<div class="bg-[#F8F9FF] p-6 rounded-3xl border border-indigo-100 hover:border-indigo-400 transition-all">
+<span class="text-3xl font-bold font-display text-indigo-500/30">03</span>
+<h4 class="text-sm font-bold text-slate-900 mt-2 mb-1">Pay by UPI</h4>
+<p class="text-xs text-slate-500 leading-relaxed">Scan the lender's QR code, submit your payment reference, and the lender confirms.</p>
+</div>
+<div class="bg-[#F8F9FF] p-6 rounded-3xl border border-indigo-100 hover:border-indigo-400 transition-all">
+<span class="text-3xl font-bold font-display text-indigo-500/30">04</span>
+<h4 class="text-sm font-bold text-slate-900 mt-2 mb-1">Return and rate</h4>
+<p class="text-xs text-slate-500 leading-relaxed">Hand it back, then rate the product and the lender to help the next borrower.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Call to action -->
+<section class="py-16 sm:py-20 bg-[#F8F9FF] border-t border-slate-100">
+<div class="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-8">
+<div class="relative overflow-hidden bg-gradient-to-br from-[#090D16] to-[#1A2345] rounded-3xl p-8 sm:p-12 text-center text-white border border-indigo-900/60 shadow-[0_20px_50px_rgba(9,13,22,0.2)]">
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[480px] h-[240px] bg-indigo-500/25 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 max-w-xl mx-auto space-y-4">
+<h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Got something sitting idle?</h2>
+<p class="text-sm text-indigo-100/80">Put it to work for your neighbours, or find what you need without buying it.</p>
+<div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+<a class="px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold uppercase tracking-wider shadow-md transition-all inline-flex items-center gap-1.5" href="list_item.html">
+<span class="">List an item</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<a class="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider border border-white/20 transition-all" href="index.html#trending-gear">Browse rentals</a>
+</div>
+</div>
+</div>
+</div>
+</section>
 </main>
-
-<!-- Footer -->
-<footer class="w-full bg-[#090D16] text-slate-400 py-10 border-t border-slate-800/80">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-    <img src="images/logo.jpeg" alt="LendLocal" class="h-10 w-auto max-w-[150px] object-contain">
-    <div class="flex items-center gap-6">
-      <a class="hover:text-indigo-300 transition-colors" href="index.html">Home</a>
-      <a class="hover:text-indigo-300 transition-colors" href="help.html">Help</a>
-      <a class="hover:text-indigo-300 transition-colors" href="list_item.html">List an item</a>
-    </div>
-    <p>Rent locally. Save money. Share resources.</p>
-  </div>
+<!-- 8. OBSIDIAN NIGHTSCAPE FOOTER (Matched exactly from index.html) -->
+<footer class="w-full bg-[#090D16] text-slate-200 pt-16 pb-12 border-t border-slate-800/80">
+<div class="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-slate-800">
+<div class="lg:col-span-3 space-y-3">
+<div class="flex items-center mb-4">
+<img alt="LendLocal" class="h-12 w-auto max-w-[180px] object-contain" src="images/logo.jpeg">
+</div>
+<h4 class="text-xs font-bold text-white uppercase tracking-wider font-display">Customer Service</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="help.html">Help Center &amp; FAQ</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="my_rentals.html">Track Active Rental</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="help.html">Return Handover Process</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="help.html">Damage Claim Protection</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="help.html">Contact Pune Support</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4 font-display">Explore Categories</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html#trending-gear">Cameras &amp; Photography</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html#trending-gear">PlayStation &amp; Xbox Consoles</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html#trending-gear">Power Tools &amp; Drills</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html#trending-gear">Tents &amp; Camping Gear</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html#trending-gear">Party Sound &amp; Projectors</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4 font-display">Trust &amp; Safety</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="#">₹50,000 Damage Guarantee</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="verify.html">Neighbor Identity Verification</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="#">Secure OTP Protocol</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="#">Community Guidelines</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-4">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider font-display">Keep in Touch</h4>
+<p class="text-xs text-slate-400 leading-relaxed">
+          Get instant notifications when verified neighbors add new gaming, camera, or tool gear in Pune.
+        </p>
+<form class="space-y-2" onsubmit="event.preventDefault(); alert('Subscribed! Gear drop alerts activated for Pune.');">
+<input class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter your email address" required="" type="email">
+<button class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm" type="submit">
+            Subscribe
+          </button>
+</form>
+</div>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+<p class="">© 2025 LendLocal Technologies India Pvt. Ltd. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors" href="#">Security Standards</a>
+</div>
+</div>
+</div>
 </footer>
 
-</body>
-</html>
+
+
+
+</body></html>
