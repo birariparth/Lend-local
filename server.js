@@ -898,6 +898,29 @@ app.post('/api/payment/:id/reject', async (req, res) => {
     res.status(500).json({ message: 'Server error' });
   }
 });
+// ---------- AI CONDITION CHECK ----------
+const uploadMem = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const ok = ['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype);
+    cb(ok ? null : new Error('Only JPG, PNG or WEBP images are allowed'), ok);
+  }
+});
+
+app.post('/api/assess', uploadMem.single('image'), async (req, res) => {
+  if (!req.file) return res.status(400).json({ message: 'No image uploaded' });
+  try {
+    const form = new FormData();
+    form.append('file', new Blob([req.file.buffer], { type: req.file.mimetype }), req.file.originalname);
+    const r = await fetch('http://127.0.0.1:8000/assess', { method: 'POST', body: form });
+    if (!r.ok) throw new Error('AI service error');
+    res.json(await r.json());
+  } catch (err) {
+    console.error(err);
+    res.status(503).json({ message: 'Condition check unavailable' });
+  }
+});
 
 app.use((err, req, res, next) => {
   if (err instanceof multer.MulterError || String(err.message).startsWith('Only JPG')) {

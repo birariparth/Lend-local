@@ -200,7 +200,7 @@
           <label class="block text-xs font-bold text-slate-700 mb-1.5" for="name">Item name</label>
           <input class="ll-field" id="name" placeholder="e.g. Canon DSLR Camera" type="text"/>
         </div>
-
+        
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5" for="description">Description</label>
           <textarea class="ll-field" id="description" placeholder="Describe the item and its condition"></textarea>
@@ -246,6 +246,13 @@
             <button id="removeImage" type="button">Remove photo</button>
           </div>
         </div>
+      <div id="conditionResult" class="hidden mt-3 p-4 rounded-2xl border border-slate-200 bg-slate-50 text-sm">
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">AI Fault Severity</span>
+          <span id="conditionBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700"></span>
+        </div>
+      <p id="conditionDetails" class="mt-2 text-xs text-slate-600"></p>
+      </div>
 
         <button class="ll-btn" id="submitBtn" onclick="submitItem()" type="button">
           <span>List item</span>
@@ -263,6 +270,64 @@
 </main>
 
 <script>
+  //AI------------
+async function assessImage(file) {
+    const box = document.getElementById("conditionResult");
+    const badge = document.getElementById("conditionBadge");
+    const details = document.getElementById("conditionDetails");
+
+    box.classList.remove("hidden");
+    badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700";
+    badge.textContent = "Checking...";
+    details.textContent = "Analysing the item's condition from your photo.";
+
+    const fd = new FormData();
+    fd.append("image", file);
+
+    try {
+        const res = await fetch("/api/assess", { method: "POST", body: fd });
+        const data = await res.json();
+
+        if (!res.ok) {
+            badge.textContent = "Unavailable";
+            details.textContent = data.message || "Condition check unavailable.";
+            return;
+        }
+
+        // Adjust these keys to match what your Python service returns
+        const severity = String(
+            data.severity ?? data.fault_severity ?? data.condition ?? data.label ?? "Unknown"
+        );
+        const extra = data.description ?? data.details ?? "";
+        const conf = data.confidence !== undefined
+            ? " (confidence: " + (data.confidence <= 1 ? Math.round(data.confidence * 100) : data.confidence) + "%)"
+            : "";
+
+        // Colour by severity keyword
+        const s = severity.toLowerCase();
+        let cls = "bg-slate-200 text-slate-700";
+        if (/(severe|high|major|critical|damaged|bad)/.test(s)) cls = "bg-rose-100 text-rose-700";
+        else if (/(moderate|medium)/.test(s)) cls = "bg-amber-100 text-amber-700";
+        else if (/(minor|low|none|good|no fault|excellent)/.test(s)) cls = "bg-emerald-100 text-emerald-700";
+
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold " + cls;
+        badge.textContent = severity;
+        details.textContent = (extra ? extra + " " : "") + conf;
+    } catch (e) {
+        badge.textContent = "Unavailable";
+        details.textContent = "Condition check unavailable.";
+    }
+}
+document.getElementById("image").addEventListener("change", function () {
+    const file = this.files[0];
+    const box = document.getElementById("conditionResult");
+
+    if (file) {
+        assessImage(file);
+    } else {
+        box.classList.add("hidden");   // image removed, hide the result
+    }
+});
 
     const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
     const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -415,6 +480,7 @@
         if (!ALLOWED_TYPES.includes(file.type)) {
             clearImage();
             showMessage("Please choose a JPG, PNG or WEBP image.", "error");
+            assessImage(file);
             return;
         }
 
