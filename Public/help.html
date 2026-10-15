@@ -203,6 +203,47 @@
 </div>
 </section>
 
+<!-- AI assistant -->
+<section class="py-14 sm:py-16 bg-white border-t border-slate-100" id="assistant">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<div class="mb-6 flex items-end justify-between gap-4">
+<div>
+<span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Instant answers</span>
+<h2 class="text-2xl sm:text-3xl font-bold font-display text-slate-900 tracking-tight mt-1">Ask LendLocal AI</h2>
+<p class="text-sm text-slate-500 mt-1">Ask about renting, listing, payments, ratings and more.</p>
+</div>
+<button class="shrink-0 text-xs font-bold text-slate-500 hover:text-indigo-600 transition-colors" id="chatClear" type="button">Clear chat</button>
+</div>
+
+<div class="bg-[#F8F9FF] rounded-3xl border border-indigo-100 shadow-[0_20px_45px_rgba(9,13,22,0.08)] overflow-hidden">
+
+<div class="px-5 py-3.5 bg-[#090D16] text-white flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-indigo-500/20 text-amber-400 flex items-center justify-center ring-1 ring-indigo-500/40">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<div class="leading-tight">
+<p class="text-sm font-bold font-display">LendLocal AI</p>
+<p class="text-[11px] text-slate-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online</p>
+</div>
+</div>
+
+<div aria-live="polite" class="h-[380px] overflow-y-auto p-5 space-y-4" id="chatLog"></div>
+
+<div class="px-5 pb-4 flex flex-wrap gap-2" id="chatChips"></div>
+
+<form class="flex items-center gap-2 p-4 bg-white border-t border-indigo-100" id="chatForm">
+<input autocomplete="off" class="flex-1 min-w-0 bg-[#F5F7FD] border border-slate-200/90 rounded-full py-2.5 px-5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 focus:bg-white transition-all" id="chatInput" maxlength="500" placeholder="Type your question..." type="text"/>
+<button class="px-6 py-2.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white text-xs font-bold uppercase tracking-wider shadow-md transition-all ring-1 ring-white/10 disabled:opacity-50 disabled:cursor-not-allowed" id="chatSend" type="submit">Send</button>
+</form>
+
+</div>
+
+<p class="mt-3 text-[11px] text-slate-400">AI answers can be wrong. For anything important, email support@lendlocal.com.</p>
+
+</div>
+</section>
+
 <!-- FAQ -->
 <section class="py-16 sm:py-20 bg-white border-t border-slate-100">
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -512,7 +553,173 @@
       if (button) button.setAttribute("aria-expanded", "false");
     }
   });
+    // ---------- LendLocal AI chat ----------
+  const chatLog = document.getElementById("chatLog");
+  const chatForm = document.getElementById("chatForm");
+  const chatInput = document.getElementById("chatInput");
+  const chatSend = document.getElementById("chatSend");
+  const chatChips = document.getElementById("chatChips");
 
+  const SUGGESTIONS = [
+    "How do I list an item?",
+    "How does payment work?",
+    "Why can't I rent an item?",
+    "How do ratings work?"
+  ];
+
+  let chatHistory = [];
+  let chatBusy = false;
+
+  function scrollChat() {
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  // Safe mini-formatter: escapes everything first, then supports **bold**, `code` and bullet lists
+  function formatReply(text) {
+    const esc = String(text).replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+    const inline = s => s
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[12px]">$1</code>');
+
+    let html = "";
+    let listType = null;
+    const closeList = () => {
+      if (listType) { html += "</" + listType + ">"; listType = null; }
+    };
+
+    esc.split("\n").forEach(line => {
+      const bullet = line.match(/^\s*[-*•]\s+(.*)$/);
+      const number = line.match(/^\s*\d+[.)]\s+(.*)$/);
+
+      if (bullet || number) {
+        const type = bullet ? "ul" : "ol";
+        if (listType !== type) {
+          closeList();
+          html += "<" + type + ' class="' + (type === "ul" ? "list-disc" : "list-decimal") + ' pl-5 my-1 space-y-0.5">';
+          listType = type;
+        }
+        html += "<li>" + inline((bullet || number)[1]) + "</li>";
+      } else if (line.trim() === "") {
+        closeList();
+      } else {
+        closeList();
+        html += '<p class="my-1">' + inline(line) + "</p>";
+      }
+    });
+
+    closeList();
+    return html;
+  }
+
+  function addBubble(role, content, isHtml) {
+    const row = document.createElement("div");
+    row.className = "flex " + (role === "user" ? "justify-end" : "justify-start");
+
+    const bubble = document.createElement("div");
+    bubble.className = role === "user"
+      ? "max-w-[85%] px-4 py-2.5 rounded-2xl rounded-br-md bg-[#090D16] text-white text-sm leading-relaxed break-words"
+      : "max-w-[85%] px-4 py-2.5 rounded-2xl rounded-bl-md bg-white border border-indigo-100 text-slate-700 text-sm leading-relaxed shadow-sm break-words";
+
+    if (isHtml) bubble.innerHTML = content;
+    else bubble.textContent = content;
+
+    row.appendChild(bubble);
+    chatLog.appendChild(row);
+    scrollChat();
+    return row;
+  }
+
+  function addTyping() {
+    const row = document.createElement("div");
+    row.className = "flex justify-start";
+    row.innerHTML =
+      '<div class="px-4 py-3 rounded-2xl rounded-bl-md bg-white border border-indigo-100 shadow-sm flex items-center gap-1.5" aria-label="LendLocal AI is typing">' +
+      '<span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-bounce"></span>' +
+      '<span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-bounce" style="animation-delay:.15s"></span>' +
+      '<span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-bounce" style="animation-delay:.3s"></span>' +
+      "</div>";
+    chatLog.appendChild(row);
+    scrollChat();
+    return row;
+  }
+
+  function renderChips() {
+    chatChips.innerHTML = "";
+    chatChips.classList.remove("hidden");
+
+    SUGGESTIONS.forEach(question => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "px-3.5 py-1.5 rounded-full bg-white border border-indigo-100 hover:border-indigo-400 hover:bg-indigo-50 text-xs font-semibold text-slate-700 hover:text-indigo-700 transition-colors";
+      btn.textContent = question;
+      btn.addEventListener("click", () => sendMessage(question));
+      chatChips.appendChild(btn);
+    });
+  }
+
+  function resetChat() {
+    chatHistory = [];
+    chatLog.innerHTML = "";
+    addBubble("assistant", "Hi! I'm LendLocal AI. Ask me how renting, listing, payments or ratings work.", false);
+    renderChips();
+  }
+
+  async function sendMessage(text) {
+    text = String(text || "").trim();
+    if (!text || chatBusy) return;
+
+    chatBusy = true;
+    chatSend.disabled = true;
+    chatChips.classList.add("hidden");
+
+    addBubble("user", text, false);
+    chatHistory.push({ role: "user", content: text });
+    chatInput.value = "";
+    const typing = addTyping();
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: chatHistory.slice(-10) })
+      });
+
+      let data = {};
+      try { data = await res.json(); } catch (e) {}
+      typing.remove();
+
+      if (!res.ok || !data.reply) {
+        chatHistory.pop();
+        addBubble("assistant", data.message || "Sorry, I couldn't answer that right now. Please try again.", false);
+      } else {
+        chatHistory.push({ role: "assistant", content: data.reply });
+        addBubble("assistant", formatReply(data.reply), true);
+      }
+    } catch (e) {
+      typing.remove();
+      chatHistory.pop();
+      addBubble("assistant", "I couldn't reach the server. Please check your connection and try again.", false);
+    } finally {
+      chatBusy = false;
+      chatSend.disabled = false;
+      chatInput.focus();
+    }
+  }
+
+  chatForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    sendMessage(chatInput.value);
+  });
+
+  document.getElementById("chatClear").addEventListener("click", function () {
+    if (!chatBusy) resetChat();
+  });
+
+  resetChat();
+  
   updateProfileMenu();
   updateCartCount();
 

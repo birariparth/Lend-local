@@ -555,6 +555,115 @@ app.delete('/api/favourites/:userId/:itemId', async (req, res) => {
     res.status(500).json({ message: 'Server error' });
   }
 });
+// ---------- HELP CHATBOT (Groq) ----------
+const CHAT_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+
+const CHAT_SYSTEM_PROMPT = `You are LendLocal AI, the help assistant on the LendLocal website.
+
+About LendLocal:
+- LendLocal is a peer-to-peer rental marketplace for neighbours in Pune. People list things they own and rent them out per day; others rent them.
+- Accounts: anyone can register. There are two account types, customer and lender. Only lenders can list items, and lenders add a UPI ID when they register so they can get paid.
+- Browsing: the homepage shows listed items. Use the search bar, the category row, the "Top Rated" and "Under ₹300" filters, and the sort menu (price, newest, top rated, nearest if location is allowed). Each card shows Available, Rented or Reserved. Clicking an item opens its details.
+- Listing an item: lenders click "List item", then enter the name, category, price per day, a description and an optional photo (JPG, PNG or WEBP, up to 5 MB). Lenders manage their items under My Listings.
+- Renting: add the item to the cart (or press Rent Now), then continue to rent from the cart and choose the number of days. A UPI QR code for the lender is shown; the customer pays with any UPI app, then enters the 12-digit UTR (transaction reference) on the site. The lender confirms the payment and the item becomes Rented. The item is held for 15 minutes while someone is paying. If time runs out, the payment is cancelled, or the lender rejects it, the item becomes available again.
+- Rules: you cannot rent your own item, and items that are Rented or Reserved cannot be added to the cart.
+- Ratings: after a rental with a confirmed payment, the customer can rate the product and the lender's behaviour from 1 to 5 stars. Item cards show the average rating.
+- Favourites: the heart icon on an item saves it. Saved items are under Favourites in the profile menu.
+- Profile menu (click the profile icon): My Profile, My Rentals, My Listings, My Cart, Favourites, Verify Identity and Help.
+- Verify Identity is currently a demo feature. It does not check documents against any real government database.
+- Support email: support@lendlocal.com
+
+Rules for your answers:
+- Be friendly and concise: usually under 100 words. Plain sentences, short bullet lists and **bold** are fine. No tables or headings.
+- Only use the facts above. If something is not covered (for example refunds, disputes, insurance, damage guarantees, security deposits, delivery or OTP handovers), say you don't have details on that and suggest contacting support@lendlocal.com. Never invent policies, prices or features.
+- You cannot see or change anyone's account, orders or payments, and you cannot perform actions for the user. Tell them where to click instead.
+- Never ask for passwords, UPI PINs, card numbers, or Aadhaar/PAN numbers, and tell users not to share them.
+- Stay on LendLocal topics. Politely decline anything unrelated.`;
+
+// Simple limit: 20 messages per 10 minutes per visitor, so nobody can burn through your Groq quota
+const chatHits = new Map();
+
+function chatRateLimited(ip) {
+  const now = Date.now();
+  const windowMs = 10 * 60 * 1000;
+  const recent = (chatHits.get(ip) || []).filter(t => now - t < windowMs);
+  if (recent.length >= 20) {
+    chatHits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  chatHits.set(ip, recent);
+  return false;
+}
+
+// Forget old entries so the map does not grow forever
+setInterval(() => {
+  const now = Date.now();
+  for (const [ip, times] of chatHits) {
+    const recent = times.filter(t => now - t < 10 * 60 * 1000);
+    if (recent.length) chatHits.set(ip, recent);
+    else chatHits.delete(ip);
+  }
+}, 10 * 60 * 1000).unref();
+
+app.post('/api/chat', async (req, res) => {
+  if (!process.env.GROQ_API_KEY) {
+    return res.status(503).json({ message: 'The assistant is not set up yet. Please check the FAQs below or contact support.' });
+  }
+  if (chatRateLimited(req.ip)) {
+    return res.status(429).json({ message: 'You are sending messages very quickly. Please wait a few minutes and try again.' });
+  }
+
+  // Only user and assistant messages are accepted from the browser, never "system"
+  const incoming = Array.isArray(req.body?.messages) ? req.body.messages : [];
+  const messages = incoming
+    .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+    .slice(-10)
+    .map(m => ({ role: m.role, content: m.content.trim().slice(0, 1000) }));
+
+  if (messages.length === 0 || messages[messages.length - 1].role !== 'user') {
+    return res.status(400).json({ message: 'Please type a question.' });
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25000);
+
+  try {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + process.env.GROQ_API_KEY
+      },
+      body: JSON.stringify({
+        model: CHAT_MODEL,
+        temperature: 0,
+        max_completion_tokens: 1500,
+        messages: [{ role: 'system', content: CHAT_SYSTEM_PROMPT }, ...messages]
+      }),
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      const detail = await response.text();
+      console.error('Groq API error', response.status, detail.slice(0, 300));
+      return res.status(502).json({ message: "Sorry, I couldn't answer that right now. Please try again in a moment." });
+    }
+
+    const data = await response.json();
+    const reply = String(data.choices?.[0]?.message?.content || '').trim();
+
+    if (!reply) {
+      return res.status(502).json({ message: "Sorry, I couldn't come up with an answer. Please try rephrasing your question." });
+    }
+    res.json({ reply });
+  } catch (err) {
+    console.error('Chat error:', err.name === 'AbortError' ? 'request timed out' : err);
+    res.status(502).json({ message: "Sorry, I couldn't answer that right now. Please try again in a moment." });
+  } finally {
+    clearTimeout(timer);
+  }
+});
 
 // ---------- UPI QR PAYMENTS ----------
 
