@@ -1,1115 +1,603 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>My Cart - LendLocal</title>
-
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <style>
-
-        html {
-            scrollbar-gutter: stable;
-            scrollbar-width: none;
-        }
-
-        html::-webkit-scrollbar {
-            display: none;
-        }
-
-        body {
-            overflow-x: hidden;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #F3F4F6;
-            color: #1F2937;
-        }
-
-        nav{
-            background:#FFFFFF;
-            height:80px;
-            padding:0 30px;
-            border-bottom:1px solid #E5E7EB;
-            display:flex;
-            align-items:center;
-            box-shadow:0 2px 10px rgba(0,0,0,.05);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            flex-shrink: 0;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 70px;
-            width: auto;
-            display: block;
-            object-fit: contain;
-        }
-
-        .location-box{
-            display:flex;
-            align-items:center;
-            gap:8px;
-            padding:0 18px;
-            height:50px;
-            margin-left:30px;
-            background:white;
-            border:1px solid #D1D5DB;
-            border-radius:999px;
-            cursor:pointer;
-            font-weight:500;
-            color:#111827;
-        }
-
-        .nav-search{
-            display:flex;
-            align-items:center;
-            flex:1;
-            max-width:550px;
-            margin-right:15px;
-            height:50px;
-            margin-left:15px;
-            background:white;
-            border:1px solid #D1D5DB;
-            border-radius:999px;
-            overflow:hidden;
-        }
-
-        .search-icon {
-            padding-left: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .search-icon img {
-            width: 20px;
-            height: 20px;
-            object-fit: contain;
-            display: block;
-        }
-
-        .nav-search>*{
-            height:100%;
-            display:flex;
-            align-items:center;
-        }
-
-        .nav-search input{
-            flex: 1;
-            min-width:0;
-            height: 100%;
-            border: none;
-            outline: none;
-            padding: 0 20px;
-            font-size: 16px;
-        }
-
-        .nav-search input:focus {
-            outline: none;
-            box-shadow: none;
-        }
-
-
-        .radius{
-            display:flex;
-            align-items:center;
-            gap:6px;
-            padding:0 14px;
-            height:100%;
-            border-left:1px solid #E5E7EB;
-            white-space:nowrap;
-            color:#111827;
-            font-size:15px;
-            font-weight:500;
-        }
-
-        .nav-search button{
-            width:46px;
-            height:46px;
-            border:none;
-            border-radius:100%;
-            background:#2563EB;
-            color:white;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            margin-right:2px;
-            cursor:pointer;
-        }
-
-        .nav-search button:hover {
-            background-color: #0891B2;
-        }
-
-        .cart-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-left: auto;
-            margin-right: 12px;
-            padding: 8px;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-        }
-
-        .cart-container:hover {
-            background-color: rgba(6,182,212,.18);
-            transform: translateY(-2px);
-        }
-
-        .cart-icon{
-        color:#111827;
-        width:24px;
-        height:24px;
-        }
-
-        .cart-count {
-            position: absolute;
-            top: 0;
-            right: 0;
-            background-color: #e53935;
-            color: white;
-            font-size: 11px;
-            font-weight: bold;
-            min-width: 18px;
-            height: 18px;
-            padding: 0 5px;
-            border-radius: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 2px;
-            white-space: nowrap;
-        }
-
-        .nav-links a{
-            display:flex;
-            align-items:center;
-            gap:3px;
-            text-decoration:none;
-            color:#111827;
-            font-weight:500;
-            font-size:15px;
-            padding:10px 10px;
-            border-radius:6px;
-            transition:0.2s;
-        }
-
-        .nav-links a svg{
-            width:18px;
-            height:18px;
-        }
-
-        .sell-btn{
-            display:flex;
-            align-items:center;
-            gap:8px;
-            background:#2563EB;
-            color:white;
-            border:none;
-            border-radius:50px;
-            padding:10px 20px;
-            margin-left: 15px;
-            margin-right: 15px;
-            font-size:15px;
-            font-weight:600;
-            cursor:pointer;
-            transition:0.3s;
-        }
-
-        .sell-btn:hover{
-            background:#1D4ED8;
-        }
-
-        .nav-links a:hover {
-            background:#EFF6FF;
-            color:#2563EB;
-            transform: translateY(-1px);
-        }
-
-        #userArea {
-            display: flex;
-            align-items: center;
-        }
-
-        .profile-container{
-            position:relative;
-            margin-left:10px;
-        }
-
-        .profile-btn{
-            display:flex;
-            align-items:center;
-            gap:8px;
-            background:white;
-            border:1px solid transparent;
-            border-radius:999px;
-            padding:10px 14px;
-            cursor:pointer;
-            transition:.2s;
-            font-size:15px;
-            font-weight:500;
-            color:#111827;
-        }
-
-        .profile-btn span{
-            max-width:60px;
-            overflow:hidden;
-            text-overflow:ellipsis;
-            white-space:nowrap;
-            display:inline-block;
-        }
-
-        .profile-btn:hover{
-            background:#EFF6FF;
-            color:#2563EB;
-        }
-
-        .profile-btn svg{
-            width:20px;
-            height:20px;
-        }
-
-        .profile-arrow{
-            width:16px;
-            height:16px;
-        }
-
-        .profile-dropdown{
-            position:absolute;
-            top:58px;
-            right:0;
-            width:260px;
-            background:white;
-            border:1px solid #E5E7EB;
-            border-radius:14px;
-            box-shadow:0 12px 28px rgba(0,0,0,.12);
-            display:none;
-            overflow:hidden;
-            z-index:1000;
-        }
-
-        .profile-header{
-            display:flex;
-            align-items:center;
-            gap:12px;
-            padding:18px;
-        }
-
-        .profile-header svg{
-            width:42px;
-            height:42px;
-            color:#2563EB;
-        }
-
-        .profile-header h4{
-            font-size:16px;
-            margin-bottom:3px;
-        }
-
-        .profile-header p{
-            font-size:13px;
-            color:#6B7280;
-        }
-
-        .profile-dropdown hr{
-            border:none;
-            border-top:1px solid #E5E7EB;
-        }
-
-        .profile-dropdown a{
-            display:flex;
-            align-items:center;
-            gap:12px;
-            padding:14px 18px;
-            text-decoration:none;
-            color:#111827;
-            transition:.2s;
-        }
-
-        .profile-dropdown a:hover{
-            background:#EFF6FF;
-            color:#2563EB;
-        }
-
-        .profile-dropdown a svg{
-            width:18px;
-            height:18px;
-        }
-
-        .logout{
-            color:#DC2626 !important;
-        }
-
-        .logout:hover{
-            background:#FEF2F2 !important;
-        }
-
-        .page {
-            width: 85%;
-            max-width: 1100px;
-            margin: 55px auto 70px;
-        }
-
-        .back {
-            margin-bottom: 25px;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 9px 15px;
-            background: #FFFFFF;
-            border: 1px solid #E5E7EB;
-            border-radius: 10px;
-            color: #374151;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-            transition: all 0.2s ease;
-        }
-
-        .back-link svg {
-            width: 18px;
-            height: 18px;
-            color: #2563EB;
-            transition: transform 0.2s ease;
-        }
-
-        .back-link:hover {
-            background: #EFF6FF;
-            border-color: #BFDBFE;
-            color: #2563eb;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.10);
-        }
-
-        .back-link:hover svg {
-            transform: translateX(-3px);
-        }
-
-        .back-link:active {
-            transform: translateY(0);
-            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.08);
-        }
-        .page-title {
-            margin-bottom: 25px;
-        }
-
-        .page-title h1 {
-            font-size: 32px;
-            margin-bottom: 6px;
-        }
-
-        .page-title p {
-            color: #6B7280;
-        }
-
-        .cart-layout {
-            display: grid;
-            grid-template-columns: 1fr 320px;
-            gap: 25px;
-        }
-
-        .cart-items {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .cart-item {
-            background: #FFFFFF;
-            border: 1px solid #E5E7EB;
-            border-radius: 16px;
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,.04);
-            transition: all .25s ease;
-        }
-
-        .cart-item:hover {
-            transform: translateY(-2px);
-            border-color: #BFDBFE;
-            box-shadow: 0 10px 25px rgba(37,99,235,.10);
-        }
-
-        .item-info {
-            flex: 1;
-        }
-
-        .item-info h3 {
-            margin-bottom: 7px;
-            color: #111827;
-        }
-
-        .item-price {
-            color: #2563EB;
-            font-weight: 700;
-            font-size: 17px;
-        }
-
-        .item-price span {
-            color: #6B7280;
-            font-weight: normal;
-            font-size: 14px;
-        }
-
-        .remove-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            border: 1px solid #FECACA;
-            background: #FFF7F7;
-            color: #DC2626;
-            padding: 10px 15px;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all .2s ease;
-        }
-
-        .remove-btn svg {
-            width: 17px;
-            height: 17px;
-        }
-
-        .remove-btn:hover {
-            background: #DC2626;
-            border-color: #DC2626;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 12px rgba(220,38,38,.20);
-        }
-
-        .summary {
-            background: #FFFFFF;
-            border: 1px solid #E5E7EB;
-            border-radius: 16px;
-            padding: 26px;
-            height: fit-content;
-            box-shadow: 0 6px 18px rgba(0,0,0,.05);
-            transition: all .25s ease;
-        }
-
-        .summary:hover {
-            border-color: #BFDBFE;
-            box-shadow: 0 12px 28px rgba(37,99,235,.09);
-        }
-
-        .summary h2 {
-            margin-bottom: 20px;
-        }
-
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-            color: #6B7280;
-        }
-
-        .summary-total {
-            border-top: 1px solid #E5E7EB;
-            padding-top: 18px;
-            margin-top: 18px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 21px;
-            font-weight: 700;
-            color: #111827;
-        }
-
-        .summary-total span:last-child {
-            color: #2563EB;
-        }
-
-        .checkout-btn {
-            width: 100%;
-            margin-top: 20px;
-            padding: 14px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #2563EB, #3B82F6);
-            color: white;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all .25s ease;
-            box-shadow: 0 5px 12px rgba(37,99,235,.18);
-        }
-
-        .checkout-btn:hover {
-            background: linear-gradient(135deg, #1D4ED8, #2563EB);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 18px rgba(37,99,235,.25);
-        }
-
-        .checkout-btn:active {
-            transform: translateY(0);
-        }
-
-        .clear-btn {
-            width: 100%;
-            margin-top: 10px;
-            padding: 12px;
-            border: 1px solid #E5E7EB;
-            border-radius: 10px;
-            background: #FFFFFF;
-            color: #DC2626;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all .2s ease;
-        }
-
-        .clear-btn:hover {
-            background: #FEF2F2;
-            border-color: #FECACA;
-            transform: translateY(-1px);
-        }
-
-        .empty-cart {
-            background: white;
-            border: 1px dashed #D1D5DB;
-            border-radius: 16px;
-            padding: 70px 20px;
-            text-align: center;
-        }
-
-        .empty-cart svg {
-            width: 55px;
-            height: 55px;
-            color: #9CA3AF;
-            margin-bottom: 15px;
-        }
-
-        .empty-cart h2 {
-            margin-bottom: 8px;
-        }
-
-        .empty-cart p {
-            color: #6B7280;
-            margin-bottom: 20px;
-        }
-
-        .browse-btn {
-            display: inline-block;
-            padding: 11px 20px;
-            background: #2563EB;
-            color: white;
-            text-decoration: none;
-            border-radius: 9px;
-            font-weight: 600;
-        }
-
-        footer {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
-
-        @media (max-width: 850px) {
-
-            .cart-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-        }
-
-    </style>
-
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>My Cart - LendLocal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#090d16",
+            "obsidian-surface": "#0f172a",
+            "electric-violet": "#6366f1",
+            "electric-violet-hover": "#4f46e5",
+            "neon-violet": "#818cf8",
+            primary: "#4f46e5",
+            "primary-container": "#6366f1",
+            "on-primary": "#ffffff",
+            secondary: "#f59e0b",
+            "secondary-container": "#fbbf24",
+            surface: "#ffffff",
+            background: "#f8f9ff"
+          },
+          fontFamily: {
+            sans: ["'Plus Jakarta Sans'", "sans-serif"],
+            display: ["'Space Grotesk'", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
+    ::-webkit-scrollbar { display: none; }
+
+    .neo-grid-bg {
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+        linear-gradient(to right, rgba(226, 232, 255, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 255, 0.55) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+  </style>
 </head>
-<body>
-
-    <!-- Navigation -->
-
-    <nav>
-
-        <a href="index.html" class="logo">
-            <img src="images/logo.jpeg" alt="LendLocal Logo">
-        </a>
-
-        <div class="location-box">
-            <i data-lucide="map-pin"></i>
-            <span>Pune</span>
-            <i data-lucide="chevron-down"></i>
-        </div>
-
-        <form class="nav-search" onsubmit="searchItems(); return false;">
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search items near you..."
-            >
-
-            <button type="submit">
-                <i data-lucide="search"></i>
-            </button>
-        </form>
-
-        <div class="cart-container" onclick="openCart()">
-            <i data-lucide="shopping-cart" class="cart-icon"></i>
-            <span id="cartCount" class="cart-count">0</span>
-        </div>
-
-        <div class="nav-links">
-
-            <a href="help.html">
-                <i data-lucide="circle-help"></i>
-                <span>Help</span>
+<body class="bg-[#F8F9FF] text-slate-900 antialiased selection:bg-indigo-500 selection:text-white flex flex-col min-h-screen">
+<!-- Micro-Toast for Cart Notifications -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 bg-[#090D16] border border-indigo-500/30 text-white px-5 py-3.5 rounded-full shadow-[0_12px_36px_rgba(9,13,22,0.45)] backdrop-blur-md" id="action-toast">
+<span class="material-symbols-outlined text-amber-400" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-xs sm:text-sm font-semibold tracking-wide" id="toast-message">Cart updated!</span>
+</div>
+<!-- 1. TOP NAVIGATION & HEADER (Identical to index.html) -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
+<div class="w-full px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
+<!-- Brand Logo -->
+<div class="flex items-center shrink-0">
+<a class="flex items-center" href="index.html">
+<img alt="LendLocal" class="h-14 w-auto max-w-[180px] object-contain" src="images/logo.jpeg">
+</a>
+</div>
+<!-- Location / Delivery Pill -->
+<div class="hidden lg:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#F4F6FF] border border-indigo-100 text-slate-700 cursor-pointer hover:bg-indigo-50 transition-colors shrink-0">
+<span class="material-symbols-outlined text-indigo-600 text-[18px]">near_me</span>
+<div class="text-left leading-tight">
+<span class="block text-[11px] text-[#090D16] font-bold">Pune (Within 5 km)</span>
+<span class="block text-[10px] text-slate-500 font-medium">Hyperlocal Hub • &lt;30m Handover</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[16px]">expand_more</span>
+</div>
+<!-- Centered Neo-Tech Pill Search Bar -->
+<div class="flex-1 max-w-xl mx-2">
+<div class="relative flex items-center w-full">
+<input class="w-full bg-[#F5F7FD] border border-slate-200/90 rounded-full py-2.5 pl-5 pr-12 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 focus:bg-white transition-all shadow-inner" id="searchInput" onkeydown="if(event.key === 'Enter') searchItems()" placeholder="Search Rentals near you..." type="text">
+<button class="absolute right-1.5 w-8 h-8 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white flex items-center justify-center transition-all shadow-sm" onclick="searchItems()" type="button">
+<span class="material-symbols-outlined text-[17px]">search</span>
+</button>
+</div>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+<a class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#090D16] hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm ring-1 ring-white/10" href="list_item.html">
+<span class="material-symbols-outlined text-[16px] text-amber-400">add_circle</span>
+<span class="">List item</span>
+</a>
+<a class="hidden sm:inline-block text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="about.html">
+        About Us
+      </a>
+<button class="relative flex items-center justify-center w-10 h-10 rounded-full bg-[#F5F7FD] hover:bg-indigo-50 text-indigo-600 border border-indigo-200 transition-colors" onclick="openCart()" title="View Cart">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center shadow-[0_2px_8px_rgba(99,102,241,0.5)]" id="cart-counter">0</span>
+</button>
+<!-- Profile Menu -->
+<div class="relative" id="userArea">
+<button aria-expanded="false" aria-label="Open profile menu" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F5F7FD] border border-indigo-100 hover:bg-indigo-50 transition-colors max-w-[190px]" id="profileBtn" onclick="toggleProfileMenu(event)" type="button">
+<span class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#090D16] to-[#1E293B] text-white flex items-center justify-center shadow-sm ring-2 ring-indigo-500/20">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</span>
+<span class="block min-w-0 max-w-[80px] truncate text-xs font-bold text-slate-800" id="navbarUsername">Guest</span>
+<span class="material-symbols-outlined text-[16px] text-slate-400 shrink-0">expand_more</span>
+</button>
+<div class="hidden absolute right-0 top-full mt-3 w-64 bg-white rounded-2xl border border-indigo-100 shadow-[0_20px_40px_rgba(9,13,22,0.15)] z-50 overflow-hidden" id="profileDropdown">
+<div class="px-4 py-4 bg-[#F8F9FF] border-b border-indigo-50">
+<p class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Greetings</p>
+<p class="text-sm font-bold font-display text-slate-900 truncate" id="profileUserName">Guest User</p>
+</div>
+<div class="p-2">
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="profile.html">
+<span class="material-symbols-outlined text-[18px]">person</span>
+              My Profile
             </a>
-
-            <a href="my_rentals.html">
-                <i data-lucide="package"></i>
-                <span>My Rentals</span>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="my_rentals.html">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+              My Rentals
             </a>
-
-            <button class="sell-btn">
-                <i data-lucide="plus"></i>
-                <span>List Item</span>
-            </button>
-
-            <span id="userArea">
-
-                <a href="login.html">
-                    <i data-lucide="user-round"></i>
-                    <span>Login</span>
-                </a>
-
-            </span>
-
-        </div>
-
-    </nav>
-
-    <div class="page">
-
-        <div class="back">
-            <a href="index.html" class="back-link">
-                <i data-lucide="arrow-left"></i>
-                Back to listings
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="my_listings.html">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+              My Listings
             </a>
-        </div>
-
-        <div class="page-title">
-            <h1>My Cart</h1>
-            <p>Review the items you want to rent.</p>
-        </div>
-
-        <div id="cartContent"></div>
-
-    </div>
-
-    <!-- Footer -->
-
-    <footer>
-
-        <h3>LendLocal</h3>
-
-        <p>
-            Rent locally. Save money. Share resources.
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-indigo-600 bg-indigo-50/70 font-bold transition-colors" href="cart.html">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+              My Cart
+            </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="favourites.html">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+              Favourites
+            </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="verify.html">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+              Verify Identity
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="help.html">
+<span class="material-symbols-outlined text-[18px]">help</span>
+              Help
+            </a>
+<a class="sm:hidden flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="about.html">
+<span class="material-symbols-outlined text-[18px]">info</span>
+              About Us
+            </a>
+</div>
+<div class="p-2 border-t border-slate-100">
+<button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-colors" id="profileAuthBtn" onclick="handleProfileAuth()" type="button">
+<span class="material-symbols-outlined text-[18px]" id="profileAuthIcon">logout</span>
+<span id="profileAuthText" class="">Logout</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sub-header Category Navigation Row -->
+<div class="bg-white/80 border-t border-indigo-50 overflow-x-auto scrollbar-none">
+<div class="w-full px-4 sm:px-6 lg:px-8 h-12 flex items-center gap-7 text-xs font-semibold text-slate-600 whitespace-nowrap">
+<a class="flex items-center gap-1.5 font-bold text-indigo-600 hover:text-indigo-800" href="index.html">
+<span class="material-symbols-outlined text-[17px]">hub</span>
+<span class="">All Categories</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</a>
+<a class="hover:text-indigo-600 transition-colors flex items-center gap-1" href="index.html#trending-gear">
+<span class="">Cameras &amp; Lenses</span>
+</a>
+<a class="hover:text-indigo-600 transition-colors flex items-center gap-1" href="index.html#trending-gear">
+<span class="">Gaming &amp; VR</span>
+</a>
+<a class="hover:text-indigo-600 transition-colors flex items-center gap-1" href="index.html#trending-gear">
+<span class="">Power Tools &amp; DIY</span>
+</a>
+<a class="hover:text-indigo-600 transition-colors flex items-center gap-1" href="index.html#trending-gear">
+<span class="">Camping &amp; Travel</span>
+</a>
+<a class="hover:text-indigo-600 transition-colors flex items-center gap-1" href="index.html#trending-gear">
+<span class="">Audio Gear</span>
+</a>
+<a class="hover:text-indigo-600 transition-colors flex items-center gap-1" href="index.html#trending-gear">
+<span class="">Party &amp; Events</span>
+</a>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT AREA -->
+<main class="flex-1 w-full neo-grid-bg py-10 sm:py-14">
+<div class="w-full px-4 sm:px-6 lg:px-8">
+<!-- Top Action Breadcrumb Bar -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pb-8 border-b border-indigo-100/60"><div class="space-y-3"><a class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200/90 text-xs font-bold text-slate-700 hover:text-indigo-600 hover:border-indigo-300 shadow-sm transition-all group" href="index.html"><span class="material-symbols-outlined text-[17px] text-indigo-600 group-hover:-translate-x-0.5 transition-transform">arrow_back</span><span class="">Back to Pune Listings</span></a><div class="flex flex-wrap items-center gap-3 pt-1"><h1 class="text-4xl sm:text-5xl font-extrabold font-display text-slate-900 tracking-tight">Your Rental Cart</h1><span class="px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold font-display shadow-sm" id="cartBadgeCount">0 items</span></div><p class="text-sm sm:text-base text-slate-500 max-w-2xl leading-relaxed">Review your reserved neighborhood gear, set rental duration, and verify doorstep OTP handover details across Pune.</p></div><div class="flex flex-wrap items-center gap-2.5 sm:gap-3"></div></div>
+<!-- Dynamic Cart Container -->
+<div id="cartContent"><div class="max-w-4xl mx-auto space-y-12"><div class="relative bg-white rounded-3xl p-8 sm:py-16 sm:px-12 text-center border border-indigo-100 shadow-[0_20px_50px_rgba(99,102,241,0.08)] overflow-hidden"><div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div><div class="relative flex items-center justify-center mx-auto mb-6"><div class="w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-600 to-indigo-400 text-white flex items-center justify-center shadow-[0_12px_30px_rgba(99,102,241,0.4)] ring-8 ring-indigo-50"><span class="material-symbols-outlined text-[44px]">shopping_bag</span></div></div><h2 class="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 mb-3 tracking-tight">Your Rental Cart is Empty</h2><p class="text-sm sm:text-base text-slate-500 max-w-lg mx-auto mb-8 leading-relaxed">You haven't reserved any gear yet. Discover top-rated cameras, gaming consoles, tools, and outdoor kits available for instant 30-min handover across Pune.</p><div class="mb-8"></div><div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8"><a href="index.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white font-bold text-xs uppercase tracking-widest shadow-[0_12px_28px_rgba(9,13,22,0.35)] transition-all ring-1 ring-white/10 group"><span class="">Explore Nearby Gear in Pune</span><span class="material-symbols-outlined text-[18px] text-amber-400 group-hover:translate-x-1 transition-transform">arrow_forward</span></a><a href="index.html#trending-gear" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-xs transition-colors">View Trending Deals</a></div></div><div><div class="flex items-center justify-between mb-6 px-1"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-indigo-600 text-[22px]">local_fire_department</span><h3 class="text-xl font-bold font-display text-slate-900">Recommended Rentals in Pune</h3></div><a href="index.html" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors flex items-center gap-1"><span class="">Browse all gear</span><span class="material-symbols-outlined text-[16px]">chevron_right</span></a></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div></div></div></div>
+</div>
+</main>
+<!-- 8. OBSIDIAN NIGHTSCAPE FOOTER (Identical to index.html) -->
+<footer class="w-full bg-[#090D16] text-slate-200 pt-16 pb-12 border-t border-slate-800/80 mt-auto">
+<div class="w-full px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-slate-800">
+<div class="lg:col-span-3 space-y-3">
+<div class="flex items-center mb-4">
+<img alt="LendLocal" class="h-12 w-auto max-w-[180px] object-contain" src="images/logo.jpeg">
+</div>
+<h4 class="text-xs font-bold text-white uppercase tracking-wider font-display">Customer Service</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="help.html">Help Center &amp; FAQ</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="my_rentals.html">Track Active Rental</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="#">Return Handover Process</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="#">Damage Claim Protection</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="#">Contact Pune Support</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4 font-display">Explore Categories</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html#trending-gear">Cameras &amp; Photography</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html#trending-gear">PlayStation &amp; Xbox Consoles</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html#trending-gear">Power Tools &amp; Drills</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html#trending-gear">Tents &amp; Camping Gear</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="index.html#trending-gear">Party Sound &amp; Projectors</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4 font-display">Trust &amp; Safety</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="#">₹50,000 Damage Guarantee</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="verify.html">Neighbor Identity Verification</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="#">Secure OTP Protocol</a></li>
+<li class=""><a class="hover:text-indigo-300 transition-colors" href="#">Community Guidelines</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-4">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider font-display">Keep in Touch</h4>
+<p class="text-xs text-slate-400 leading-relaxed">
+          Get instant notifications when verified neighbors add new gaming, camera, or tool gear in Pune.
         </p>
-
-    </footer>
-
-
+<form class="space-y-2" onsubmit="event.preventDefault(); showToast('Subscribed! Gear drop alerts activated for Pune.');">
+<input class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter your email address" required="" type="email">
+<button class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm" type="submit">
+            Subscribe
+          </button>
+</form>
+</div>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+<p class="">© 2025 LendLocal Technologies India Pvt. Ltd. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors" href="#">Security Standards</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Preserved JavaScript Application Logic and APIs -->
 <script>
+  function getCart() {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+  }
 
-    function getCart() {
-        return JSON.parse(localStorage.getItem("cart")) || [];
+  function saveCart(cart) {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("action-toast");
+    const toastMsg = document.getElementById("toast-message");
+    if (!toast || !toastMsg) return;
+    toastMsg.innerText = msg;
+    toast.classList.remove("translate-y-24", "opacity-0");
+    toast.classList.add("translate-y-0", "opacity-100");
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+      toast.classList.add("translate-y-24", "opacity-0");
+      toast.classList.remove("translate-y-0", "opacity-100");
+    }, 2600);
+  }
+
+  function updateCartCount() {
+    const cart = getCart();
+    const count = cart.length;
+    const counter = document.getElementById("cart-counter");
+    if (counter) counter.textContent = count;
+    const badge = document.getElementById("cartBadgeCount");
+    if (badge) badge.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+  }
+
+  function safeText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function displayCart() {
+    const cart = getCart();
+    const cartContent = document.getElementById("cartContent");
+    if (!cartContent) return;
+
+    if (cart.length === 0) {
+      cartContent.innerHTML = `
+        <div class="w-full bg-white rounded-3xl p-8 sm:p-12 text-center border border-indigo-100 shadow-[0_15px_40px_rgba(9,13,22,0.06)] my-6">
+          <div class="w-20 h-20 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center mx-auto mb-5 shadow-sm">
+            <span class="material-symbols-outlined text-[40px]">remove_shopping_cart</span>
+          </div>
+          <h2 class="text-2xl font-bold font-display text-slate-900 mb-2">Your cart is empty</h2>
+          <p class="text-sm text-slate-500 max-w-md mx-auto mb-8 leading-relaxed">
+            You haven't reserved any neighborhood gear yet. Browse camera rigs, gaming consoles, or outdoor kits available right now in Pune.
+          </p>
+          <a href="index.html" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white font-bold text-xs uppercase tracking-widest shadow-[0_10px_25px_rgba(9,13,22,0.3)] transition-all ring-1 ring-white/10 hover:shadow-indigo-500/25">
+            <span>Browse Gear in Pune</span>
+            <span class="material-symbols-outlined text-[18px] text-amber-400">arrow_forward</span>
+          </a>
+        </div>
+      `;
+      updateCartCount();
+      return;
     }
 
+    let subtotal = 0;
+    cart.forEach(item => {
+      subtotal += Number(item.price) || 0;
+    });
 
-    function saveCart(cart) {
-        localStorage.setItem("cart", JSON.stringify(cart));
-    }
+    let itemsHTML = "";
+    cart.forEach((item, index) => {
+      const price = Number(item.price) || 0;
+      const imgUrl = item.image_url || item.image || "https://placehold.co/600x430?text=Gear+Item";
+      const category = item.category || "Rental Gear";
+      const owner = item.owner || "Verified Lender";
 
+      itemsHTML += `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 hover:border-indigo-300 shadow-[0_4px_20px_rgba(9,13,22,0.04)] hover:shadow-[0_12px_32px_rgba(99,102,241,0.09)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-5 group">
+          <div class="flex items-center gap-4 sm:gap-5 min-w-0">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#F8F9FF] border border-indigo-50 overflow-hidden shrink-0 relative">
+              <img src="${safeText(imgUrl)}" alt="${safeText(item.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null;this.src='https://placehold.co/600x430?text=Item'"/>
+            </div>
+            <div class="min-w-0 space-y-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold uppercase tracking-wider">
+                ${safeText(category)}
+              </span>
+              <h3 class="text-base sm:text-lg font-bold font-display text-slate-900 truncate">
+                ${safeText(item.name)}
+              </h3>
+              <p class="text-xs text-slate-400 flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px] text-indigo-500">person</span>
+                <span>Lender: ${safeText(owner)}</span>
+                <span class="text-emerald-600 font-semibold">• Pune Verified</span>
+              </p>
+              <div class="sm:hidden pt-1">
+                <span class="text-lg font-bold font-display text-indigo-600">₹${price}</span>
+                <span class="text-xs text-slate-400">/ day</span>
+              </div>
+            </div>
+          </div>
 
-    function updateCartCount() {
+          <div class="flex items-center justify-between sm:justify-end gap-5 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
+            <div class="hidden sm:block text-right">
+              <span class="text-xl font-bold font-display text-indigo-600">₹${price}</span>
+              <span class="text-xs text-slate-400 block font-medium">/ day</span>
+            </div>
+            <button 
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/80 transition-all hover:scale-105 active:scale-95"
+              onclick="removeItem(${index})"
+              title="Remove item"
+              type="button"
+            >
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+              <span>Remove</span>
+            </button>
+          </div>
+        </div>
+      `;
+    });
 
-        const cart = getCart();
+    cartContent.innerHTML = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Cart Items Column -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex items-center justify-between px-2">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Rental Package Items (${cart.length})</span>
+            <button onclick="clearCart()" class="text-xs font-bold text-slate-500 hover:text-rose-600 transition-colors flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">remove_done</span>
+              <span>Clear Cart</span>
+            </button>
+          </div>
+          <div class="space-y-3.5">
+            ${itemsHTML}
+          </div>
 
-        document.getElementById("cartCount").textContent = cart.length;
+          <!-- Neighbor Pickup Notice -->
+          <div class="p-4 rounded-2xl bg-white border border-indigo-100/90 shadow-sm flex items-start gap-3 mt-6">
+            <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 border border-amber-200">
+              <span class="material-symbols-outlined text-[18px]">handshake</span>
+            </div>
+            <div class="text-xs text-slate-600 space-y-0.5">
+              <p class="font-bold text-slate-900">Contactless Neighborhood Handover</p>
+              <p>Each rental is protected by LendLocal's ₹50,000 community damage guarantee. Handover happens via 4-digit doorstep OTP in Pune within 5 km.</p>
+            </div>
+          </div>
+        </div>
 
-    }
-
-
-    function displayCart() {
-
-        const cart = getCart();
-
-        const cartContent =
-            document.getElementById("cartContent");
-
-
-        if (cart.length === 0) {
-
-            cartContent.innerHTML = `
-
-                <div class="empty-cart">
-
-                    <i data-lucide="shopping-cart"></i>
-
-                    <h2>Your cart is empty</h2>
-
-                    <p>Add some items to your cart to see them here.</p>
-
-                    <a href="index.html" class="browse-btn">
-                        Browse Items
-                    </a>
-
-                </div>
-
-            `;
-
-            lucide.createIcons();
-
-            return;
-        }
-
-
-        let total = 0;
-
-
-        cart.forEach(item => {
-            total += Number(item.price) || 0;
-        });
-
-
-        let itemsHTML = "";
-
-
-        cart.forEach((item, index) => {
-
-            itemsHTML += `
-
-                <div class="cart-item">
-
-                    <div class="item-info">
-
-                        <h3>
-                            ${item.name}
-                        </h3>
-
-                        <div class="item-price">
-                            ₹${item.price}
-                            <span>/ day</span>
-                        </div>
-
-                    </div>
-
-                    <button
-                        class="remove-btn"
-                        onclick="removeItem(${index})"
-                    >
-                        <i data-lucide="trash-2"></i>
-                        Remove
-                    </button>
-
-                </div>
-
-            `;
-
-        });
-
-
-        cartContent.innerHTML = `
-
-            <div class="cart-layout">
-
-                <div class="cart-items">
-
-                    ${itemsHTML}
-
-                </div>
-
-
-                <div class="summary">
-
-                    <h2>Order Summary</h2>
-
-                    <div class="summary-row">
-                        <span>Items</span>
-                        <span>${cart.length}</span>
-                    </div>
-
-                    <div class="summary-total">
-                        <span>Total</span>
-                        <span>₹${total}</span>
-                    </div>
-
-                    <button
-                        class="checkout-btn"
-                        onclick="checkout()"
-                    >
-                        Continue to Rent
-                    </button>
-
-                    <button
-                        class="clear-btn"
-                        onclick="clearCart()"
-                    >
-                        Clear Cart
-                    </button>
-
-                </div>
-
+        <!-- Order Summary Column -->
+        <div class="lg:col-span-4">
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-[0_15px_40px_rgba(9,13,22,0.06)] sticky top-28 space-y-5">
+            <div class="border-b border-slate-100 pb-4">
+              <h2 class="text-xl font-bold font-display text-slate-900">Rental Summary</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Pune Hyperlocal Micro-Hub</p>
             </div>
 
-        `;
-
-
-        lucide.createIcons();
-
-    }
-
-
-    function removeItem(index) {
-
-        const cart = getCart();
-
-        cart.splice(index, 1);
-
-        saveCart(cart);
-
-        updateCartCount();
-
-        displayCart();
-
-    }
-
-
-    function clearCart() {
-
-        const cart = getCart();
-
-        if (cart.length === 0) {
-            return;
-        }
-
-        const confirmed =
-            confirm("Are you sure you want to clear your cart?");
-
-        if (!confirmed) {
-            return;
-        }
-
-        localStorage.removeItem("cart");
-
-        updateCartCount();
-
-        displayCart();
-
-    }
-
-
-    function checkout() {
-        if (!localStorage.getItem("loggedInUser")) {
-            alert("Please log in to continue.");
-            window.location.href = "login.html";
-            return;
-        }
-        window.location.href = "checkout.html";
-    }
-
-
-    function searchItems() {
-        const search = document.getElementById("searchInput").value.trim();
-        window.location.href = "index.html?search=" + encodeURIComponent(search);
-    }
-
-
-    function openCart() {
-
-        window.location.href = "cart.html";
-
-    }
-
-
-    const storedUser =
-        localStorage.getItem("loggedInUser");
-
-    if (storedUser && storedUser !== "undefined") {
-
-        try {
-
-            const user = JSON.parse(storedUser);
-
-            const displayName =
-                user.name.length > 8
-                    ? user.name.substring(0, 6) + "..."
-                    : user.name;
-
-            document.getElementById("userArea").innerHTML = `
-
-                <div class="profile-container">
-
-                    <button
-                        class="profile-btn"
-                        id="profileBtn"
-                    >
-
-                        <i data-lucide="user-round"></i>
-
-                        <span>${displayName}</span>
-
-                        <i data-lucide="chevron-down"></i>
-
-                    </button>
-
-
-                    <div
-                        class="profile-dropdown"
-                        id="profileDropdown"
-                    >
-
-                        <div class="profile-header">
-
-                            <i data-lucide="circle-user-round"></i>
-
-                            <div>
-
-                                <h4>${user.name}</h4>
-
-                                <p>Welcome back!</p>
-
-                            </div>
-
-                        </div>
-
-                        <hr>
-
-                        <a href="profile.html">
-                            <i data-lucide="user"></i>
-                            My Profile
-                        </a>
-
-                        <a href="my_rentals.html">
-                            <i data-lucide="package"></i>
-                            My Rentals
-                        </a>
-
-                        <a href="my_listings.html">
-                            <i data-lucide="clipboard-list"></i>
-                            My Listings
-                        </a>
-
-                        <hr>
-
-                        <a href="#" class="logout" id="logoutBtn">
-                            <i data-lucide="log-out"></i>
-                            Logout
-                        </a>
-
-                    </div>
-
-                </div>
-
-            `;
-
-
-            lucide.createIcons();
-
-
-            const profileBtn =
-                document.getElementById("profileBtn");
-
-            const profileDropdown =
-                document.getElementById("profileDropdown");
-
-
-            profileBtn.addEventListener(
-                "click",
-                function(e) {
-
-                    e.stopPropagation();
-
-                    profileDropdown.style.display =
-                        profileDropdown.style.display === "block"
-                            ? "none"
-                            : "block";
-
-                }
-            );
-
-
-            document.addEventListener(
-                "click",
-                function() {
-
-                    profileDropdown.style.display = "none";
-
-                }
-            );
-
-
-            document
-                .getElementById("logoutBtn")
-                .addEventListener(
-                    "click",
-                    function(e) {
-
-                        e.preventDefault();
-
-                        localStorage.removeItem("loggedInUser");
-
-                        window.location.reload();
-
-                    }
-                );
-
-        } catch (error) {
-
-            console.log("Invalid user data");
-
-        }
-
-    }
-
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="flex justify-between text-slate-600">
+                <span>Selected Items</span>
+                <span class="font-bold text-slate-900">${cart.length}</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Standard Daily Rate</span>
+                <span class="font-semibold text-slate-900">₹${subtotal}</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Security Deposit</span>
+                <span class="font-bold text-emerald-600">₹0 (Aadhaar Verified)</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Neighborhood Protection Fee</span>
+                <span class="font-bold text-indigo-600">Free Promo</span>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-4 flex items-baseline justify-between">
+              <div>
+                <span class="text-sm font-bold text-slate-900 block">Total Daily Fee</span>
+                <span class="text-[11px] text-slate-400">Exclusive of extended days</span>
+              </div>
+              <div class="text-right">
+                <span class="text-3xl font-extrabold font-display text-indigo-600">₹${subtotal}</span>
+                <span class="text-xs text-slate-400 font-medium"> / day</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2">
+              <button 
+                class="w-full py-4 px-6 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white font-bold text-xs uppercase tracking-widest shadow-[0_10px_25px_rgba(9,13,22,0.3)] hover:shadow-indigo-500/30 transition-all flex items-center justify-center gap-2 ring-1 ring-white/10"
+                onclick="checkout()"
+                type="button"
+              >
+                <span>Continue to Checkout</span>
+                <span class="material-symbols-outlined text-[18px] text-amber-400">arrow_forward</span>
+              </button>
+              <a 
+                href="index.html" 
+                class="w-full py-3 px-6 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold text-center block transition-colors border border-slate-200/80"
+              >
+                Add More Gear
+              </a>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-center gap-4 text-[11px] text-slate-400">
+              <span class="flex items-center gap-1"><span class="material-symbols-outlined text-emerald-500 text-[14px]">lock</span> 256-bit Secure</span>
+              <span class="flex items-center gap-1"><span class="material-symbols-outlined text-indigo-500 text-[14px]">verified</span> Direct Payouts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
 
     updateCartCount();
+  }
 
+  function removeItem(index) {
+    const cart = getCart();
+    const removedItem = cart[index];
+    cart.splice(index, 1);
+    saveCart(cart);
+    updateCartCount();
     displayCart();
+    showToast(removedItem ? `"${removedItem.name}" removed from cart.` : "Item removed.");
+  }
 
-    lucide.createIcons();
+  function clearCart() {
+    const cart = getCart();
+    if (cart.length === 0) return;
+    const confirmed = confirm("Are you sure you want to clear your rental cart?");
+    if (!confirmed) return;
+    localStorage.removeItem("cart");
+    updateCartCount();
+    displayCart();
+    showToast("Cart has been cleared.");
+  }
 
+  function checkout() {
+    if (!localStorage.getItem("loggedInUser")) {
+      alert("Please log in to continue.");
+      window.location.href = "login.html";
+      return;
+    }
+    window.location.href = "checkout.html";
+  }
+
+  function searchItems() {
+    const search = document.getElementById("searchInput").value.trim();
+    window.location.href = "index.html?search=" + encodeURIComponent(search);
+  }
+
+  function openCart() {
+    window.location.href = "cart.html";
+  }
+
+  function toggleProfileMenu(event) {
+    if (event) event.stopPropagation();
+    const dropdown = document.getElementById("profileDropdown");
+    const button = document.getElementById("profileBtn");
+    if (!dropdown || !button) return;
+    const isHidden = dropdown.classList.contains("hidden");
+    dropdown.classList.toggle("hidden");
+    button.setAttribute("aria-expanded", String(isHidden));
+  }
+
+  function updateProfileMenu() {
+    const user = localStorage.getItem("loggedInUser");
+    const nameElement = document.getElementById("profileUserName");
+    const authText = document.getElementById("profileAuthText");
+    const profileButton = document.getElementById("profileBtn");
+    const navbarUsername = document.getElementById("navbarUsername");
+
+    let userName = "";
+    try {
+      const parsedUser = JSON.parse(user);
+      if (typeof parsedUser === "string") {
+        userName = parsedUser;
+      } else if (parsedUser && typeof parsedUser === "object") {
+        userName = parsedUser.name || parsedUser.username || parsedUser.fullName || parsedUser.email || "";
+      }
+    } catch {
+      userName = user || "";
+    }
+
+    const isLoggedIn = Boolean(userName);
+    const profileItems = document.querySelectorAll("#profileDropdown .profile-authenticated");
+    profileItems.forEach(item => {
+      item.classList.toggle("hidden", !isLoggedIn);
+    });
+
+    if (nameElement) {
+      nameElement.textContent = isLoggedIn ? userName : "Guest User";
+    }
+
+    const authBtn = document.getElementById("profileAuthBtn");
+    if (authText) {
+      authText.textContent = isLoggedIn ? "Logout" : "Login";
+    }
+
+    if (authBtn) {
+      authBtn.classList.remove("text-red-600", "hover:bg-red-50", "text-indigo-600", "hover:bg-indigo-50");
+      if (isLoggedIn) {
+        authBtn.classList.add("text-red-600", "hover:bg-red-50");
+      } else {
+        authBtn.classList.add("text-indigo-600", "hover:bg-indigo-50");
+      }
+    }
+
+    const authIcon = document.getElementById("profileAuthIcon");
+    if (authIcon) {
+      authIcon.textContent = isLoggedIn ? "logout" : "login";
+    }
+
+    if (profileButton) {
+      profileButton.title = isLoggedIn ? userName : "Guest Account";
+    }
+
+    if (navbarUsername) {
+      navbarUsername.textContent = isLoggedIn ? userName : "Guest";
+    }
+  }
+
+  function handleProfileAuth() {
+    const user = localStorage.getItem("loggedInUser");
+    if (user) {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "index.html";
+    } else {
+      window.location.href = "login.html";
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    const userArea = document.getElementById("userArea");
+    const dropdown = document.getElementById("profileDropdown");
+    const button = document.getElementById("profileBtn");
+
+    if (userArea && !userArea.contains(event.target) && dropdown) {
+      dropdown.classList.add("hidden");
+      if (button) button.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    updateProfileMenu();
+    updateCartCount();
+    displayCart();
+  });
 </script>
 
-</body>
 
-</html>
+
+
+</body></html>
