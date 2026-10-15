@@ -271,7 +271,8 @@
 
 <script>
   //AI------------
-async function assessImage(file) {
+
+  async function assessImage(file) {
     const box = document.getElementById("conditionResult");
     const badge = document.getElementById("conditionBadge");
     const details = document.getElementById("conditionDetails");
@@ -294,30 +295,27 @@ async function assessImage(file) {
             return;
         }
 
-        // Adjust these keys to match what your Python service returns
-        const severity = String(
-            data.severity ?? data.fault_severity ?? data.condition ?? data.label ?? "Unknown"
-        );
-        const extra = data.description ?? data.details ?? "";
-        const conf = data.confidence !== undefined
-            ? " (confidence: " + (data.confidence <= 1 ? Math.round(data.confidence * 100) : data.confidence) + "%)"
-            : "";
+        const colors = {
+            none:     "bg-emerald-100 text-emerald-700",
+            minor:    "bg-lime-100 text-lime-700",
+            moderate: "bg-amber-100 text-amber-700",
+            severe:   "bg-rose-100 text-rose-700"
+        };
 
-        // Colour by severity keyword
-        const s = severity.toLowerCase();
-        let cls = "bg-slate-200 text-slate-700";
-        if (/(severe|high|major|critical|damaged|bad)/.test(s)) cls = "bg-rose-100 text-rose-700";
-        else if (/(moderate|medium)/.test(s)) cls = "bg-amber-100 text-amber-700";
-        else if (/(minor|low|none|good|no fault|excellent)/.test(s)) cls = "bg-emerald-100 text-emerald-700";
+        const level = String(data.level || "unknown").toLowerCase();
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold " + (colors[level] || "bg-slate-200 text-slate-700");
+        badge.textContent = level.charAt(0).toUpperCase() + level.slice(1) + " (" + data.confidence + "%)";
 
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold " + cls;
-        badge.textContent = severity;
-        details.textContent = (extra ? extra + " " : "") + conf;
+        const scores = data.scores || {};
+        details.textContent = Object.keys(scores)
+            .map(k => k.charAt(0).toUpperCase() + k.slice(1) + ": " + scores[k] + "%")
+            .join("  ·  ");
     } catch (e) {
         badge.textContent = "Unavailable";
         details.textContent = "Condition check unavailable.";
     }
 }
+
 document.getElementById("image").addEventListener("change", function () {
     const file = this.files[0];
     const box = document.getElementById("conditionResult");

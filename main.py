@@ -1,4 +1,4 @@
-import io, torch
+import io, os, torch
 from fastapi import FastAPI, UploadFile, File
 from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
@@ -38,7 +38,7 @@ def text_features(texts):
 
 txt = torch.stack([text_features(p).mean(dim=0) for p in prompts])
 txt = txt / txt.norm(dim=-1, keepdim=True)
-center = torch.load("center.pt")
+center = torch.load("center.pt") if os.path.exists("center.pt") else torch.zeros(len(levels))
 
 @app.post("/assess")
 async def assess(file: UploadFile = File(...)):
