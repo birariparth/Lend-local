@@ -1,1443 +1,631 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Item Details - LendLocal</title>
-
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <style>
-
-        html {
-            scrollbar-gutter: stable;
-            scrollbar-width: none;
-        }
-
-        html::-webkit-scrollbar {
-            display: none;
-        }
-
-        body {
-            overflow-x: hidden;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #F3F4F6;
-            color: #1F2937;
-        }
-
-        /* NAVBAR */
-
-        nav{
-            background:#FFFFFF;
-            height:80px;
-            padding:0 30px;
-            border-bottom:1px solid #E5E7EB;
-            display:flex;
-            align-items:center;
-            box-shadow:0 2px 10px rgba(0,0,0,.05);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            flex-shrink: 0;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 70px;
-            width: auto;
-            display: block;
-            object-fit: contain;
-        }
-
-        .location-box{
-            display:flex;
-            align-items:center;
-            gap:8px;
-            padding:0 18px;
-            height:50px;
-            margin-left:30px;
-            background:white;
-            border:1px solid #D1D5DB;
-            border-radius:999px;
-            cursor:pointer;
-            font-weight:500;
-            color:#111827;
-        }
-
-        .nav-search{
-            display:flex;
-            align-items:center;
-            flex:1;
-            max-width:550px;
-            margin-right:15px;
-            height:50px;
-            margin-left:15px;
-            background:white;
-            border:1px solid #D1D5DB;
-            border-radius:999px;
-            overflow:hidden;
-        }
-
-        .search-icon {
-            padding-left: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .search-icon img {
-            width: 20px;
-            height: 20px;
-            object-fit: contain;
-            display: block;
-        }
-
-        .nav-search>*{
-            height:100%;
-            display:flex;
-            align-items:center;
-        }
-
-        .nav-search input{
-            flex: 1;
-            min-width:0;
-            height: 100%;
-            border: none;
-            outline: none;
-            padding: 0 20px;
-            font-size: 16px;
-        }
-
-        .nav-search input:focus {
-            outline: none;
-            box-shadow: none;
-        }
-
-
-        .radius{
-            display:flex;
-            align-items:center;
-            gap:6px;
-            padding:0 14px;
-            height:100%;
-            border-left:1px solid #E5E7EB;
-            white-space:nowrap;
-            color:#111827;
-            font-size:15px;
-            font-weight:500;
-        }
-
-        .nav-search button{
-            width:46px;
-            height:46px;
-            border:none;
-            border-radius:100%;
-            background:#2563EB;
-            color:white;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            margin-right:2px;
-            cursor:pointer;
-        }
-
-        .nav-search button:hover {
-            background-color: #0891B2;
-        }
-
-        .cart-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-left: auto;
-            margin-right: 12px;
-            padding: 8px;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-        }
-
-        .cart-container:hover {
-            background-color: rgba(6,182,212,.18);
-            transform: translateY(-2px);
-        }
-
-        .cart-icon{
-        color:#111827;
-        width:24px;
-        height:24px;
-        }
-
-        .cart-count {
-            position: absolute;
-            top: 0;
-            right: 0;
-            background-color: #e53935;
-            color: white;
-            font-size: 11px;
-            font-weight: bold;
-            min-width: 18px;
-            height: 18px;
-            padding: 0 5px;
-            border-radius: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 2px;
-            white-space: nowrap;
-        }
-
-        .nav-links a{
-            display:flex;
-            align-items:center;
-            gap:3px;
-            text-decoration:none;
-            color:#111827;
-            font-weight:500;
-            font-size:15px;
-            padding:10px 10px;
-            border-radius:6px;
-            transition:0.2s;
-        }
-
-        .nav-links a svg{
-            width:18px;
-            height:18px;
-        }
-
-        .sell-btn{
-            display:flex;
-            align-items:center;
-            gap:8px;
-            background:#2563EB;
-            color:white;
-            border:none;
-            border-radius:50px;
-            padding:10px 20px;
-            margin-left: 15px;
-            margin-right: 15px;
-            font-size:15px;
-            font-weight:600;
-            cursor:pointer;
-            transition:0.3s;
-        }
-
-        .sell-btn:hover{
-            background:#1D4ED8;
-        }
-
-        .nav-links a:hover {
-            background:#EFF6FF;
-            color:#2563EB;
-            transform: translateY(-1px);
-        }
-
-        #userArea {
-            display: flex;
-            align-items: center;
-        }
-
-        .profile-container{
-            position:relative;
-            margin-left:10px;
-        }
-
-        .profile-btn{
-            display:flex;
-            align-items:center;
-            gap:8px;
-            background:white;
-            border:1px solid transparent;
-            border-radius:999px;
-            padding:10px 14px;
-            cursor:pointer;
-            transition:.2s;
-            font-size:15px;
-            font-weight:500;
-            color:#111827;
-        }
-
-        .profile-btn span{
-            max-width:60px;
-            overflow:hidden;
-            text-overflow:ellipsis;
-            white-space:nowrap;
-            display:inline-block;
-        }
-
-        .profile-btn:hover{
-            background:#EFF6FF;
-            color:#2563EB;
-        }
-
-        .profile-btn svg{
-            width:20px;
-            height:20px;
-        }
-
-        .profile-arrow{
-            width:16px;
-            height:16px;
-        }
-
-        .profile-dropdown{
-            position:absolute;
-            top:58px;
-            right:0;
-            width:260px;
-            background:white;
-            border:1px solid #E5E7EB;
-            border-radius:14px;
-            box-shadow:0 12px 28px rgba(0,0,0,.12);
-            display:none;
-            overflow:hidden;
-            z-index:1000;
-        }
-
-        .profile-header{
-            display:flex;
-            align-items:center;
-            gap:12px;
-            padding:18px;
-        }
-
-        .profile-header svg{
-            width:42px;
-            height:42px;
-            color:#2563EB;
-        }
-
-        .profile-header h4{
-            font-size:16px;
-            margin-bottom:3px;
-        }
-
-        .profile-header p{
-            font-size:13px;
-            color:#6B7280;
-        }
-
-        .profile-dropdown hr{
-            border:none;
-            border-top:1px solid #E5E7EB;
-        }
-
-        .profile-dropdown a{
-            display:flex;
-            align-items:center;
-            gap:12px;
-            padding:14px 18px;
-            text-decoration:none;
-            color:#111827;
-            transition:.2s;
-        }
-
-        .profile-dropdown a:hover{
-            background:#EFF6FF;
-            color:#2563EB;
-        }
-
-        .profile-dropdown a svg{
-            width:18px;
-            height:18px;
-        }
-
-        .logout{
-            color:#DC2626 !important;
-        }
-
-        .logout:hover{
-            background:#FEF2F2 !important;
-        }
-
-        .back {
-            width: 85%;
-            max-width: 1200px;
-            margin: 30px auto 20px;
-        }
-
-        .back a {
-            text-decoration: none;
-            color: #2563EB;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            font-weight: 500;
-        }
-
-        .product-container {
-            width: 85%;
-            max-width: 1200px;
-            margin: auto;
-            margin-bottom: 50px;
-
-            background: white;
-            border-radius: 18px;
-            padding: 30px;
-
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 45px;
-
-            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-        }
-
-        .product-image {
-            width: 100%;
-            height: 430px;
-            object-fit: cover;
-            border-radius: 15px;
-            background: #E5E7EB;
-        }
-
-        .category {
-            display: inline-block;
-            background: #EFF6FF;
-            color: #2563EB;
-            padding: 7px 12px;
-            border-radius: 50px;
-            font-size: 13px;
-            margin-bottom: 15px;
-        }
-
-        h1 {
-            font-size: 32px;
-            margin-bottom: 12px;
-        }
-
-        .rating {
-            color: #F59E0B;
-            margin-bottom: 20px;
-        }
-
-        .price {
-            font-size: 28px;
-            font-weight: bold;
-            color: #0891B2;
-            margin-bottom: 20px;
-        }
-
-        .price span {
-            font-size: 15px;
-            color: #6B7280;
-            font-weight: normal;
-        }
-
-        .description {
-            color: #6B7280;
-            line-height: 1.7;
-            margin-bottom: 25px;
-        }
-
-        .info {
-            border-top: 1px solid #E5E7EB;
-            border-bottom: 1px solid #E5E7EB;
-            padding: 20px 0;
-            margin-bottom: 25px;
-        }
-
-        .info-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .info-row:last-child {
-            margin-bottom: 0;
-        }
-
-        .info-row svg {
-            width: 19px;
-            color: #2563EB;
-        }
-
-        .owner {
-            margin-bottom: 25px;
-        }
-
-        .owner-name {
-            font-weight: bold;
-        }
-
-        .owner-text {
-            color: #6B7280;
-            font-size: 14px;
-            margin-top: 4px;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 12px;
-        }
-
-        .buttons button {
-            flex: 1;
-            padding: 14px;
-            border-radius: 9px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .cart-btn {
-            background: white;
-            border: 1px solid #2563EB;
-            color: #2563EB;
-        }
-
-        .rent-btn {
-            background: #2563EB;
-            border: 1px solid #2563EB;
-            color: white;
-        }
-
-        .cart-btn:hover {
-            background: #EFF6FF;
-        }
-
-        .rent-btn:hover {
-            background: #1D4ED8;
-        }
-
-        .rent-btn:disabled {
-            background: #9CA3AF;
-            border-color: #9CA3AF;
-            cursor: not-allowed;
-        }
-
-        .return-btn {
-            display: none;
-            background: #FEF2F2;
-            border: 1px solid #DC2626;
-            color: #DC2626;
-        }
-
-        .return-btn:hover {
-            background: #FEE2E2;
-        }
-
-        footer {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
-
-        @media (max-width: 800px) {
-
-            .product-container {
-                grid-template-columns: 1fr;
-            }
-
-            .buttons {
-                flex-direction: column;
-            }
-
-        }
-
-        /* ===== UPI CHECKOUT POPUP ===== */
-
-        .checkout-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,.55);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 5000;
-            overflow-y: auto;
-            padding: 20px 0;
-        }
-
-        .checkout-overlay.open {
-            display: flex;
-        }
-
-        .checkout-box {
-            background: white;
-            width: 92%;
-            max-width: 400px;
-            border-radius: 14px;
-            padding: 24px;
-            box-shadow: 0 20px 50px rgba(0,0,0,.3);
-            text-align: center;
-        }
-
-        .checkout-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-        }
-
-        .checkout-head small {
-            color: #6B7280;
-        }
-
-        .co-close {
-            background: none;
-            border: none;
-            font-size: 20px;
-            cursor: pointer;
-            color: #6B7280;
-        }
-
-        .co-amount {
-            font-size: 30px;
-            font-weight: bold;
-            margin: 14px 0;
-            color: #111827;
-        }
-
-        .checkout-box input {
-            width: 100%;
-            padding: 11px;
-            margin-bottom: 10px;
-            border: 1px solid #D1D5DB;
-            border-radius: 8px;
-            font-size: 15px;
-            text-align: center;
-        }
-
-        #coError {
-            color: #DC2626;
-            font-size: 13px;
-            min-height: 18px;
-            margin-bottom: 8px;
-        }
-
-        #coPayBtn {
-            width: 100%;
-            padding: 13px;
-            background: #2563EB;
-            color: white;
-            border: none;
-            border-radius: 9px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        #coPayBtn:disabled {
-            background: #9CA3AF;
-            cursor: not-allowed;
-        }
-
-        .co-note {
-            margin-top: 12px;
-            font-size: 12px;
-            color: #6B7280;
-            line-height: 1.5;
-        }
-
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Details - LendLocal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090d16',
+            'electric-violet': '#6366f1',
+            'electric-violet-hover': '#4f46e5',
+            background: '#f8f9ff'
+          },
+          fontFamily: {
+            sans: ["'Plus Jakarta Sans'", 'sans-serif'],
+            display: ["'Space Grotesk'", 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
+    ::-webkit-scrollbar { display: none; }
+    .neo-grid-bg {
+      background-image: radial-gradient(circle at 50% 0%, rgba(99,102,241,.08) 0%, transparent 60%),
+        linear-gradient(to right, rgba(226,232,255,.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226,232,255,.55) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+    .profile-menu { display: none; }
+    .profile-menu.open { display: block; }
+    .modal-overlay { display: none; }
+    .modal-overlay.open { display: flex; }
+    #page-message { display: none; }
+    #page-message.show { display: block; }
+    #co-error { min-height: 1.25rem; }
+  </style>
 </head>
+<body class="bg-[#F8F9FF] text-slate-900 antialiased selection:bg-indigo-500 selection:text-white">
 
-
-<body>
-
-    <!-- Navigation -->
-
-    <nav>
-
-        <a href="index.html" class="logo">
-            <img src="images/logo.jpeg" alt="LendLocal Logo">
+  <!-- Header styled to match index.html -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
+    <div class="w-full px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-3 sm:gap-4">
+      <a class="flex items-center shrink-0" href="index.html" aria-label="LendLocal home">
+        <img alt="LendLocal" class="h-14 w-auto max-w-[155px] object-contain" src="images/logo.jpeg">
+      </a>
+      <div class="hidden xl:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#F4F6FF] border border-indigo-100 text-slate-700 shrink-0">
+        <span class="material-symbols-outlined text-indigo-600 text-[18px]">near_me</span>
+        <div class="text-left leading-tight">
+          <span class="block text-[11px] text-[#090D16] font-bold">Pune (Within 5 km)</span>
+          <span class="block text-[10px] text-slate-500 font-medium">Neighborhood rentals</span>
+        </div>
+      </div>
+      <div class="flex-1 max-w-xl mx-1 sm:mx-2">
+        <div class="relative flex items-center w-full">
+          <input class="w-full bg-[#F5F7FD] border border-slate-200/90 rounded-full py-2.5 pl-4 sm:pl-5 pr-11 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 focus:bg-white transition-all shadow-inner" id="searchInput" onkeydown="if(event.key === 'Enter') searchItems()" placeholder="Search rentals near you..." type="text">
+          <button class="absolute right-1.5 w-8 h-8 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white flex items-center justify-center transition-all shadow-sm" onclick="searchItems()" type="button" aria-label="Search">
+            <span class="material-symbols-outlined text-[17px]">search</span>
+          </button>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#090D16] hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm" href="list_item.html">
+          <span class="material-symbols-outlined text-[16px] text-amber-400">add_circle</span><span>List item</span>
         </a>
-
-        <div class="location-box">
-            <i data-lucide="map-pin"></i>
-            <span>Pune</span>
-            <i data-lucide="chevron-down"></i>
+        <a class="hidden md:inline text-xs font-semibold text-slate-500 hover:text-indigo-600" href="my_rentals.html">My Rentals</a>
+        <button class="relative flex items-center justify-center w-10 h-10 rounded-full bg-[#F5F7FD] hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 border border-slate-200 transition-colors" onclick="openCart()" aria-label="Open cart">
+          <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center" id="cart-counter">0</span>
+        </button>
+        <div class="relative" id="userArea">
+          <button aria-expanded="false" aria-label="Open profile menu" class="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 rounded-full bg-[#F5F7FD] border border-indigo-100 hover:bg-indigo-50 transition-colors max-w-[150px]" id="profileBtn" onclick="toggleProfileMenu(event)" type="button">
+            <span class="w-8 h-8 shrink-0 rounded-full bg-gradient-to-tr from-[#090D16] to-[#1E293B] text-white flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">person</span></span>
+            <span class="hidden sm:block min-w-0 max-w-[75px] truncate text-xs font-bold text-slate-800" id="navbarUsername">Guest</span>
+            <span class="material-symbols-outlined text-[16px] text-slate-400 shrink-0">expand_more</span>
+          </button>
+          <div class="profile-menu absolute right-0 top-full mt-3 w-64 bg-white rounded-2xl border border-indigo-100 shadow-[0_20px_40px_rgba(9,13,22,0.15)] z-50 overflow-hidden" id="profileDropdown">
+            <div class="px-4 py-4 bg-[#F8F9FF] border-b border-indigo-50">
+              <p class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Greetings</p>
+              <p class="text-sm font-bold font-display text-slate-900 truncate" id="profileUserName">Guest User</p>
+            </div>
+            <div class="p-2">
+              <a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50" href="profile.html"><span class="material-symbols-outlined text-[18px]">person</span>My Profile</a>
+              <a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50" href="my_rentals.html"><span class="material-symbols-outlined text-[18px]">receipt_long</span>My Rentals</a>
+              <a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50" href="my_listings.html"><span class="material-symbols-outlined text-[18px]">inventory_2</span>My Listings</a>
+              <a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50" href="cart.html"><span class="material-symbols-outlined text-[18px]">shopping_bag</span>My Cart</a>
+              <a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50" href="favourites.html"><span class="material-symbols-outlined text-[18px]">favorite</span>Favourites</a>
+              <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50" href="help.html"><span class="material-symbols-outlined text-[18px]">help</span>Help</a>
+            </div>
+            <div class="p-2 border-t border-slate-100"><button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-indigo-50" id="profileAuthBtn" onclick="handleProfileAuth()" type="button"><span class="material-symbols-outlined text-[18px]" id="profileAuthIcon">login</span><span id="profileAuthText">Login</span></button></div>
+          </div>
         </div>
-
-        <form class="nav-search" onsubmit="searchItems(); return false;">
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search items near you..."
-            >
-
-            <button type="submit">
-                <i data-lucide="search"></i>
-            </button>
-        </form>
-
-        <div class="cart-container" onclick="openCart()">
-            <i data-lucide="shopping-cart" class="cart-icon"></i>
-            <span id="cartCount" class="cart-count">0</span>
-        </div>
-
-        <div class="nav-links">
-
-            <a href="help.html">
-                <i data-lucide="circle-help"></i>
-                <span>Help</span>
-            </a>
-
-            <a href="my_rentals.html">
-                <i data-lucide="package"></i>
-                <span>My Rentals</span>
-            </a>
-
-            <button class="sell-btn" onclick="window.location.href='list_item.html'">
-                <i data-lucide="plus"></i>
-                <span>List Item</span>
-            </button>
-
-            <span id="userArea">
-                <a href="login.html" class="login-link">
-                    <i data-lucide="user-round"></i>
-                    <span>Login</span>
-                </a>
-            </span>
-
-        </div>
-
-    </nav>
-
-    <div class="back">
-        <a href="index.html">
-            <i data-lucide="arrow-left"></i>
-            Back to listings
-        </a>
+      </div>
     </div>
-
-    <!-- Product details -->
-
-    <main class="product-container">
-
-        <img
-            id="productImage"
-            class="product-image"
-            src=""
-            alt="Product"
-        >
-
-        <div>
-
-            <span id="productCategory" class="category">
-                Category
-            </span>
-
-            <h1 id="productName">Product</h1>
-
-            <div class="rating">
-                ★★★★★ 4.9
-            </div>
-
-            <div class="price">
-                ₹<span id="productPrice">0</span>
-                <span>/ day</span>
-            </div>
-
-            <p id="productDescription" class="description">
-                Product description
-            </p>
-
-            <div class="info">
-
-                <div class="info-row">
-                    <i data-lucide="map-pin"></i>
-                    <span id="productDistance">Distance</span>
-                </div>
-
-                <div class="info-row">
-                    <i data-lucide="circle-check"></i>
-                    <span id="availabilityText">Available for rental</span>
-                </div>
-
-                <!-- CHANGED: days picker + live total -->
-                <div class="info-row">
-                    <i data-lucide="calendar-days"></i>
-                    <span>Rental days:</span>
-                    <input type="number" id="rentDays" value="1" min="1" max="30"
-                           oninput="updateTotal()"
-                           style="width:70px;padding:6px;border:1px solid #D1D5DB;border-radius:6px;">
-                    <strong>Total: ₹<span id="totalAmount">0</span></strong>
-                </div>
-
-            </div>
-
-            <div class="owner">
-
-                <div class="owner-name" id="ownerName">
-                    Owner Name
-                </div>
-
-                <div class="owner-text">
-                    Item owner
-                </div>
-
-            </div>
-
-            <div class="buttons">
-
-                <button class="cart-btn" onclick="addToCart()">
-                    Add to Cart
-                </button>
-
-                <button class="rent-btn" id="rentBtn" onclick="rentNow()">
-                    Rent Now
-                </button>
-
-                <button class="return-btn" id="returnBtn" onclick="returnItem()">
-                    Return Item
-                </button>
-
-            </div>
-
-        </div>
-
-    </main>
-
-    <!-- NEW: UPI checkout popup -->
-
-    <div class="checkout-overlay" id="checkoutOverlay">
-        <div class="checkout-box">
-
-            <div class="checkout-head">
-                <div style="text-align:left;">
-                    <strong>Pay with UPI</strong><br>
-                    <small id="coItem"></small>
-                </div>
-                <button class="co-close" onclick="cancelCheckout()">✕</button>
-            </div>
-
-            <div class="co-amount">₹<span id="coAmount">0</span></div>
-
-            <img id="coQr" alt="UPI QR code"
-                 style="width:230px;height:230px;margin:0 auto 8px;display:block;">
-
-            <p style="font-size:13px;color:#374151;">
-                Paying <strong id="coLender"></strong><br>
-                UPI ID: <strong id="coUpiId"></strong>
-            </p>
-
-            <a id="coOpenApp" href="#"
-               style="display:inline-block;margin:10px 0;color:#2563EB;font-weight:600;font-size:14px;">
-                Open in UPI app (on phone)
-            </a>
-
-            <p class="co-note" style="margin-bottom:10px;">
-                Scan with any UPI app and pay the exact amount. Then enter the
-                12-digit UTR / reference number from the payment receipt.
-            </p>
-
-            <input type="text" id="coUtr" placeholder="12-digit UTR number"
-                   inputmode="numeric" maxlength="12"
-                   oninput="this.value = this.value.replace(/\D/g, '')">
-
-            <div id="coError"></div>
-
-            <button id="coPayBtn" onclick="submitUtr()">I've paid</button>
-
-            <p class="co-note">
-                This item is held for you for 15 minutes. The rental is final once
-                the lender confirms the payment.
-            </p>
-
-        </div>
+    <div class="bg-white/80 border-t border-indigo-50 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center gap-6 text-xs font-semibold text-slate-600 whitespace-nowrap">
+        <a href="index.html#trending-gear" class="font-bold text-indigo-600 hover:text-indigo-800">All Items</a>
+        <a href="index.html#trending-gear" class="hover:text-indigo-600">Cameras &amp; Lenses</a>
+        <a href="index.html#trending-gear" class="hover:text-indigo-600">Gaming &amp; VR</a>
+        <a href="index.html#trending-gear" class="hover:text-indigo-600">Power Tools &amp; DIY</a>
+        <a href="index.html#trending-gear" class="hover:text-indigo-600">Camping &amp; Travel</a>
+        <a href="index.html#trending-gear" class="hover:text-indigo-600">Audio Gear</a>
+      </div>
     </div>
+  </header>
 
-    <!-- Footer -->
+  <main class="neo-grid-bg min-h-[calc(100vh-9rem)] px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center justify-between gap-3 mb-6">
+        <a href="index.html#trending-gear" class="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-indigo-600 transition-colors"><span class="material-symbols-outlined text-[18px]">arrow_back</span>Back to listings</a>
+        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-indigo-600 flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">location_on</span>Local rental in Pune</span>
+      </div>
 
-    <footer>
+      <div id="page-message" class="mb-5 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700"></div>
 
-        <h3>LendLocal</h3>
+      <section id="item-loading" class="bg-white rounded-3xl border border-indigo-100 shadow-[0_20px_50px_rgba(9,13,22,0.08)] p-10 text-center text-sm text-slate-500">Loading item details...</section>
 
-        <p>
-            Rent locally. Save money. Share resources.
-        </p>
+      <section id="item-content" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 bg-white rounded-3xl border border-indigo-100 shadow-[0_20px_50px_rgba(9,13,22,0.10)] overflow-hidden">
+          <div class="relative min-h-[300px] sm:min-h-[480px] bg-[#F1F3FC] p-4 sm:p-6">
+            <div class="absolute inset-4 sm:inset-6 rounded-2xl overflow-hidden border border-indigo-100 bg-white">
+              <img id="item-image" src="" alt="Rental item" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/900x900?text=LendLocal+Item'">
+            </div>
+            <span id="item-status" class="absolute top-8 left-8 sm:top-10 sm:left-10 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-sm"></span>
+            <button id="favourite-btn" type="button" onclick="toggleFavourite()" class="absolute top-8 right-8 sm:top-10 sm:right-10 w-10 h-10 rounded-full bg-white/95 text-slate-500 hover:text-rose-500 border border-slate-200 shadow-sm flex items-center justify-center" aria-label="Add to favourites" title="Add to favourites"><span class="material-symbols-outlined">favorite</span></button>
+          </div>
 
-    </footer>
+          <div class="p-5 sm:p-8 lg:p-10 flex flex-col">
+            <div class="flex items-center gap-2 flex-wrap mb-3">
+              <span id="item-category" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-[10px] font-bold uppercase tracking-wider"></span>
+              <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">LendLocal listing</span>
+            </div>
+            <h1 id="item-name" class="text-3xl sm:text-4xl font-bold font-display tracking-tight text-slate-900 leading-tight"></h1>
+            <div id="item-rating" class="mt-3 text-xs text-slate-500"></div>
+
+            <div class="mt-6 mb-5 flex items-end gap-2">
+              <span id="item-price" class="text-4xl font-bold font-display text-indigo-600"></span>
+              <span class="text-sm text-slate-400 font-medium pb-1.5">/ day</span>
+            </div>
+
+            <p id="item-description" class="text-sm text-slate-600 leading-7 whitespace-pre-line"></p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6 py-5 border-y border-slate-100">
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#F8F9FF] border border-indigo-50">
+                <span class="w-9 h-9 rounded-xl bg-white border border-indigo-100 flex items-center justify-center text-indigo-600"><span class="material-symbols-outlined text-[19px]">person</span></span>
+                <div class="min-w-0"><p class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Listed by</p><p id="item-owner" class="text-xs font-bold text-slate-800 truncate"></p></div>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#F8F9FF] border border-indigo-50">
+                <span class="w-9 h-9 rounded-xl bg-white border border-indigo-100 flex items-center justify-center text-indigo-600"><span class="material-symbols-outlined text-[19px]">inventory_2</span></span>
+                <div class="min-w-0"><p class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Availability</p><p id="item-availability" class="text-xs font-bold text-slate-800"></p></div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <label for="rent-days" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Choose rental duration</label>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="changeDays(-1)" class="w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-indigo-50 text-slate-700 font-bold" aria-label="Decrease days">−</button>
+                <input id="rent-days" type="number" min="1" max="30" value="1" class="w-20 text-center rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/20 font-bold" oninput="updateTotal()">
+                <button type="button" onclick="changeDays(1)" class="w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-indigo-50 text-slate-700 font-bold" aria-label="Increase days">+</button>
+                <span class="text-xs text-slate-500">day(s), up to 30</span>
+              </div>
+            </div>
+
+            <div class="mt-5 p-4 rounded-2xl bg-[#090D16] text-white flex items-center justify-between gap-4">
+              <div><p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Estimated rental total</p><p class="text-xs text-slate-300 mt-1"><span id="total-days">1 day</span> × <span id="total-price-per-day">₹0/day</span></p></div>
+              <p class="text-2xl font-bold font-display text-amber-400">₹<span id="total-amount">0</span></p>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button id="add-cart-btn" type="button" onclick="addToCart()" class="w-full py-3.5 px-5 rounded-full border border-slate-200 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"><span class="material-symbols-outlined text-[18px]">shopping_bag</span>Add to Cart</button>
+              <button id="rent-now-btn" type="button" onclick="rentNow()" class="w-full py-3.5 px-5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white text-xs font-bold transition-all shadow-lg shadow-indigo-900/10 flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"><span>Rent Now</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+            </div>
+            <p class="mt-4 text-[11px] leading-relaxed text-slate-400">Payments are submitted for lender confirmation. The item is not marked as rented until the lender confirms the payment.</p>
+          </div>
+        </div>
+      </section>
+      <div class="text-center text-xs text-slate-400 mt-8">Rent locally. Save money. Share resources.</div>
+    </div>
+  </main>
+
+  <footer class="bg-[#090D16] text-white border-t border-indigo-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="index.html" class="font-display font-bold text-lg">LendLocal</a>
+      <p class="text-xs text-slate-400">Rent locally. Save money. Share resources.</p>
+      <a href="help.html" class="text-xs text-slate-300 hover:text-amber-400">Help &amp; Support</a>
+    </div>
+  </footer>
+
+  <!-- UPI payment popup -->
+  <div id="checkout-overlay" class="modal-overlay fixed inset-0 z-[100] items-center justify-center p-4 bg-[#090D16]/75 backdrop-blur-md" onclick="if(event.target === this) cancelCheckout()">
+    <div class="bg-white rounded-3xl w-full max-w-md max-h-[92vh] overflow-y-auto p-5 sm:p-7 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-indigo-100" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <div class="flex items-start justify-between gap-4">
+        <div><div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-[10px] font-bold uppercase tracking-wider mb-2"><span class="material-symbols-outlined text-[14px]">qr_code_2</span>UPI checkout</div><h2 id="checkout-title" class="text-xl font-bold font-display text-slate-900">Pay for your rental</h2><p id="co-item" class="text-xs text-slate-500 mt-1"></p></div>
+        <button type="button" onclick="cancelCheckout()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-500 flex items-center justify-center" aria-label="Close payment popup"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="my-5 rounded-2xl bg-[#090D16] text-white p-4 flex items-center justify-between gap-3"><div><p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Total to pay</p><p class="text-xs text-slate-300 mt-1">UPI payment to lender</p></div><p class="text-3xl font-bold font-display text-amber-400">₹<span id="co-amount">0</span></p></div>
+      <div class="bg-[#F8F9FF] border border-indigo-100 rounded-2xl p-4 text-center">
+        <img id="co-qr" src="" alt="UPI payment QR code" class="w-52 h-52 max-w-full object-contain mx-auto bg-white rounded-xl">
+        <p class="text-xs text-slate-600 mt-3">Paying <strong id="co-lender" class="text-slate-900"></strong></p>
+        <p class="text-xs text-slate-500 mt-1 break-all">UPI ID: <strong id="co-upi-id" class="text-slate-700"></strong></p>
+        <a id="co-open-app" href="#" class="inline-flex mt-3 text-xs font-bold text-indigo-600 hover:text-indigo-800">Open in UPI app (on phone)</a>
+      </div>
+      <p class="text-[11px] text-slate-500 leading-relaxed mt-4">Scan the QR code with your UPI app and pay the exact amount. Then enter the 12-digit UTR/reference number shown on your payment receipt.</p>
+      <label for="co-utr" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mt-4 mb-2">Payment reference (UTR)</label>
+      <input id="co-utr" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Enter 12-digit UTR" oninput="this.value=this.value.replace(/\D/g,'')" class="w-full rounded-xl border-slate-200 text-sm text-center tracking-widest focus:border-indigo-500 focus:ring-indigo-500/20">
+      <p id="co-error" class="text-xs text-rose-600 mt-2" aria-live="polite"></p>
+      <button id="co-pay-btn" type="button" onclick="submitUtr()" class="w-full mt-2 py-3.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white text-xs font-bold transition-colors disabled:opacity-50">I've paid — submit UTR</button>
+      <p class="text-[10px] text-slate-400 leading-relaxed mt-3 text-center">This item is held for up to 15 minutes while payment is initiated. Rental confirmation depends on the lender confirming receipt.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 pointer-events-none z-[120] bg-[#090D16] text-white text-xs font-semibold px-5 py-3 rounded-full shadow-xl transition-all duration-300" role="status" aria-live="polite"></div>
 
 <script>
+  const params = new URLSearchParams(window.location.search);
+  const itemId = params.get('id');
+  let item = null;
+  let currentOrder = null;
+  let toastTimer = null;
+  let isFavourite = false;
 
-    // Fake demo items (used when the URL id is camera, drill, guitar or ps5)
-    const products = {
-
-        camera: {
-            name: "Canon DSLR Camera",
-            category: "Cameras",
-            price: 500,
-            distance: "1.2 km away",
-            owner: "Rahul Patil",
-            image: "https://placehold.co/600x430?text=Camera",
-            description: "Canon DSLR camera in excellent condition. Perfect for photography, college projects, events and casual shooting. Includes camera body, lens and battery."
-        },
-
-        drill: {
-            name: "Bosch Drill Machine",
-            category: "Tools",
-            price: 200,
-            distance: "2.1 km away",
-            owner: "Amit Kulkarni",
-            image: "https://placehold.co/600x430?text=Drill",
-            description: "Bosch power drill suitable for home repairs, furniture work and DIY projects. Well maintained and ready to use."
-        },
-
-        guitar: {
-            name: "Acoustic Guitar",
-            category: "Instruments",
-            price: 300,
-            distance: "3.4 km away",
-            owner: "Rohan Joshi",
-            image: "https://placehold.co/600x430?text=Guitar",
-            description: "Well-maintained acoustic guitar suitable for beginners, practice sessions and small performances."
-        },
-
-        ps5: {
-            name: "PlayStation 5",
-            category: "Gaming",
-            price: 700,
-            distance: "3.8 km away",
-            owner: "Aditya Shah",
-            image: "https://placehold.co/600x430?text=PS5",
-            description: "PlayStation 5 available for short-term rental. Includes one controller and power cable."
-        }
-
-    };
-
-
-    const params = new URLSearchParams(window.location.search);
-    const productId = params.get("id");
-    let product = null;
-    let currentOrder = null;
-
-
-    async function loadItem() {
-        if (!productId) {
-            document.getElementById("productName").textContent = "No item selected";
-            return;
-        }
-
-        // Fake item? Use the hardcoded data, no backend call
-        if (products[productId]) {
-            product = { ...products[productId], isFake: true, status: "active" };
-            renderItem();
-            return;
-        }
-
-        try {
-            const res = await fetch("/items/" + productId);
-
-            if (!res.ok) {
-                throw new Error("Item not found");
-            }
-
-            product = await res.json();
-            renderItem();
-
-        } catch (err) {
-            document.getElementById("productName").textContent = "Item not found";
-        }
+  function getUser() {
+    try {
+      const raw = localStorage.getItem('loggedInUser');
+      return raw && raw !== 'undefined' ? JSON.parse(raw) : null;
+    } catch (error) {
+      return null;
     }
-
-
-    function renderItem() {
-        document.getElementById("productImage").src = product.image;
-        document.getElementById("productName").textContent = product.name;
-        document.getElementById("productCategory").textContent = product.category;
-        document.getElementById("productPrice").textContent = product.price;
-        document.getElementById("productDescription").textContent = product.description;
-        document.getElementById("productDistance").textContent = product.distance || "Pune";
-        document.getElementById("ownerName").textContent = product.owner;
-
-        const availabilityText = document.getElementById("availabilityText");
-        const rentBtn = document.getElementById("rentBtn");
-        const returnBtn = document.getElementById("returnBtn");
-
-        const isOwner = user && Number(product.owner_id) === Number(user.id);
-        const isRenter = user && product.renter && user.name === product.renter;
-
-        returnBtn.style.display = "none";
-
-        if (product.status === "rented") {
-            availabilityText.textContent = "Currently rented by " + product.renter;
-            rentBtn.disabled = true;
-            rentBtn.textContent = "Rented";
-
-            if (isRenter) {
-                returnBtn.style.display = "block";
-            }
-        } else if (product.status === "pending") {
-            availabilityText.textContent = "Reserved - payment in progress";
-            rentBtn.disabled = true;
-            rentBtn.textContent = "Reserved";
-        } else if (isOwner) {
-            availabilityText.textContent = "Available for rental";
-            rentBtn.disabled = true;
-            rentBtn.textContent = "This is your item";
-            document.querySelector(".cart-btn").disabled = true;
-        } else {
-            availabilityText.textContent = "Available for rental";
-            rentBtn.disabled = false;
-            rentBtn.textContent = "Rent Now";
-        }
-
-        updateTotal();
-    }
-
-
-    function updateTotal() {
-        const days = parseInt(document.getElementById("rentDays").value, 10) || 0;
-        const price = product ? Number(product.price) : 0;
-        document.getElementById("totalAmount").textContent = days * price;
-    }
-
-
-    function updateCartCount() {
-
-        const cart =
-            JSON.parse(localStorage.getItem("cart")) || [];
-
-        document.getElementById("cartCount").textContent =
-            cart.length;
-
-    }
-
-
-    function addToCart() {
-        if (!product) return;
-
-        if (product.isFake) {
-            alert("Rental booking for " + product.name + " will be available soon.");
-            return;
-        }
-
-        if (!user) {
-            alert("Please log in to add items to your cart.");
-            window.location.href = "login.html";
-            return;
-        }
-
-        const isOwnItem = product.owner_id
-            ? Number(product.owner_id) === Number(user.id)
-            : product.owner === user.name;
-
-        if (isOwnItem) {
-            alert("You cannot add your own item to the cart.");
-            return;
-        }
-
-        if (product.status === "rented") {
-            alert(product.name + " is currently rented.");
-            return;
-        }
-
-        let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-        if (cart.some(item => Number(item.id) === Number(product.id))) {
-            alert("This item is already in your cart.");
-            return;
-        }
-
-        cart.push({
-            id: product.id,
-            name: product.name,
-            owner: product.owner,
-            owner_id: product.owner_id,
-            price: Number(product.price),
-            image_url: product.image,
-            category: product.category
-        });
-
-        localStorage.setItem("cart", JSON.stringify(cart));
-
-        updateCartCount();
-
-        alert(product.name + " added to cart.");
-    }
-
-
-    // ===== RENT + UPI PAYMENT =====
-
-    async function rentNow() {
-        if (product && product.isFake) {
-            alert("Rental booking for " + product.name + " will be available soon.");
-            return;
-        }
-
-        if (!user) {
-            alert("Please log in to rent this item.");
-            window.location.href = "login.html";
-            return;
-        }
-
-        const days = parseInt(document.getElementById("rentDays").value, 10);
-
-        if (!days || days < 1 || days > 30) {
-            alert("Please enter between 1 and 30 days.");
-            return;
-        }
-
-        const rentBtn = document.getElementById("rentBtn");
-        rentBtn.disabled = true;
-
-        try {
-            const res = await fetch("/api/payment/create-order", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    item_id: productId,
-                    renter_id: user.id,
-                    days: days
-                })
-            });
-
-            const order = await res.json();
-
-            if (!res.ok) {
-                alert(order.message);
-                loadItem();
-                return;
-            }
-
-            openCheckout(order);
-            loadItem();
-
-        } catch (err) {
-            alert("Something went wrong. Please try again.");
-            rentBtn.disabled = false;
-        }
-    }
-
-
-    function openCheckout(order) {
-        currentOrder = order;
-
-        document.getElementById("coItem").textContent = order.item_name;
-        document.getElementById("coAmount").textContent = order.amount;
-        document.getElementById("coQr").src = order.qr;
-        document.getElementById("coLender").textContent = order.lender_name;
-        document.getElementById("coUpiId").textContent = order.upi_id;
-        document.getElementById("coOpenApp").href = order.upi_link;
-        document.getElementById("coUtr").value = "";
-        document.getElementById("coError").textContent = "";
-
-        const payBtn = document.getElementById("coPayBtn");
-        payBtn.disabled = false;
-        payBtn.textContent = "I've paid";
-
-        document.getElementById("checkoutOverlay").classList.add("open");
-    }
-
-
-    function closeCheckout() {
-        document.getElementById("checkoutOverlay").classList.remove("open");
-    }
-
-
-    async function cancelCheckout() {
-        if (!confirm("Cancel this payment? If you already paid, enter your UTR first instead.")) {
-            return;
-        }
-
-        const order = currentOrder;
-        currentOrder = null;
-        closeCheckout();
-
-        if (order) {
-            try {
-                await fetch("/api/payment/cancel", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ order_id: order.order_id, renter_id: user.id })
-                });
-            } catch (err) {}
-        }
-
-        loadItem();
-    }
-
-
-    async function submitUtr() {
-        const utr = document.getElementById("coUtr").value.trim();
-        const errorBox = document.getElementById("coError");
-        const payBtn = document.getElementById("coPayBtn");
-
-        if (!/^\d{12}$/.test(utr)) {
-            errorBox.textContent = "Enter the 12-digit UTR number.";
-            return;
-        }
-
-        errorBox.textContent = "";
-        payBtn.disabled = true;
-        payBtn.textContent = "Submitting...";
-
-        try {
-            const res = await fetch("/api/payment/submit", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    order_id: currentOrder.order_id,
-                    renter_id: user.id,
-                    utr: utr
-                })
-            });
-
-            const data = await res.json();
-
-            if (!res.ok) {
-                errorBox.textContent = data.message;
-                payBtn.disabled = false;
-                payBtn.textContent = "I've paid";
-                return;
-            }
-
-            currentOrder = null;
-            closeCheckout();
-            alert(data.message);
-            loadItem();
-
-        } catch (err) {
-            errorBox.textContent = "Network error. Please try again.";
-            payBtn.disabled = false;
-            payBtn.textContent = "I've paid";
-        }
-    }
-
-
-    async function returnItem() {
-        try {
-            const res = await fetch("/items/" + productId + "/return", {
-                method: "POST"
-            });
-
-            const data = await res.json();
-
-            alert(data.message);
-
-            loadItem();
-
-        } catch (err) {
-            alert("Something went wrong. Please try again.");
-        }
-    }
-
-
-    function openCart() {
-        window.location.href = "cart.html";
-    }
-
-
-    function searchItems() {
-        const search = document.getElementById("searchInput").value.trim();
-        window.location.href = "index.html?search=" + encodeURIComponent(search);
-    }
-
-
-    const storedUser =
-        localStorage.getItem("loggedInUser");
-
-
-    let user = null;
-
-
-    if (storedUser && storedUser !== "undefined") {
-
-        try {
-
-            user = JSON.parse(storedUser);
-
-        } catch (error) {
-
-            user = null;
-
-        }
-
-    }
-
-
+  }
+  const user = getUser();
+
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('translate-y-24', 'opacity-0');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 2600);
+  }
+
+  function toggleProfileMenu(event) {
+    event.stopPropagation();
+    const menu = document.getElementById('profileDropdown');
+    const open = menu.classList.toggle('open');
+    document.getElementById('profileBtn').setAttribute('aria-expanded', String(open));
+  }
+
+  function handleProfileAuth() {
     if (user) {
-
-        const displayName =
-            user.name.length > 8
-                ? user.name.substring(0, 6) + "..."
-                : user.name;
-
-
-        document.getElementById("userArea").innerHTML = `
-
-            <div class="profile-container">
-
-                <button
-                    class="profile-btn"
-                    id="profileBtn"
-                >
-
-                    <i data-lucide="user-round"></i>
-
-                    <span id="profileName">
-                        ${displayName}
-                    </span>
-
-                    <i
-                        data-lucide="chevron-down"
-                        class="profile-arrow"
-                    ></i>
-
-                </button>
-
-
-                <div
-                    class="profile-dropdown"
-                    id="profileDropdown"
-                >
-
-                    <div class="profile-header">
-
-                        <i data-lucide="circle-user-round"></i>
-
-                        <div>
-
-                            <h4 id="dropdownName">
-                                ${user.name}
-                            </h4>
-
-                            <p id="dropdownEmail">
-                                Welcome back!
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <hr>
-
-
-                    <a href="profile.html">
-
-                        <i data-lucide="user"></i>
-
-                        <span>My Profile</span>
-
-                    </a>
-
-
-                    <a href="my_rentals.html">
-
-                        <i data-lucide="package"></i>
-
-                        <span>My Rentals</span>
-
-                    </a>
-
-
-                    <a href="my_listings.html">
-
-                        <i data-lucide="clipboard-list"></i>
-
-                        <span>My Listings</span>
-
-                    </a>
-
-
-                    <hr>
-
-
-                    <a
-                        href="#"
-                        class="logout"
-                        id="logoutBtn"
-                    >
-
-                        <i data-lucide="log-out"></i>
-
-                        <span>Logout</span>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        `;
-
-
-        lucide.createIcons();
-
-
-        const profileBtn =
-            document.getElementById("profileBtn");
-
-        const profileDropdown =
-            document.getElementById("profileDropdown");
-
-
-        profileBtn.addEventListener(
-            "click",
-            function(e) {
-
-                e.stopPropagation();
-
-                profileDropdown.style.display =
-                    profileDropdown.style.display === "block"
-                        ? "none"
-                        : "block";
-
-            }
-        );
-
-
-        document.addEventListener(
-            "click",
-            function() {
-
-                profileDropdown.style.display =
-                    "none";
-
-            }
-        );
-
-
-        document
-            .getElementById("logoutBtn")
-            .addEventListener(
-                "click",
-                function(e) {
-
-                    e.preventDefault();
-
-                    localStorage.removeItem("loggedInUser");
-
-                    window.location.reload();
-
-                }
-            );
-
+      localStorage.removeItem('loggedInUser');
+      window.location.href = 'index.html';
+    } else {
+      window.location.href = 'login.html';
+    }
+  }
+
+  document.addEventListener('click', event => {
+    const area = document.getElementById('userArea');
+    if (area && !area.contains(event.target)) {
+      document.getElementById('profileDropdown').classList.remove('open');
+      document.getElementById('profileBtn').setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  function setupNavbar() {
+    const username = user && user.name ? user.name : 'Guest';
+    document.getElementById('navbarUsername').textContent = username.length > 12 ? username.slice(0, 10) + '…' : username;
+    document.getElementById('profileUserName').textContent = username;
+    document.getElementById('profileAuthText').textContent = user ? 'Logout' : 'Login';
+    document.getElementById('profileAuthIcon').textContent = user ? 'logout' : 'login';
+    document.querySelectorAll('.profile-authenticated').forEach(link => {
+      link.style.display = user ? 'flex' : 'none';
+    });
+    updateCartCount();
+  }
+
+  function openCart() { window.location.href = 'cart.html'; }
+  function searchItems() {
+    const query = document.getElementById('searchInput').value.trim();
+    window.location.href = 'index.html' + (query ? '?search=' + encodeURIComponent(query) : '#trending-gear');
+  }
+
+  function updateCartCount() {
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('cart')) || []; } catch (error) { cart = []; }
+    document.getElementById('cart-counter').textContent = cart.length;
+  }
+
+  function statusInfo(status) {
+    const lookup = {
+      active: { label: 'Available', classes: 'bg-emerald-500/90 text-white' },
+      pending: { label: 'Reserved', classes: 'bg-amber-400 text-slate-950' },
+      rented: { label: 'Rented', classes: 'bg-rose-600 text-white' }
+    };
+    return lookup[String(status || '').toLowerCase()] || { label: status || 'Unknown', classes: 'bg-slate-500 text-white' };
+  }
+
+  function isOwnItem() {
+    return Boolean(user && item && item.owner_id != null && Number(item.owner_id) === Number(user.id));
+  }
+
+  async function loadItem() {
+    const loading = document.getElementById('item-loading');
+    const content = document.getElementById('item-content');
+    const message = document.getElementById('page-message');
+
+    if (!itemId) {
+      loading.textContent = 'No item was selected. Return to the listings page and choose an item.';
+      return;
     }
 
+    try {
+      const response = await fetch('/items/' + encodeURIComponent(itemId), { headers: { 'Accept': 'application/json' } });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Item not found.');
+      item = data;
+      // The collection endpoint includes the rating aggregates shown on index.html.
+      try {
+        const listResponse = await fetch('/items', { headers: { 'Accept': 'application/json' } });
+        if (listResponse.ok) {
+          const rows = await listResponse.json();
+          if (Array.isArray(rows)) {
+            const matching = rows.find(row => Number(row.id) === Number(item.id));
+            if (matching) {
+              item.rating = matching.rating;
+              item.rating_count = matching.rating_count;
+              item.lender_behaviour = matching.lender_behaviour;
+            }
+          }
+        }
+      } catch (ratingError) {
+        // Ratings are supplementary; the details page still works without them.
+      }
+      renderItem();
+      loading.classList.add('hidden');
+      content.classList.remove('hidden');
+      message.classList.remove('show');
+      await loadFavouriteState();
+    } catch (error) {
+      loading.classList.add('hidden');
+      message.textContent = error.message || 'Could not load this item. Please check that the server is running.';
+      message.classList.add('show');
+    }
+  }
 
+  function renderItem() {
+    if (!item) return;
+    const image = item.image || 'https://placehold.co/900x900?text=LendLocal+Item';
+    document.getElementById('item-image').src = image;
+    document.getElementById('item-image').alt = item.name || 'Rental item';
+    document.getElementById('item-name').textContent = item.name || 'Untitled item';
+    document.getElementById('item-category').textContent = String(item.category || 'Other').replace(/_/g, ' ');
+    document.getElementById('item-price').textContent = '₹' + Number(item.price || 0).toLocaleString('en-IN');
+    document.getElementById('item-description').textContent = item.description || 'The lender has not added a description yet.';
+    document.getElementById('item-owner').textContent = item.owner || 'Local lender';
+
+    const info = statusInfo(item.status);
+    const status = document.getElementById('item-status');
+    status.textContent = info.label;
+    status.className = 'absolute top-8 left-8 sm:top-10 sm:left-10 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-sm ' + info.classes;
+    document.getElementById('item-availability').textContent = info.label;
+
+    const ratingEl = document.getElementById('item-rating');
+    if (item.rating != null && Number(item.rating_count || 0) > 0) {
+      ratingEl.textContent = '★ ' + Number(item.rating).toFixed(1) + ' · ' + Number(item.rating_count) + ' rating(s)';
+      ratingEl.className = 'mt-3 text-xs text-amber-600 font-bold';
+    } else {
+      ratingEl.textContent = 'Not rated yet';
+      ratingEl.className = 'mt-3 text-xs text-slate-400';
+    }
+
+    const own = isOwnItem();
+    const active = String(item.status).toLowerCase() === 'active';
+    const canRent = active && !own;
+    document.getElementById('rent-now-btn').disabled = !canRent;
+    document.getElementById('add-cart-btn').disabled = !canRent;
+    document.getElementById('rent-now-btn').querySelector('span').textContent = own ? 'Your listing' : (!active ? info.label : 'Rent Now');
+    updateTotal();
+    updateFavouriteButton();
+  }
+
+  function changeDays(delta) {
+    const input = document.getElementById('rent-days');
+    let days = parseInt(input.value, 10) || 1;
+    days = Math.max(1, Math.min(30, days + delta));
+    input.value = days;
+    updateTotal();
+  }
+
+  function updateTotal() {
+    const input = document.getElementById('rent-days');
+    if (!input) return;
+    let days = parseInt(input.value, 10);
+    if (!Number.isFinite(days)) days = 1;
+    days = Math.max(1, Math.min(30, days));
+    input.value = days;
+    const price = item ? Number(item.price || 0) : 0;
+    document.getElementById('total-days').textContent = days + (days === 1 ? ' day' : ' days');
+    document.getElementById('total-price-per-day').textContent = '₹' + price.toLocaleString('en-IN') + '/day';
+    document.getElementById('total-amount').textContent = (price * days).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  }
+
+  function addToCart() {
+    if (!user) {
+      alert('Please log in to add items to your cart.');
+      window.location.href = 'login.html';
+      return;
+    }
+    if (!item) return;
+    if (isOwnItem()) { showToast("You can't add your own listing to the cart."); return; }
+    if (String(item.status).toLowerCase() !== 'active') { showToast('This item is not available right now.'); return; }
+
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('cart')) || []; } catch (error) { cart = []; }
+    if (cart.some(entry => Number(entry.id) === Number(item.id))) {
+      showToast('This item is already in your cart.');
+      return;
+    }
+    cart.push({
+      id: item.id,
+      name: item.name,
+      owner: item.owner,
+      owner_id: item.owner_id,
+      price: Number(item.price || 0),
+      image_url: item.image || '',
+      category: item.category || 'other'
+    });
+    localStorage.setItem('cart', JSON.stringify(cart));
     updateCartCount();
+    showToast('Item added to your cart.');
+  }
 
-    lucide.createIcons();
+  async function rentNow() {
+    if (!user) {
+      alert('Please log in to rent this item.');
+      window.location.href = 'login.html';
+      return;
+    }
+    if (!item) return;
+    if (isOwnItem()) { showToast("You can't rent your own item."); return; }
+    if (String(item.status).toLowerCase() !== 'active') { showToast('This item is not available right now.'); return; }
 
-    loadItem();
+    const days = parseInt(document.getElementById('rent-days').value, 10);
+    if (!Number.isInteger(days) || days < 1 || days > 30) {
+      showToast('Choose a rental duration between 1 and 30 days.');
+      return;
+    }
 
+    const button = document.getElementById('rent-now-btn');
+    button.disabled = true;
+    button.querySelector('span').textContent = 'Starting checkout...';
+
+    try {
+      const response = await fetch('/api/payment/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ item_id: item.id, renter_id: user.id, days })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Could not start payment.');
+      currentOrder = data;
+      openCheckout(data);
+      item.status = 'pending';
+      renderItem();
+    } catch (error) {
+      alert(error.message || 'Something went wrong while starting checkout.');
+      await loadItem();
+    } finally {
+      if (item && String(item.status).toLowerCase() === 'active') {
+        button.disabled = false;
+        button.querySelector('span').textContent = 'Rent Now';
+      }
+    }
+  }
+
+  function openCheckout(order) {
+    document.getElementById('co-item').textContent = order.item_name || item.name;
+    document.getElementById('co-amount').textContent = Number(order.amount || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    document.getElementById('co-qr').src = order.qr || '';
+    document.getElementById('co-lender').textContent = order.lender_name || item.owner || '';
+    document.getElementById('co-upi-id').textContent = order.upi_id || '';
+    document.getElementById('co-open-app').href = order.upi_link || '#';
+    document.getElementById('co-utr').value = '';
+    document.getElementById('co-error').textContent = '';
+    const payButton = document.getElementById('co-pay-btn');
+    payButton.disabled = false;
+    payButton.textContent = "I've paid — submit UTR";
+    document.getElementById('checkout-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCheckout() {
+    document.getElementById('checkout-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  async function cancelCheckout() {
+    if (!currentOrder) { closeCheckout(); return; }
+    if (!confirm('Cancel this payment? If you already paid, submit the UTR instead.')) return;
+    const order = currentOrder;
+    try {
+      const response = await fetch('/api/payment/cancel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ order_id: order.order_id, renter_id: user.id })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Could not cancel this payment.');
+      currentOrder = null;
+      closeCheckout();
+      await loadItem();
+      showToast('Checkout cancelled.');
+    } catch (error) {
+      document.getElementById('co-error').textContent = error.message || 'Could not cancel. Please try again.';
+    }
+  }
+
+  async function submitUtr() {
+    const utr = document.getElementById('co-utr').value.trim();
+    const errorBox = document.getElementById('co-error');
+    const button = document.getElementById('co-pay-btn');
+    if (!currentOrder) { errorBox.textContent = 'No active payment order. Please start checkout again.'; return; }
+    if (!/^\d{12}$/.test(utr)) { errorBox.textContent = 'Enter the 12-digit UTR number from your payment receipt.'; return; }
+    errorBox.textContent = '';
+    button.disabled = true;
+    button.textContent = 'Submitting...';
+
+    try {
+      const response = await fetch('/api/payment/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ order_id: currentOrder.order_id, renter_id: user.id, utr })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Could not submit the UTR.');
+
+      currentOrder = null;
+      closeCheckout();
+      let cart = [];
+      try { cart = JSON.parse(localStorage.getItem('cart')) || []; } catch (error) { cart = []; }
+      localStorage.setItem('cart', JSON.stringify(cart.filter(entry => Number(entry.id) !== Number(item.id))));
+      updateCartCount();
+      item.status = 'pending';
+      renderItem();
+      showToast('UTR submitted. Waiting for lender confirmation.');
+      alert(data.message || 'Payment reference submitted. The lender will confirm the payment.');
+      await loadItem();
+    } catch (error) {
+      errorBox.textContent = error.message || 'Network error. Please try again.';
+      button.disabled = false;
+      button.textContent = "I've paid — submit UTR";
+    }
+  }
+
+  async function loadFavouriteState() {
+    if (!user || !item) return;
+    try {
+      const response = await fetch('/api/favourites/' + encodeURIComponent(user.id));
+      if (response.ok) {
+        const ids = await response.json();
+        isFavourite = Array.isArray(ids) && ids.some(id => Number(id) === Number(item.id));
+        updateFavouriteButton();
+      }
+    } catch (error) {
+      // The item page remains usable if favourites are unavailable.
+    }
+  }
+
+  function updateFavouriteButton() {
+    const button = document.getElementById('favourite-btn');
+    if (!button) return;
+    button.classList.toggle('text-rose-500', isFavourite);
+    button.classList.toggle('text-slate-500', !isFavourite);
+    button.setAttribute('aria-pressed', String(isFavourite));
+    button.setAttribute('aria-label', isFavourite ? 'Remove from favourites' : 'Add to favourites');
+    button.title = isFavourite ? 'Remove from favourites' : 'Add to favourites';
+    const icon = button.querySelector('.material-symbols-outlined');
+    if (icon) icon.style.fontVariationSettings = "'FILL' " + (isFavourite ? 1 : 0);
+  }
+
+  async function toggleFavourite() {
+    if (!user) {
+      alert('Please log in to save favourites.');
+      window.location.href = 'login.html';
+      return;
+    }
+    if (!item) return;
+    const button = document.getElementById('favourite-btn');
+    button.disabled = true;
+    try {
+      const response = await fetch('/api/favourites/toggle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: user.id, item_id: item.id })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Could not update favourites.');
+      isFavourite = Boolean(data.favourite);
+      updateFavouriteButton();
+      showToast(isFavourite ? 'Added to favourites.' : 'Removed from favourites.');
+    } catch (error) {
+      showToast(error.message || 'Could not update favourites.');
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.getElementById('checkout-overlay').classList.contains('open')) {
+      cancelCheckout();
+    }
+  });
+
+  setupNavbar();
+  loadItem();
 </script>
-
 </body>
-
 </html>
