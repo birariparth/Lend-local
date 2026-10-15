@@ -2,3 +2,6 @@ node_modules/
 Sj.env
 sqlbackend.js
 .env
+__pycache__/
+*.pyc
+chatbot/.venv/
