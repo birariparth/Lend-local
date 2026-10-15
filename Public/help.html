@@ -1,1337 +1,522 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Help - LendLocal</title>
-
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <style>
-
-        html {
-            scrollbar-gutter: stable;
-            scrollbar-width: none;
-        }
-
-        html::-webkit-scrollbar {
-            display: none;
-        }
-
-        body {
-            background: #F3F4F6;
-            color: #1F2937;
-            overflow-x: hidden;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        nav {
-            height: 80px;
-            padding: 0 30px;
-            display: flex;
-            align-items: center;
-            background: #fff;
-            border-bottom: 1px solid #e5e7eb;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            flex-shrink: 0;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 70px;
-            width: auto;
-            display: block;
-            object-fit: contain;
-        }
-
-        .location-box {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            height: 50px;
-            margin-left: 30px;
-            padding: 0 18px;
-            background: #fff;
-            border: 1px solid #d1d5db;
-            border-radius: 999px;
-            color: #111827;
-            font-weight: 500;
-            cursor: pointer;
-        }
-
-        .nav-search {
-            display: flex;
-            align-items: center;
-            flex: 1;
-            max-width: 550px;
-            height: 50px;
-            margin: 0 15px;
-            background: #fff;
-            border: 1px solid #d1d5db;
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .nav-search input {
-            flex: 1;
-            min-width: 0;
-            height: 100%;
-            padding: 0 20px;
-            border: none;
-            outline: none;
-            font-size: 16px;
-        }
-
-        .nav-search button {
-            width: 46px;
-            height: 46px;
-            margin-right: 2px;
-            border: none;
-            border-radius: 50%;
-            background: #2563eb;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .nav-search button:hover {
-            background: #0891b2;
-        }
-
-        .cart-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-left: auto;
-            margin-right: 12px;
-            padding: 8px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .cart-container:hover {
-            background: rgba(6, 182, 212, 0.18);
-            transform: translateY(-2px);
-        }
-
-        .cart-icon {
-            width: 24px;
-            height: 24px;
-            color: #111827;
-        }
-
-        .cart-count {
-            position: absolute;
-            top: 0;
-            right: 0;
-            min-width: 18px;
-            height: 18px;
-            padding: 0 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #e53935;
-            color: #fff;
-            border-radius: 50px;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 2px;
-            white-space: nowrap;
-        }
-
-        .nav-links a {
-            display: flex;
-            align-items: center;
-            gap: 3px;
-            padding: 10px;
-            border-radius: 6px;
-            text-decoration: none;
-            color: #111827;
-            font-size: 15px;
-            font-weight: 500;
-            transition: 0.2s;
-        }
-
-        .nav-links a svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .nav-links a:hover {
-            background: #eff6ff;
-            color: #2563eb;
-            transform: translateY(-1px);
-        }
-
-        .sell-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin: 0 15px;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 50px;
-            background: #2563eb;
-            color: #fff;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .sell-btn:hover {
-            background: #1d4ed8;
-        }
-
-        #userArea {
-            display: flex;
-            align-items: center;
-        }
-
-        .profile-container {
-            position: relative;
-            margin-left: 10px;
-        }
-
-        .profile-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 14px;
-            border: 1px solid transparent;
-            border-radius: 999px;
-            background: #fff;
-            color: #111827;
-            font-size: 15px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .profile-btn span {
-            display: inline-block;
-            max-width: 60px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .profile-btn:hover {
-            background: #eff6ff;
-            color: #2563eb;
-        }
-
-        .profile-btn svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .profile-arrow {
-            width: 16px !important;
-            height: 16px !important;
-        }
-
-        .profile-dropdown {
-            position: absolute;
-            top: 58px;
-            right: 0;
-            z-index: 1000;
-            width: 260px;
-            display: none;
-            overflow: hidden;
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 14px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
-        }
-
-        .profile-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 18px;
-        }
-
-        .profile-header > svg {
-            width: 40px;
-            height: 40px;
-            color: #2563eb;
-        }
-
-        .profile-header h4 {
-            font-size: 16px;
-            margin-bottom: 3px;
-        }
-
-        .profile-header p {
-            font-size: 13px;
-            color: #6b7280;
-        }
-
-        .profile-dropdown hr {
-            border: none;
-            border-top: 1px solid #e5e7eb;
-        }
-
-        .profile-dropdown a {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 18px;
-            text-decoration: none;
-            color: #111827;
-            transition: .2s;
-        }
-
-        .profile-dropdown a:hover {
-            background: #eff6ff;
-            color: #2563eb;
-        }
-
-        .profile-dropdown a svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .logout {
-            color: #dc2626 !important;
-        }
-
-        .logout:hover {
-            background: #fef2f2 !important;
-        }
-
-        .help-page {
-            width: 85%;
-            max-width: 1000px;
-            margin: 35px auto 60px;
-        }
-
-        .back {
-            margin-bottom: 28px;
-        }
-
-        .back a {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 11px 18px;
-            height: 46px;
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-            color: #1d4ed8;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 600;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, .06);
-            transition: .2s;
-        }
-
-        .back a:hover {
-            background: #f8fafc;
-            border-color: #d1d5db;
-            transform: translateY(-1px);
-            box-shadow: 0 5px 14px rgba(0, 0, 0, .08);
-        }
-
-        .back a svg {
-            width: 21px;
-            height: 21px;
-        }
-
-        .help-title {
-            margin-bottom: 25px;
-        }
-
-        .help-title h1 {
-            font-size: 30px;
-            color: #111827;
-            margin-bottom: 6px;
-        }
-
-        .help-title p {
-            color: #6b7280;
-            font-size: 15px;
-        }
-
-        .help-card {
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, .06);
-            overflow: hidden;
-        }
-
-        .help-section {
-            padding: 30px;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .help-section:last-child {
-            border-bottom: none;
-        }
-
-        .help-section h2 {
-            font-size: 20px;
-            color: #111827;
-            margin-bottom: 18px;
-        }
-
-        .faq-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .faq-item {
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            overflow: hidden;
-            background: #fff;
-        }
-
-        .faq-question {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 17px;
-            background: #fff;
-            border: none;
-            color: #111827;
-            text-align: left;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .faq-question:hover {
-            background: #f8faff;
-            color: #2563eb;
-        }
-
-        .faq-question svg {
-            width: 18px;
-            height: 18px;
-            flex-shrink: 0;
-            transition: .2s;
-        }
-
-        .faq-answer {
-            display: none;
-            padding: 0 17px 17px;
-            color: #6b7280;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        .faq-item.active .faq-answer {
-            display: block;
-        }
-
-        .faq-item.active .faq-question svg {
-            transform: rotate(180deg);
-        }
-
-        .help-links {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .help-link {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            padding: 18px;
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 14px;
-            text-decoration: none;
-            color: #111827;
-            transition: .2s;
-        }
-
-        .help-link:hover {
-            border-color: #bfdbfe;
-            background: #f8faff;
-            transform: translateY(-1px);
-        }
-
-        .help-link-icon {
-            width: 42px;
-            height: 42px;
-            flex-shrink: 0;
-            border-radius: 10px;
-            background: #eff6ff;
-            color: #2563eb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .help-link-icon svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .help-link-text strong {
-            display: block;
-            font-size: 15px;
-            margin-bottom: 3px;
-        }
-
-        .help-link-text span {
-            color: #6b7280;
-            font-size: 13px;
-        }
-
-        .contact-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 20px;
-            background: #f9fafb;
-            border: 1px solid #e5e7eb;
-            border-radius: 14px;
-        }
-
-        .contact-text h3 {
-            font-size: 17px;
-            color: #111827;
-            margin-bottom: 5px;
-        }
-
-        .contact-text p {
-            color: #6b7280;
-            font-size: 14px;
-        }
-
-        .contact-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 18px;
-            background: #2563eb;
-            color: #fff;
-            border: 1px solid #2563eb;
-            border-radius: 9px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            white-space: nowrap;
-            transition: .2s;
-        }
-
-        .contact-btn:hover {
-            background: #1d4ed8;
-        }
-
-        footer {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
-
-        footer h3 {
-            margin-bottom: 3px;
-        }
-
-        @media (max-width: 1000px) {
-
-            .location-box {
-                margin-left: 15px;
-            }
-
-            .nav-search {
-                max-width: 400px;
-            }
-
-            .nav-links a span,
-            .sell-btn span {
-                display: none;
-            }
-
-        }
-
-        @media (max-width: 700px) {
-
-            nav {
-                padding: 0 15px;
-            }
-
-            .logo img {
-                height: 60px;
-            }
-
-            .location-box {
-                display: none;
-            }
-
-            .nav-search {
-                margin-left: 15px;
-                max-width: none;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .help-page {
-                width: 92%;
-            }
-
-            .help-section {
-                padding: 25px;
-            }
-
-            .help-links {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-box {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-        }
-
-        @media (max-width: 500px) {
-
-            .contact-btn {
-                width: 100%;
-                justify-content: center;
-            }
-
-        }
-
-    </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Help - LendLocal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#090d16",
+            "obsidian-surface": "#0f172a",
+            "electric-violet": "#6366f1",
+            "electric-violet-hover": "#4f46e5",
+            "neon-violet": "#818cf8",
+            primary: "#4f46e5",
+            "primary-container": "#6366f1",
+            "on-primary": "#ffffff",
+            secondary: "#f59e0b",
+            "secondary-container": "#fbbf24",
+            surface: "#ffffff",
+            background: "#f8f9ff"
+          },
+          fontFamily: {
+            sans: ["'Plus Jakarta Sans'", "sans-serif"],
+            display: ["'Space Grotesk'", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
+    ::-webkit-scrollbar { display: none; }
+
+    .neo-grid-bg {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+        linear-gradient(to right, rgba(226, 232, 255, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 255, 0.55) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* FAQ accordion */
+    .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+    .faq-body > div { overflow: hidden; }
+    .faq-item.active .faq-body { grid-template-rows: 1fr; }
+    .faq-item.active {
+      background: #ffffff;
+      border-color: #6366f1;
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.12);
+    }
+    .faq-item.active .faq-chevron { transform: rotate(180deg); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+    .fade-up { animation: fadeUp .7s cubic-bezier(.22, 1, .36, 1) both; }
+    .d1 { animation-delay: .1s; }
+    .d2 { animation-delay: .2s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { animation: none; }
+      .faq-body { transition: none; }
+    }
+  </style>
 </head>
+<body class="bg-[#F8F9FF] text-slate-900 antialiased selection:bg-indigo-500 selection:text-white">
 
-<body>
-
-    <nav>
-
-        <a href="index.html" class="logo">
-            <img src="images/logo.jpeg" alt="LendLocal Logo">
-        </a>
-
-        <div class="location-box">
-
-            <i data-lucide="map-pin"></i>
-
-            <span>Pune</span>
-
-            <i data-lucide="chevron-down"></i>
-
-        </div>
-
-        <form
-            class="nav-search"
-            onsubmit="searchItems(); return false;"
-        >
-
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search items near you..."
-            >
-
-            <button type="submit">
-
-                <i data-lucide="search"></i>
-
-            </button>
-
-        </form>
-
-        <div
-            class="cart-container"
-            onclick="openCart()"
-        >
-
-            <i
-                data-lucide="shopping-cart"
-                class="cart-icon"
-            ></i>
-
-            <span
-                id="cartCount"
-                class="cart-count"
-            >
-                0
-            </span>
-
-        </div>
-
-        <div class="nav-links">
-
-            <a href="help.html">
-
-                <i data-lucide="circle-help"></i>
-
-                <span>Help</span>
-
-            </a>
-
-            <a href="my_rentals.html">
-
-                <i data-lucide="package"></i>
-
-                <span>My Rentals</span>
-
-            </a>
-
-            <button
-                class="sell-btn"
-                onclick="window.location.href='list_item.html'"
-            >
-
-                <i data-lucide="plus"></i>
-
-                <span>List Item</span>
-
-            </button>
-
-            <span id="userArea">
-
-                <a href="login.html">
-
-                    <i data-lucide="user-round"></i>
-
-                    <span>Login</span>
-
-                </a>
-
-            </span>
-
-        </div>
-
-    </nav>
-
-
-    <main class="help-page">
-
-        <div class="back">
-
-            <a href="index.html">
-
-                <i data-lucide="arrow-left"></i>
-
-                Back to Home
-
-            </a>
-
-        </div>
-
-
-        <div class="help-title">
-
-            <h1>Help & Support</h1>
-
-            <p>
-                Find answers to common questions about LendLocal.
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
+<div class="w-full px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
+<!-- Brand Logo -->
+<div class="flex items-center shrink-0">
+<a class="flex items-center" href="index.html">
+<img alt="LendLocal" class="h-14 w-auto max-w-[180px] object-contain" src="images/logo.jpeg"/>
+</a>
+</div>
+<!-- Location pill -->
+<div class="hidden lg:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#F4F6FF] border border-indigo-100 text-slate-700 cursor-pointer hover:bg-indigo-50 transition-colors shrink-0">
+<span class="material-symbols-outlined text-indigo-600 text-[18px]">near_me</span>
+<div class="text-left leading-tight">
+<span class="block text-[11px] text-[#090D16] font-bold">Pune (Within 5 km)</span>
+<span class="block text-[10px] text-slate-500 font-medium">Hyperlocal Hub • &lt;30m Handover</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[16px]">expand_more</span>
+</div>
+<!-- Search -->
+<div class="flex-1 max-w-xl mx-2">
+<div class="relative flex items-center w-full">
+<input class="w-full bg-[#F5F7FD] border border-slate-200/90 rounded-full py-2.5 pl-5 pr-12 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 focus:bg-white transition-all shadow-inner" id="searchInput" onkeydown="if(event.key === 'Enter') searchItems()" placeholder="Search Rentals near you..." type="text"/>
+<button aria-label="Search" class="absolute right-1.5 w-8 h-8 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white flex items-center justify-center transition-all shadow-sm" onclick="searchItems()" type="button">
+<span class="material-symbols-outlined text-[17px]">search</span>
+</button>
+</div>
+</div>
+<!-- Right actions -->
+<div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+<a class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#090D16] hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm ring-1 ring-white/10" href="list_item.html">
+<span class="material-symbols-outlined text-[16px] text-amber-400">add_circle</span>
+<span>List item</span>
+</a>
+<a class="hidden sm:inline-block text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="about.html">
+        About Us
+      </a>
+<button aria-label="Cart" class="relative flex items-center justify-center w-10 h-10 rounded-full bg-[#F5F7FD] hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 border border-slate-200 transition-colors" onclick="openCart()" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center shadow-[0_2px_8px_rgba(99,102,241,0.5)]" id="cart-counter">0</span>
+</button>
+<div class="relative" id="userArea">
+<button aria-expanded="false" aria-label="Open profile menu" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F5F7FD] border border-indigo-100 hover:bg-indigo-50 transition-colors max-w-[190px]" id="profileBtn" onclick="toggleProfileMenu(event)" type="button">
+<span class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#090D16] to-[#1E293B] text-white flex items-center justify-center shadow-sm ring-2 ring-indigo-500/20">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</span>
+<span class="block min-w-0 max-w-[80px] truncate text-xs font-bold text-slate-800" id="navbarUsername"></span>
+<span class="material-symbols-outlined text-[16px] text-slate-400 shrink-0">expand_more</span>
+</button>
+<div class="hidden absolute right-0 top-full mt-3 w-64 bg-white rounded-2xl border border-indigo-100 shadow-[0_20px_40px_rgba(9,13,22,0.15)] z-50 overflow-hidden" id="profileDropdown">
+<div class="px-4 py-4 bg-[#F8F9FF] border-b border-indigo-50">
+<p class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider"> Greetings </p>
+<p class="text-sm font-bold font-display text-slate-900 truncate" id="profileUserName">
+              Guest User
             </p>
-
-        </div>
-
-
-        <div class="help-card">
-
-            <section class="help-section">
-
-                <h2>Frequently Asked Questions</h2>
-
-
-                <div class="faq-list">
-
-                    <div class="faq-item">
-
-                        <button
-                            class="faq-question"
-                            onclick="toggleFaq(this)"
-                        >
-
-                            <span>
-                                How does LendLocal work?
-                            </span>
-
-                            <i data-lucide="chevron-down"></i>
-
-                        </button>
-
-                        <div class="faq-answer">
-
-                            LendLocal helps you find useful items
-                            available for rent from people near
-                            your location. Search for an item,
-                            check its details and rent it when
-                            you find what you need.
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="faq-item">
-
-                        <button
-                            class="faq-question"
-                            onclick="toggleFaq(this)"
-                        >
-
-                            <span>
-                                How do I search for an item?
-                            </span>
-
-                            <i data-lucide="chevron-down"></i>
-
-                        </button>
-
-                        <div class="faq-answer">
-
-                            Use the search bar in the navigation
-                            bar and enter the item you are looking
-                            for. LendLocal will show relevant items
-                            available nearby.
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="faq-item">
-
-                        <button
-                            class="faq-question"
-                            onclick="toggleFaq(this)"
-                        >
-
-                            <span>
-                                How can I rent an item?
-                            </span>
-
-                            <i data-lucide="chevron-down"></i>
-
-                        </button>
-
-                        <div class="faq-answer">
-
-                            Open an item's details page, review
-                            the rental information and choose the
-                            available rental option to continue.
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="faq-item">
-
-                        <button
-                            class="faq-question"
-                            onclick="toggleFaq(this)"
-                        >
-
-                            <span>
-                                How can I list my item?
-                            </span>
-
-                            <i data-lucide="chevron-down"></i>
-
-                        </button>
-
-                        <div class="faq-answer">
-
-                            Click the List Item button in the
-                            navigation bar and provide the required
-                            details about the item you want to
-                            make available for rent.
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="faq-item">
-
-                        <button
-                            class="faq-question"
-                            onclick="toggleFaq(this)"
-                        >
-
-                            <span>
-                                Where can I see my rentals?
-                            </span>
-
-                            <i data-lucide="chevron-down"></i>
-
-                        </button>
-
-                        <div class="faq-answer">
-
-                            You can view your rented items by
-                            opening My Rentals from the navigation
-                            bar or from your profile menu.
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="faq-item">
-
-                        <button
-                            class="faq-question"
-                            onclick="toggleFaq(this)"
-                        >
-
-                            <span>
-                                Where can I manage my listings?
-                            </span>
-
-                            <i data-lucide="chevron-down"></i>
-
-                        </button>
-
-                        <div class="faq-answer">
-
-                            Open your profile menu and select
-                            My Listings to view and manage the
-                            items you have listed.
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <section class="help-section">
-
-                <h2>Quick Links</h2>
-
-
-                <div class="help-links">
-
-                    <a
-                        href="my_rentals.html"
-                        class="help-link"
-                    >
-
-                        <div class="help-link-icon">
-
-                            <i data-lucide="package"></i>
-
-                        </div>
-
-                        <div class="help-link-text">
-
-                            <strong>My Rentals</strong>
-
-                            <span>
-                                View your rented items
-                            </span>
-
-                        </div>
-
-                    </a>
-
-
-                    <a
-                        href="my_listings.html"
-                        class="help-link"
-                    >
-
-                        <div class="help-link-icon">
-
-                            <i data-lucide="clipboard-list"></i>
-
-                        </div>
-
-                        <div class="help-link-text">
-
-                            <strong>My Listings</strong>
-
-                            <span>
-                                Manage your listed items
-                            </span>
-
-                        </div>
-
-                    </a>
-
-
-                    <a
-                        href="profile.html"
-                        class="help-link"
-                    >
-
-                        <div class="help-link-icon">
-
-                            <i data-lucide="user-round"></i>
-
-                        </div>
-
-                        <div class="help-link-text">
-
-                            <strong>My Profile</strong>
-
-                            <span>
-                                Manage your account
-                            </span>
-
-                        </div>
-
-                    </a>
-
-
-                    <a
-                        href="index.html"
-                        class="help-link"
-                    >
-
-                        <div class="help-link-icon">
-
-                            <i data-lucide="search"></i>
-
-                        </div>
-
-                        <div class="help-link-text">
-
-                            <strong>Browse Items</strong>
-
-                            <span>
-                                Find items near you
-                            </span>
-
-                        </div>
-
-                    </a>
-
-                </div>
-
-            </section>
-
-
-            <section class="help-section">
-
-                <div class="contact-box">
-
-                    <div class="contact-text">
-
-                        <h3>Still need help?</h3>
-
-                        <p>
-                            If you have a question that isn't
-                            answered here, contact the LendLocal
-                            support team.
-                        </p>
-
-                    </div>
-
-                    <a
-                        href="mailto:support@lendlocal.com"
-                        class="contact-btn"
-                    >
-
-                        <i data-lucide="mail"></i>
-
-                        Contact Support
-
-                    </a>
-
-                </div>
-
-            </section>
-
-        </div>
-
-    </main>
-
-
-    <footer>
-
-        <h3>LendLocal</h3>
-
-        <p>
-            Rent locally. Save money. Share resources.
+</div>
+<div class="p-2">
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="profile.html">
+<span class="material-symbols-outlined text-[18px]">person</span>
+              My Profile
+            </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="my_rentals.html">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+              My Rentals
+            </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="my_listings.html">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+              My Listings
+            </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="cart.html">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+              My Cart
+            </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="favourites.html">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+              Favourites
+            </a>
+<a class="profile-authenticated flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="verify.html">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+              Verify Identity
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="help.html">
+<span class="material-symbols-outlined text-[18px]">help</span>
+              Help
+            </a>
+<a class="sm:hidden flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors" href="about.html">
+<span class="material-symbols-outlined text-[18px]">info</span>
+              About Us
+            </a>
+</div>
+<div class="p-2 border-t border-slate-100">
+<button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-colors" id="profileAuthBtn" onclick="handleProfileAuth()" type="button">
+<span class="material-symbols-outlined text-[18px]" id="profileAuthIcon">logout</span>
+<span id="profileAuthText">Logout</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<main class="w-full">
+
+<!-- Hero -->
+<section class="relative bg-gradient-to-b from-[#EEF2FF] via-[#F8F9FF] to-white pt-12 pb-14 sm:pt-16 sm:pb-20 overflow-hidden neo-grid-bg">
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gradient-to-b from-indigo-400/20 to-transparent blur-3xl pointer-events-none"></div>
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+<div class="fade-up inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-indigo-200/90 shadow-[0_4px_14px_rgba(99,102,241,0.12)] text-xs font-bold text-indigo-900 backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-indigo-600 animate-ping"></span>
+<span>Help &amp; Support</span>
+</div>
+<h1 class="fade-up d1 mt-6 text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.08]">
+        How can we <br/>
+<span class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600 bg-clip-text text-transparent">help you?</span>
+</h1>
+<p class="fade-up d2 mt-5 text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+        Find answers to common questions about LendLocal.
+      </p>
+<div class="fade-up d2 mt-7">
+<a class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs uppercase tracking-wider border border-slate-200/90 shadow-sm transition-all" href="index.html">
+<span class="material-symbols-outlined text-indigo-600 text-[18px]">arrow_back</span>
+<span>Back to Home</span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="py-16 sm:py-20 bg-white border-t border-slate-100">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="mb-8">
+<span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Answers</span>
+<h2 class="text-2xl sm:text-3xl font-bold font-display text-slate-900 tracking-tight mt-1">Frequently asked questions</h2>
+</div>
+
+<div class="space-y-3">
+
+<div class="faq-item bg-[#F8F9FF] border border-indigo-100 rounded-2xl overflow-hidden transition-colors hover:border-indigo-300">
+<button aria-expanded="false" class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold font-display text-slate-900" onclick="toggleFaq(this)" type="button">
+<span>How does LendLocal work?</span>
+<span class="faq-chevron material-symbols-outlined text-[20px] text-indigo-600 transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-body"><div>
+<p class="px-5 pb-5 text-sm text-slate-600 leading-relaxed">LendLocal helps you find useful items available for rent from people near your location. Search for an item, check its details and rent it when you find what you need.</p>
+</div></div>
+</div>
+
+<div class="faq-item bg-[#F8F9FF] border border-indigo-100 rounded-2xl overflow-hidden transition-colors hover:border-indigo-300">
+<button aria-expanded="false" class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold font-display text-slate-900" onclick="toggleFaq(this)" type="button">
+<span>How do I search for an item?</span>
+<span class="faq-chevron material-symbols-outlined text-[20px] text-indigo-600 transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-body"><div>
+<p class="px-5 pb-5 text-sm text-slate-600 leading-relaxed">Use the search bar in the navigation bar and enter the item you are looking for. LendLocal will show relevant items available nearby.</p>
+</div></div>
+</div>
+
+<div class="faq-item bg-[#F8F9FF] border border-indigo-100 rounded-2xl overflow-hidden transition-colors hover:border-indigo-300">
+<button aria-expanded="false" class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold font-display text-slate-900" onclick="toggleFaq(this)" type="button">
+<span>How can I rent an item?</span>
+<span class="faq-chevron material-symbols-outlined text-[20px] text-indigo-600 transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-body"><div>
+<p class="px-5 pb-5 text-sm text-slate-600 leading-relaxed">Open an item's details page, review the rental information and choose the available rental option to continue.</p>
+</div></div>
+</div>
+
+<div class="faq-item bg-[#F8F9FF] border border-indigo-100 rounded-2xl overflow-hidden transition-colors hover:border-indigo-300">
+<button aria-expanded="false" class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold font-display text-slate-900" onclick="toggleFaq(this)" type="button">
+<span>How can I list my item?</span>
+<span class="faq-chevron material-symbols-outlined text-[20px] text-indigo-600 transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-body"><div>
+<p class="px-5 pb-5 text-sm text-slate-600 leading-relaxed">Click the List Item button in the navigation bar and provide the required details about the item you want to make available for rent.</p>
+</div></div>
+</div>
+
+<div class="faq-item bg-[#F8F9FF] border border-indigo-100 rounded-2xl overflow-hidden transition-colors hover:border-indigo-300">
+<button aria-expanded="false" class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold font-display text-slate-900" onclick="toggleFaq(this)" type="button">
+<span>Where can I see my rentals?</span>
+<span class="faq-chevron material-symbols-outlined text-[20px] text-indigo-600 transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-body"><div>
+<p class="px-5 pb-5 text-sm text-slate-600 leading-relaxed">You can view your rented items by opening My Rentals from your profile menu.</p>
+</div></div>
+</div>
+
+<div class="faq-item bg-[#F8F9FF] border border-indigo-100 rounded-2xl overflow-hidden transition-colors hover:border-indigo-300">
+<button aria-expanded="false" class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold font-display text-slate-900" onclick="toggleFaq(this)" type="button">
+<span>Where can I manage my listings?</span>
+<span class="faq-chevron material-symbols-outlined text-[20px] text-indigo-600 transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-body"><div>
+<p class="px-5 pb-5 text-sm text-slate-600 leading-relaxed">Open your profile menu and select My Listings to view and manage the items you have listed.</p>
+</div></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Quick links -->
+<section class="py-16 sm:py-20 bg-[#F8F9FF] border-t border-indigo-100/70 neo-grid-bg">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="mb-8">
+<span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Shortcuts</span>
+<h2 class="text-2xl sm:text-3xl font-bold font-display text-slate-900 tracking-tight mt-1">Quick links</h2>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+<a class="group flex items-center gap-4 p-5 bg-white/90 backdrop-blur-sm rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] hover:border-indigo-400 hover:-translate-y-1 transition-all duration-300" href="my_rentals.html">
+<div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0 group-hover:bg-[#090D16] group-hover:text-amber-400 transition-colors">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+</div>
+<div>
+<strong class="block text-sm font-bold font-display text-slate-900">My Rentals</strong>
+<span class="text-xs text-slate-500">View your rented items</span>
+</div>
+</a>
+
+<a class="group flex items-center gap-4 p-5 bg-white/90 backdrop-blur-sm rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] hover:border-indigo-400 hover:-translate-y-1 transition-all duration-300" href="my_listings.html">
+<div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0 group-hover:bg-[#090D16] group-hover:text-amber-400 transition-colors">
+<span class="material-symbols-outlined text-[24px]">inventory_2</span>
+</div>
+<div>
+<strong class="block text-sm font-bold font-display text-slate-900">My Listings</strong>
+<span class="text-xs text-slate-500">Manage your listed items</span>
+</div>
+</a>
+
+<a class="group flex items-center gap-4 p-5 bg-white/90 backdrop-blur-sm rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] hover:border-indigo-400 hover:-translate-y-1 transition-all duration-300" href="profile.html">
+<div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0 group-hover:bg-[#090D16] group-hover:text-amber-400 transition-colors">
+<span class="material-symbols-outlined text-[24px]">person</span>
+</div>
+<div>
+<strong class="block text-sm font-bold font-display text-slate-900">My Profile</strong>
+<span class="text-xs text-slate-500">Manage your account</span>
+</div>
+</a>
+
+<a class="group flex items-center gap-4 p-5 bg-white/90 backdrop-blur-sm rounded-3xl border border-indigo-100 shadow-[0_10px_25px_rgba(9,13,22,0.04)] hover:border-indigo-400 hover:-translate-y-1 transition-all duration-300" href="index.html">
+<div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0 group-hover:bg-[#090D16] group-hover:text-amber-400 transition-colors">
+<span class="material-symbols-outlined text-[24px]">travel_explore</span>
+</div>
+<div>
+<strong class="block text-sm font-bold font-display text-slate-900">Browse Items</strong>
+<span class="text-xs text-slate-500">Find items near you</span>
+</div>
+</a>
+
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section class="py-16 sm:py-20 bg-white border-t border-slate-100">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="relative overflow-hidden bg-gradient-to-br from-[#090D16] to-[#1A2345] rounded-3xl p-8 sm:p-10 text-white border border-indigo-900/60 shadow-[0_20px_50px_rgba(9,13,22,0.2)]">
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[480px] h-[240px] bg-indigo-500/25 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+<div class="max-w-md">
+<h3 class="text-xl sm:text-2xl font-bold font-display tracking-tight">Still need help?</h3>
+<p class="text-sm text-indigo-100/80 mt-2 leading-relaxed">If you have a question that isn't answered here, contact the LendLocal support team.</p>
+</div>
+<a class="w-full sm:w-auto px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold uppercase tracking-wider shadow-md transition-all inline-flex items-center justify-center gap-2 shrink-0" href="mailto:support@lendlocal.com">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span>Contact Support</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="w-full bg-[#090D16] text-slate-200 pt-16 pb-12 border-t border-slate-800/80">
+<div class="max-w-7xl mx-auto px-4 sm:px-4 lg:px-4">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-slate-800">
+<div class="lg:col-span-3 space-y-3">
+<div class="flex items-center mb-4">
+<img alt="LendLocal" class="h-12 w-auto max-w-[180px] object-contain" src="images/logo.jpeg"/>
+</div>
+<h4 class="text-xs font-bold text-white uppercase tracking-wider font-display">Customer Service</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li><a class="hover:text-indigo-300 transition-colors" href="#">Help Center &amp; FAQ</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#">Track Active Rental</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#">Return Handover Process</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#">Damage Claim Protection</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#">Contact Pune Support</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4 font-display">Explore Categories</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li><a class="hover:text-indigo-300 transition-colors" href="#" onclick="filterByCategory('cameras'); return false;">Cameras &amp; Photography</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#" onclick="filterByCategory('gaming'); return false;">PlayStation &amp; Xbox Consoles</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#" onclick="filterByCategory('tools'); return false;">Power Tools &amp; Drills</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#" onclick="filterByCategory('camping'); return false;">Tents &amp; Camping Gear</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#" onclick="filterByCategory('party'); return false;">Party Sound &amp; Projectors</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4 font-display">Trust &amp; Safety</h4>
+<ul class="space-y-2 text-xs text-slate-400">
+<li><a class="hover:text-indigo-300 transition-colors" href="#">₹50,000 Damage Guarantee</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#">Neighbor Identity Verification</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#">Secure OTP Protocol</a></li>
+<li><a class="hover:text-indigo-300 transition-colors" href="#">Community Guidelines</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 space-y-4">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider font-display">Keep in Touch</h4>
+<p class="text-xs text-slate-400 leading-relaxed">
+          Get instant notifications when verified neighbors add new gaming, camera, or tool gear in Pune.
         </p>
-
-    </footer>
-
-
-    <script>
-
-        const storedUser =
-            localStorage.getItem("loggedInUser");
-
-        let user = null;
-
-
-        if (storedUser) {
-
-            try {
-
-                user = JSON.parse(storedUser);
-
-            } catch (error) {
-
-                user = null;
-
-            }
-
-        }
-
-
-        if (!user) {
-
-            window.location.href = "login.html";
-
-        }
-
-
-        if (user) {
-
-            const displayName =
-                user.name && user.name.length > 8
-                    ? user.name.substring(0, 6) + "..."
-                    : user.name;
-
-
-            document.getElementById("userArea").innerHTML = `
-
-                <div class="profile-container">
-
-                    <button
-                        class="profile-btn"
-                        id="profileBtn"
-                    >
-
-                        <i data-lucide="user-round"></i>
-
-                        <span>${displayName}</span>
-
-                        <i
-                            data-lucide="chevron-down"
-                            class="profile-arrow"
-                        ></i>
-
-                    </button>
-
-
-                    <div
-                        class="profile-dropdown"
-                        id="profileDropdown"
-                    >
-
-                        <div class="profile-header">
-
-                            <i data-lucide="circle-user-round"></i>
-
-                            <div>
-
-                                <h4>${user.name}</h4>
-
-                                <p>Welcome back!</p>
-
-                            </div>
-
-                        </div>
-
-
-                        <hr>
-
-
-                        <a href="profile.html">
-
-                            <i data-lucide="user"></i>
-
-                            <span>My Profile</span>
-
-                        </a>
-
-
-                        <a href="my_rentals.html">
-
-                            <i data-lucide="package"></i>
-
-                            <span>My Rentals</span>
-
-                        </a>
-
-
-                        <a href="my_listings.html">
-
-                            <i data-lucide="clipboard-list"></i>
-
-                            <span>My Listings</span>
-
-                        </a>
-
-
-                        <hr>
-
-
-                        <a
-                            href="#"
-                            class="logout"
-                            id="logoutBtn"
-                        >
-
-                            <i data-lucide="log-out"></i>
-
-                            <span>Logout</span>
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            `;
-
-
-            lucide.createIcons();
-
-
-            const profileBtn =
-                document.getElementById("profileBtn");
-
-            const profileDropdown =
-                document.getElementById("profileDropdown");
-
-
-            profileBtn.addEventListener(
-                "click",
-                function (e) {
-
-                    e.stopPropagation();
-
-                    profileDropdown.style.display =
-                        profileDropdown.style.display === "block"
-                            ? "none"
-                            : "block";
-
-                }
-            );
-
-
-            document.addEventListener(
-                "click",
-                function () {
-
-                    profileDropdown.style.display =
-                        "none";
-
-                }
-            );
-
-
-            document
-                .getElementById("logoutBtn")
-                .addEventListener(
-                    "click",
-                    function (e) {
-
-                        e.preventDefault();
-
-                        localStorage.removeItem(
-                            "loggedInUser"
-                        );
-
-                        window.location.href =
-                            "login.html";
-
-                    }
-                );
-
-        }
-
-
-        function updateCartCount() {
-
-            const cart =
-                JSON.parse(
-                    localStorage.getItem("cart")
-                ) || [];
-
-            document.getElementById(
-                "cartCount"
-            ).textContent = cart.length;
-
-        }
-
-
-        function openCart() {
-
-            window.location.href =
-                "cart.html";
-
-        }
-
-
-        function searchItems() {
-
-            const search =
-                document
-                    .getElementById("searchInput")
-                    .value
-                    .trim();
-
-            if (!search) return;
-
-            window.location.href =
-                "index.html?search=" +
-                encodeURIComponent(search);
-
-        }
-
-
-        function toggleFaq(button) {
-
-            const item =
-                button.closest(".faq-item");
-
-            item.classList.toggle("active");
-
-        }
-
-
-        updateCartCount();
-
-        lucide.createIcons();
-
-    </script>
+<form class="space-y-2" onsubmit="event.preventDefault(); showToast('Subscribed! Gear drop alerts activated for Pune.');">
+<input class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter your email address" required="" type="email"/>
+<button class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm" type="submit">
+            Subscribe
+          </button>
+</form>
+</div>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+<p>© 2025 LendLocal Technologies India Pvt. Ltd. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors" href="#">Security Standards</a>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+
+  function getLoggedInUser() {
+    try {
+      const stored = localStorage.getItem("loggedInUser");
+      return stored && stored !== "undefined" ? stored : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function toggleFaq(button) {
+    const item = button.closest(".faq-item");
+    const open = item.classList.toggle("active");
+    button.setAttribute("aria-expanded", String(open));
+  }
+
+  function updateCartCount() {
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem("cart")) || []; } catch (e) {}
+    document.getElementById("cart-counter").textContent = cart.length;
+  }
+
+  function openCart() {
+    window.location.href = "cart.html";
+  }
+
+  function searchItems() {
+    const query = document.getElementById("searchInput").value.trim();
+    if (!query) return;
+    window.location.href = "index.html?search=" + encodeURIComponent(query);
+  }
+
+  function toggleProfileMenu(event) {
+    if (event) event.stopPropagation();
+
+    const dropdown = document.getElementById("profileDropdown");
+    const button = document.getElementById("profileBtn");
+    if (!dropdown || !button) return;
+
+    const isHidden = dropdown.classList.contains("hidden");
+    dropdown.classList.toggle("hidden");
+    button.setAttribute("aria-expanded", String(isHidden));
+  }
+
+  function updateProfileMenu() {
+    const user = getLoggedInUser();
+    let userName = "";
+
+    try {
+      const parsedUser = JSON.parse(user);
+      if (typeof parsedUser === "string") {
+        userName = parsedUser;
+      } else if (parsedUser && typeof parsedUser === "object") {
+        userName = parsedUser.name || parsedUser.username || parsedUser.fullName || parsedUser.email || "";
+      }
+    } catch (e) {
+      userName = user || "";
+    }
+
+    const isLoggedIn = Boolean(userName);
+
+    document.querySelectorAll("#profileDropdown .profile-authenticated").forEach(item => {
+      item.classList.toggle("hidden", !isLoggedIn);
+    });
+
+    document.getElementById("profileUserName").textContent = isLoggedIn ? userName : "Guest User";
+    document.getElementById("navbarUsername").textContent = isLoggedIn ? userName : "Guest";
+    document.getElementById("profileAuthText").textContent = isLoggedIn ? "Logout" : "Login";
+    document.getElementById("profileAuthIcon").textContent = isLoggedIn ? "logout" : "login";
+    document.getElementById("profileBtn").title = isLoggedIn ? userName : "Guest Account";
+
+    const authBtn = document.getElementById("profileAuthBtn");
+    authBtn.classList.remove("text-red-600", "hover:bg-red-50", "text-indigo-600", "hover:bg-indigo-50");
+    if (isLoggedIn) {
+      authBtn.classList.add("text-red-600", "hover:bg-red-50");
+    } else {
+      authBtn.classList.add("text-indigo-600", "hover:bg-indigo-50");
+    }
+  }
+
+  function handleProfileAuth() {
+    if (getLoggedInUser()) {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "index.html";
+    } else {
+      window.location.href = "login.html";
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    const userArea = document.getElementById("userArea");
+    const dropdown = document.getElementById("profileDropdown");
+    const button = document.getElementById("profileBtn");
+
+    if (userArea && !userArea.contains(event.target) && dropdown) {
+      dropdown.classList.add("hidden");
+      if (button) button.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  updateProfileMenu();
+  updateCartCount();
+
+</script>
 
 </body>
-
 </html>
