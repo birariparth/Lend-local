@@ -1,39 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout - LendLocal</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-        body { background: #F3F4F6; color: #1F2937; }
-        .page { width: 85%; max-width: 700px; margin: 50px auto; }
-        .back { color: #2563EB; text-decoration: none; font-weight: 600; }
-        h1 { margin: 20px 0 6px; }
-        .sub { color: #6B7280; margin-bottom: 20px; font-size: 14px; line-height: 1.5; }
-        .box { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; padding: 8px 24px; }
-        .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid #E5E7EB; }
-        .row:last-child { border-bottom: none; }
-        .name { font-weight: 600; }
-        .meta { color: #6B7280; font-size: 13px; margin-top: 4px; }
-        .actions { display: flex; gap: 8px; }
-        .pay-btn { padding: 10px 14px; border: none; border-radius: 8px; background: #2563EB; color: #fff; font-weight: 600; cursor: pointer; }
-        .pay-btn:disabled { background: #9CA3AF; cursor: not-allowed; }
-        .rm-btn { padding: 10px 14px; border: 1px solid #FECACA; border-radius: 8px; background: #FFF7F7; color: #DC2626; font-weight: 600; cursor: pointer; }
-        .empty { padding: 30px 0; text-align: center; color: #6B7280; }
-    </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout - LendLocal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["'Plus Jakarta Sans'", "sans-serif"],
+            display: ["'Space Grotesk'", "sans-serif"]
+          }
+        }
+      }
+    };
+</script>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
+    ::-webkit-scrollbar { display: none; }
+
+    .neo-grid-bg {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.10) 0%, transparent 60%),
+        linear-gradient(to right, rgba(226, 232, 255, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 255, 0.55) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    .pay-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      background: #090D16;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(9, 13, 22, 0.2);
+      transition: all .2s ease;
+    }
+    .pay-btn:hover { background: #4f46e5; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4); }
+    .pay-btn:disabled { background: #cbd5e1; color: #64748b; box-shadow: none; cursor: not-allowed; }
+
+    .rm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: #FFF7F7;
+      color: #dc2626;
+      border: 1px solid #FECACA;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .rm-btn:hover { background: #dc2626; border-color: #dc2626; color: #ffffff; }
+</style>
 </head>
-<body>
-    <div class="page">
-        <a class="back" href="cart.html">Back to cart</a>
-        <h1>Checkout</h1>
-        <p class="sub">Each item is paid separately to its lender by UPI. Click "Pay for this item" to open its page and pay.</p>
-        <div class="box" id="checkoutBox"></div>
+<body class="bg-[#F8F9FF] text-slate-900 antialiased selection:bg-indigo-500 selection:text-white">
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
+  <div class="w-full px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <a class="flex items-center" href="index.html">
+      <img alt="LendLocal" class="h-14 w-auto max-w-[180px] object-contain" src="images/logo.jpeg"/>
+    </a>
+    <a class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5F7FD] border border-slate-200 hover:bg-indigo-50 text-xs font-bold text-slate-700 hover:text-indigo-700 transition-colors" href="cart.html">
+      <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+      <span>Back to cart</span>
+    </a>
+  </div>
+</header>
+
+<main class="neo-grid-bg min-h-[calc(100vh-5rem)] px-4 py-10">
+  <div class="w-full max-w-2xl mx-auto">
+
+    <div class="flex items-start gap-4 mb-6">
+      <div class="w-12 h-12 rounded-2xl bg-[#090D16] text-amber-400 flex items-center justify-center shrink-0 ring-1 ring-indigo-500/30">
+        <span class="material-symbols-outlined text-[26px]">qr_code_2</span>
+      </div>
+      <div>
+        <h1 class="text-3xl font-bold font-display text-slate-900 tracking-tight">Checkout</h1>
+        <p class="text-sm text-slate-500 mt-1 leading-relaxed">Each item is paid separately to its lender by UPI. Choose "Pay for this item" to open its page and pay.</p>
+      </div>
     </div>
+
+    <div class="bg-white rounded-3xl border border-indigo-100 shadow-[0_20px_50px_rgba(9,13,22,0.12)] px-5 sm:px-7 py-2" id="checkoutBox">
+      <div class="py-10 text-center text-sm text-slate-400">Checking availability...</div>
+    </div>
+
+    <p class="text-center text-xs text-slate-400 mt-6">Rent locally. Save money. Share resources.</p>
+
+  </div>
+</main>
 
 <script>
     const storedUser = localStorage.getItem("loggedInUser");
     const user = storedUser && storedUser !== "undefined" ? JSON.parse(storedUser) : null;
+
+    // Item names and owners come from the database, so show them as plain text
+    function safeText(value) {
+        return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+    }
 
     function getCart() {
         return JSON.parse(localStorage.getItem("cart")) || [];
@@ -52,12 +135,26 @@
         window.location.href = "item-details.html?id=" + id;
     }
 
+    const EMPTY_HTML =
+        '<div class="py-12 text-center">' +
+            '<span class="material-symbols-outlined text-[48px] text-slate-300">shopping_bag</span>' +
+            '<p class="text-base font-bold font-display text-slate-900 mt-2">Your cart is empty</p>' +
+            '<p class="text-sm text-slate-500 mt-1 mb-5">Add something you want to rent and it will show up here.</p>' +
+            '<a class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white text-xs font-bold transition-colors" href="index.html">Browse items</a>' +
+        '</div>';
+
+    const STATUS_CHIP = {
+        active:  { label: "Pay for this item", chip: "Available", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+        pending: { label: "Reserved",          chip: "Reserved",  cls: "bg-amber-50 text-amber-700 border-amber-200" },
+        rented:  { label: "Rented",            chip: "Rented",    cls: "bg-rose-50 text-rose-700 border-rose-200" }
+    };
+
     async function showCart() {
         const box = document.getElementById("checkoutBox");
         const cart = getCart();
 
         if (cart.length === 0) {
-            box.innerHTML = '<div class="empty">Your cart is empty. <a href="index.html">Browse items</a></div>';
+            box.innerHTML = EMPTY_HTML;
             return;
         }
 
@@ -80,19 +177,35 @@
             keep.push(item);
 
             const canPay = status === "active";
-            const label = canPay ? "Pay for this item" : (status === "pending" ? "Reserved" : "Rented");
+            const ui = STATUS_CHIP[status] || { label: safeText(status), chip: safeText(status), cls: "bg-slate-100 text-slate-600 border-slate-200" };
+            const image = item.image_url
+                ? '<img alt="" class="w-full h-full object-cover" src="' + safeText(item.image_url) + '" onerror="this.onerror=null;this.src=\'https://placehold.co/160x160?text=Item\'">'
+                : '';
 
-            html += '<div class="row">' +
-                '<div><div class="name">' + item.name + '</div>' +
-                '<div class="meta">Owner: ' + item.owner + ' · Rs ' + item.price + ' / day</div></div>' +
-                '<div class="actions">' +
-                '<button class="pay-btn" ' + (canPay ? "" : "disabled") + ' onclick="payFor(' + item.id + ')">' + label + '</button>' +
-                '<button class="rm-btn" onclick="removeFromCart(' + item.id + ')">Remove</button>' +
-                '</div></div>';
+            html +=
+                '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-5 border-b border-slate-100 last:border-b-0">' +
+                    '<div class="flex items-center gap-4 min-w-0">' +
+                        '<div class="w-16 h-16 rounded-2xl overflow-hidden bg-[#F8F9FF] border border-indigo-50 shrink-0">' + image + '</div>' +
+                        '<div class="min-w-0">' +
+                            '<p class="text-sm font-bold font-display text-slate-900 truncate">' + safeText(item.name) + '</p>' +
+                            '<p class="text-xs text-slate-500 mt-0.5">Owner: ' + safeText(item.owner) + '</p>' +
+                            '<div class="flex items-center gap-2 mt-1.5">' +
+                                '<span class="text-sm font-bold text-indigo-600">₹' + safeText(item.price) + ' <span class="text-[11px] text-slate-400 font-medium">/ day</span></span>' +
+                                '<span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ' + ui.cls + '">' + ui.chip + '</span>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="flex items-center gap-2 sm:shrink-0">' +
+                        '<button class="pay-btn" ' + (canPay ? "" : "disabled") + ' onclick="payFor(' + Number(item.id) + ')">' + ui.label + '</button>' +
+                        '<button aria-label="Remove from cart" class="rm-btn" onclick="removeFromCart(' + Number(item.id) + ')" title="Remove from cart">' +
+                            '<span class="material-symbols-outlined text-[18px]">delete</span>' +
+                        '</button>' +
+                    '</div>' +
+                '</div>';
         }
 
         saveCart(keep);
-        box.innerHTML = html || '<div class="empty">Your cart is empty. <a href="index.html">Browse items</a></div>';
+        box.innerHTML = html || EMPTY_HTML;
     }
 
     if (!user) {
