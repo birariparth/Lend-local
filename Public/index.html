@@ -1515,7 +1515,7 @@
             <button class="w-8 h-8 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed" onclick="addToCart(this, ${Number(item.id)})" title="${own ? "This is your own listing" : "Add to Cart"}" type="button" ${canRent ? "" : "disabled"}>
               <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
             </button>
-            <button class="px-3.5 py-1.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white text-xs font-bold transition-all shadow-sm ring-1 ring-white/10 disabled:opacity-40 disabled:cursor-not-allowed" onclick="openRentModal(${Number(item.id)})" type="button" ${canRent ? "" : "disabled"}>${mainLabel}</button>
+            <button class="px-3.5 py-1.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white text-xs font-bold transition-all shadow-sm ring-1 ring-white/10 disabled:opacity-40 disabled:cursor-not-allowed" onclick="goToItemDetails(${Number(item.id)})" type="button" ${canRent ? "" : "disabled"}>${mainLabel}</button>
           </div>
         </div>`;
       container.appendChild(card);
@@ -1639,9 +1639,16 @@
     if (counter) counter.textContent = cart.length;
   }
 
+  
   function openCart() {
     window.location.href = "cart.html";
   }
+
+  function goToItemDetails(itemId) {
+    window.location.href =
+        "item-details.html?id=" + encodeURIComponent(itemId);
+  }
+
 
   // ---------- Rent modal ----------
   function openRentModal(itemId) {
@@ -1736,9 +1743,12 @@
   }
 
   function productModalRent() {
-    const id = currentProductModalId;
-    closeProductModal();
-    if (id !== null) openRentModal(id);
+  const id = currentProductModalId;
+  closeProductModal();
+
+    if (id !== null) {
+      goToItemDetails(id);
+    }
   }
 
   window.addEventListener("keydown", (e) => {
