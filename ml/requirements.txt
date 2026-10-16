@@ -1,3 +1,9 @@
 flask
 scikit-learn
 joblib
+fastapi
+uvicorn
+python-multipart
+pillow
+torch
+transformers
