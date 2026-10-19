@@ -626,7 +626,7 @@
                             </div>
 
                             <!-- Action Buttons -->
-                            <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+                            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
                                 <button class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 text-xs font-bold transition-all flex items-center justify-center gap-1.5"
                                         onclick="window.location.href='item-details.html?id=${Number(r.item_id)}'" type="button">
                                     <span class="material-symbols-outlined text-[16px]">visibility</span>
@@ -640,6 +640,13 @@
                                         <span>Return Item</span>
                                     </button>
                                 ` : ""}
+                                ${r.payment_status === "paid" ? `
+                                    <a href="rate.html?item_id=${Number(r.item_id)}"
+                                    class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                                        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1;">star</span>
+                                        <span>Rate this rental</span>
+                                    </a>
+                            ` : ""}
                             </div>
                         </div>
                     `;

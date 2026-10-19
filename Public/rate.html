@@ -5,97 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rate your rental - LendLocal</title>
 
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-        body { background: #F3F4F6; color: #1F2937; }
-
-        nav {
-            background: #FFFFFF; height: 80px; padding: 0 30px;
-            border-bottom: 1px solid #E5E7EB; display: flex; align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,.05);
-        }
-        nav img { height: 70px; width: auto; display: block; }
-
-        .back { width: 90%; max-width: 650px; margin: 30px auto 15px; }
-        .back a { text-decoration: none; color: #2563EB; font-weight: 500; }
-
-        .card {
-            width: 90%; max-width: 650px; margin: 0 auto 50px; background: white;
-            border-radius: 18px; padding: 35px; box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-        }
-        .card h1 { font-size: 28px; margin-bottom: 6px; }
-        .sub { color: #6B7280; margin-bottom: 25px; }
-
-        .item-row {
-            display: flex; align-items: center; gap: 14px; padding: 14px;
-            border: 1px solid #E5E7EB; border-radius: 12px; margin-bottom: 26px;
-        }
-        .item-row img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; background: #F3F4F6; }
-        .item-name { font-weight: 700; }
-        .item-owner { color: #6B7280; font-size: 14px; margin-top: 2px; }
-
-        .rating-block { margin-bottom: 26px; }
-        .rating-title { font-weight: 700; font-size: 16px; }
-        .rating-hint { color: #6B7280; font-size: 13px; margin: 2px 0 12px; }
-        .rating-word { margin-top: 8px; font-size: 14px; color: #92400E; font-weight: 600; min-height: 20px; }
-
-        .submit-btn {
-            width: 100%; padding: 14px; background: #2563EB; color: white; border: none;
-            border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer;
-        }
-        .submit-btn:hover { background: #1D4ED8; }
-        .submit-btn:disabled { background: #9CA3AF; cursor: not-allowed; }
-
-        #message { margin-top: 15px; text-align: center; font-size: 14px; }
-        .error { color: #DC2626; }
-        .success { color: #16A34A; }
-    </style>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script>
+            tailwind.config = { theme: { extend: { fontFamily: { sans: ["'Plus Jakarta Sans'", "sans-serif"], display: ["'Space Grotesk'", "sans-serif"] } } } };
+        </script>
+        <style>
+            body { font-family: 'Plus Jakarta Sans', sans-serif; }
+            h1, h2 { font-family: 'Space Grotesk', sans-serif; }
+            .neo-grid-bg {
+                background-image:
+                radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+                linear-gradient(to right, rgba(226, 232, 255, 0.55) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(226, 232, 255, 0.55) 1px, transparent 1px);
+                background-size: 100% 100%, 48px 48px, 48px 48px;
+            }
+        </style>
 
     <script src="js/stars.js"></script>
 </head>
 
-<body>
+<body class="bg-[#F8F9FF] text-slate-900 antialiased neo-grid-bg min-h-screen selection:bg-indigo-500 selection:text-white">
 
-    <nav>
-        <a href="index.html"><img src="images/logo.jpeg" alt="LendLocal Logo"></a>
-    </nav>
-
-    <div class="back">
-        <a href="my_rentals.html">&larr; Back to my rentals</a>
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
+    <div class="px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <a href="index.html"><img alt="LendLocal" class="h-14 w-auto max-w-[180px] object-contain" src="images/logo.jpeg"></a>
+        <a href="my_rentals.html" class="px-4 py-2 rounded-full bg-[#090D16] hover:bg-indigo-700 text-white text-xs font-bold ring-1 ring-white/10 transition-all">&larr; Back to my rentals</a>
     </div>
+    </header>
 
-    <main class="card">
+    <main class="flex justify-center px-4 py-10 sm:py-14">
+    <section class="w-full max-w-xl bg-white rounded-3xl border border-indigo-100 p-8 sm:p-10 shadow-[0_20px_50px_rgba(9,13,22,0.1)]">
 
-        <h1>Rate your rental</h1>
-        <p class="sub">Your feedback helps neighbours choose good gear and good lenders.</p>
+        <h1 class="text-3xl font-bold text-slate-900 mb-1.5">Rate your rental</h1>
+        <p class="text-sm text-slate-500 mb-7">Your feedback helps neighbours choose good gear and good lenders.</p>
 
-        <div class="item-row">
-            <img id="itemImg" alt="">
-            <div>
-                <div class="item-name" id="itemName">Loading...</div>
-                <div class="item-owner" id="itemOwner"></div>
+        <div class="flex items-center gap-4 p-3.5 mb-7 rounded-2xl bg-[#F8F9FF] border border-indigo-50">
+        <img id="itemImg" alt="" class="w-16 h-16 shrink-0 rounded-xl object-cover bg-slate-100 border border-slate-200">
+            <div class="min-w-0">
+                <div id="itemName" class="font-bold text-slate-900 truncate">Loading...</div>
+                <div id="itemOwner" class="mt-0.5 text-xs text-slate-500"></div>
             </div>
         </div>
 
-        <div class="rating-block">
-            <div class="rating-title">Product</div>
-            <div class="rating-hint">Condition, quality and whether it matched the listing.</div>
-            <div id="productStars"></div>
-            <div class="rating-word" id="productWord"></div>
+        <div class="mb-6">
+        <h2 class="text-base font-bold text-slate-900">Product</h2>
+        <p class="mt-0.5 mb-3 text-xs text-slate-500">Condition, quality and whether it matched the listing.</p>
+        <div id="productStars"></div>
+        <div id="productWord" class="mt-2 min-h-[20px] text-sm font-semibold text-amber-700"></div>
         </div>
 
-        <div class="rating-block">
-            <div class="rating-title">Lender behaviour</div>
-            <div class="rating-hint">Communication, punctuality and a smooth handover.</div>
-            <div id="behaviourStars"></div>
-            <div class="rating-word" id="behaviourWord"></div>
+        <div class="mb-7">
+        <h2 class="text-base font-bold text-slate-900">Lender behaviour</h2>
+        <p class="mt-0.5 mb-3 text-xs text-slate-500">Communication, punctuality and a smooth handover.</p>
+        <div id="behaviourStars"></div>
+        <div id="behaviourWord" class="mt-2 min-h-[20px] text-sm font-semibold text-amber-700"></div>
         </div>
 
-        <button class="submit-btn" id="submitBtn">Submit rating</button>
-        <div id="message"></div>
+        <button id="submitBtn" class="w-full py-3.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white text-sm font-bold shadow-[0_10px_25px_rgba(9,13,22,0.25)] ring-1 ring-white/10 transition-all disabled:opacity-50 disabled:cursor-not-allowed">Submit rating</button>
+        <div id="message" class="mt-4 min-h-[20px] text-center text-sm"></div>
 
+    </section>
     </main>
-
 <script>
 
     const WORDS = ["Tap a star", "Poor", "Fair", "Good", "Very good", "Excellent"];
@@ -118,10 +91,12 @@
 
     const submitBtn = document.getElementById("submitBtn");
 
-    function showMessage(text, type) {
+    function showMessage(text, type) 
+    {
         const box = document.getElementById("message");
         box.textContent = text;
-        box.className = type;
+        box.className = "mt-4 min-h-[20px] text-center text-sm " +
+            (type === "error" ? "text-red-600" : type === "success" ? "text-green-600" : "text-slate-500");
     }
 
     const productInput = LLStars.createInput(document.getElementById("productStars"), {
