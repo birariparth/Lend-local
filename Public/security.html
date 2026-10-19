@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090D16" />
+  <title>Security Standards | LendLocal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { obsidian: "#090d16", "electric-violet": "#6366f1" },
+          fontFamily: {
+            sans: ["'Plus Jakarta Sans'", "sans-serif"],
+            display: ["'Space Grotesk'", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
+    html { scroll-behavior: smooth; }
+    .policy-copy h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 2rem 0 .65rem; }
+    .policy-copy h3 { font-size: .95rem; font-weight: 700; color: #1e293b; margin: 1.1rem 0 .4rem; }
+    .policy-copy p, .policy-copy li { color: #475569; font-size: .875rem; line-height: 1.85; }
+    .policy-copy ul { list-style: disc; padding-left: 1.35rem; margin: .6rem 0 1rem; }
+    .policy-copy a { color: #4f46e5; text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8F9FF] text-slate-800">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100/70 shadow-[0_4px_20px_rgba(9,13,22,0.03)]">
+    <div class="w-full px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
+      <a class="flex items-center shrink-0" href="index.html" aria-label="LendLocal home">
+        <img alt="LendLocal" class="h-14 w-auto max-w-[180px] object-contain" src="images/logo.jpeg" />
+      </a>
+      <nav class="flex items-center gap-2 sm:gap-3 text-xs font-bold" aria-label="Main navigation">
+        <a class="px-4 py-2.5 rounded-full text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition-colors" href="index.html">Home</a>
+        <a class="hidden sm:inline-flex px-4 py-2.5 rounded-full text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition-colors" href="my_rentals.html">My Rentals</a>
+        <a class="px-5 py-2.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white transition-colors" href="index.html">Explore Rentals</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="relative overflow-hidden border-b border-indigo-100/70 bg-white">
+      <div class="absolute inset-0 pointer-events-none" style="background-image:radial-gradient(circle at 15% 20%,rgba(99,102,241,.10),transparent 35%),radial-gradient(circle at 90% 80%,rgba(245,158,11,.08),transparent 30%),linear-gradient(to right,rgba(99,102,241,.035) 1px,transparent 1px),linear-gradient(to bottom,rgba(99,102,241,.035) 1px,transparent 1px);background-size:auto,auto,40px 40px,40px 40px;"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-800 text-[10px] font-extrabold uppercase tracking-[.16em] mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+          LendLocal • Trust &amp; Transparency
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900">Security Standards</h1>
+        <p class="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-600">Practical guidance for safer accounts, listings, payments, and handovers across the LendLocal community.</p>
+        <p class="mt-4 text-[11px] font-semibold text-slate-400">Last updated: 20 October 2026</p>
+      </div>
+    </section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-6 lg:gap-8 items-start">
+        <aside class="bg-white border border-indigo-100/80 rounded-2xl p-5 shadow-sm lg:sticky lg:top-28">
+          <p class="text-[10px] uppercase tracking-[.16em] font-extrabold text-slate-400 mb-3">On this page</p>
+          <nav class="space-y-1 text-xs font-bold">
+            <a class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700" href="privacy.html">Privacy Policy</a>
+            <a class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700" href="terms.html">Terms of Service</a>
+            <a class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700" href="security.html">Security Standards</a>
+          </nav>
+          <div class="mt-5 rounded-xl bg-[#F8F9FF] border border-indigo-100 p-3">
+            <span class="material-symbols-outlined text-indigo-600 text-[20px]">support_agent</span>
+            <p class="mt-1 text-xs font-bold text-slate-800">Need help?</p>
+            <p class="mt-1 text-[11px] leading-relaxed text-slate-500">Visit the homepage or use the support contact published by LendLocal.</p>
+            <a href="index.html" class="mt-2 inline-flex text-xs font-bold text-indigo-700 hover:text-indigo-900">Go to LendLocal →</a>
+          </div>
+        </aside>
+        <article class="bg-white border border-indigo-100/80 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-[0_12px_40px_rgba(9,13,22,0.04)]">
+          <div class="policy-copy">
+<h2>1. Our Security Approach</h2>
+<p>LendLocal is designed to support safer neighborhood rentals. Security depends on the deployed code, configuration, hosting provider, and the actions of users. This page describes recommended practices and should be adjusted to reflect controls that are actually implemented.</p>
+<h2>2. Account Protection</h2>
+<ul>
+  <li>Use a unique, strong password and do not share it with other users.</li>
+  <li>Sign out on shared devices and report unexpected account activity.</li>
+  <li>Where supported, use account verification and keep recovery contact details current.</li>
+  <li>LendLocal staff should never ask you for your password, UPI PIN, or one-time password.</li>
+</ul>
+<h2>3. Personal and Payment Information</h2>
+<ul>
+  <li>Share only the information needed to arrange a rental.</li>
+  <li>Do not post identity document numbers, addresses, phone numbers, or payment details in public listing descriptions.</li>
+  <li>Never disclose a UPI PIN, banking password, card security code, or OTP to receive a payment.</li>
+  <li>Verify payment status in your own bank or payment app rather than relying only on screenshots.</li>
+</ul>
+<h2>4. Safer Pickup and Return</h2>
+<ul>
+  <li>Agree on pickup and return details before meeting.</li>
+  <li>Inspect the item together and record its condition with photos where appropriate.</li>
+  <li>Use the platform's handover or OTP feature only if it is available in the live app; do not treat a code as proof of payment.</li>
+  <li>Choose a safe, public handover location when practical and tell someone your plans.</li>
+  <li>Report suspicious behavior, threats, damaged items, or suspected fraud promptly.</li>
+</ul>
+<h2>5. Platform and Data Controls</h2>
+<p>For the platform operator, recommended controls include HTTPS, password hashing using a suitable password-hashing algorithm, access checks on every protected API route, server-side input validation, least-privilege database accounts, secrets stored outside source code, dependency updates, backups, and logging that avoids unnecessary personal data. These are implementation recommendations, not a claim that each control is currently enabled.</p>
+<h2>6. Identity Verification</h2>
+<p>Only rely on identity verification when the platform clearly explains what is checked and what a verification badge means. A badge should not be interpreted as a guarantee of a user's conduct, an item's condition, or a successful rental. Do not send identity documents to other users through informal messages.</p>
+<h2>7. Reporting a Security Problem</h2>
+<p>If you discover a suspected vulnerability, account compromise, fraudulent listing, or exposure of personal information, stop interacting with the affected feature and report the issue to the LendLocal service operator through the support contact published on the website. Include a concise description and steps to reproduce the issue, but do not publicly post passwords, tokens, identity documents, or other sensitive data.</p>
+<h2>8. Incident Response</h2>
+<p>When a potential incident is reported, the operator should assess the issue, take reasonable steps to contain it, preserve relevant evidence, and notify affected users or authorities where required by applicable law. Do not state that an incident response process or notification timeline exists unless it has been established.</p>
+<h2>9. Third-Party Services</h2>
+<p>Hosting, authentication, messaging, database, or payment providers may have their own security practices and policies. Review the services actually integrated into LendLocal and link their relevant policies where appropriate.</p>
+<h2>10. Security Updates</h2>
+<p>These standards may change as the platform and its safeguards evolve. This page is informational and does not constitute a guarantee that the platform is immune to fraud, data loss, or unauthorized access.</p>
+<h2>11. Contact</h2>
+<p>Report security concerns through the support contact published by LendLocal. Add a monitored security email address and an internal process for handling reports before public launch.</p>
+          </div>
+          <div class="mt-10 p-4 sm:p-5 rounded-2xl bg-[#F8F9FF] border border-indigo-100 flex gap-3 items-start">
+            <span class="material-symbols-outlined text-indigo-600">info</span>
+            <p class="text-xs leading-relaxed text-slate-600">These pages are general project templates for LendLocal. Review them against your actual features, data practices, payment flow, and applicable Indian law before publishing them as final legal policies.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="w-full bg-[#090D16] text-slate-200 pt-12 pb-8 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
+        <div>
+          <a href="index.html"><img alt="LendLocal" class="h-12 w-auto max-w-[180px] object-contain mb-4" src="images/logo.jpeg" /></a>
+          <p class="text-xs text-slate-400 leading-relaxed max-w-xs">A neighborhood rental marketplace concept connecting people with useful things nearby.</p>
+        </div>
+        <div>
+          <h2 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Customer Service</h2>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a class="hover:text-indigo-300" href="help.html">Help Center &amp; FAQ</a></li>
+            <li><a class="hover:text-indigo-300" href="my_rentals.html">Track Active Rental</a></li>
+            <li><a class="hover:text-indigo-300" href="help.html">Contact Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Trust &amp; Safety</h2>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a class="hover:text-indigo-300" href="verify.html">Identity Verification</a></li>
+            <li><a class="hover:text-indigo-300" href="security.html">Security Standards</a></li>
+            <li><a class="hover:text-indigo-300" href="terms.html">Community &amp; Rental Rules</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Legal</h2>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a class="hover:text-indigo-300" href="privacy.html">Privacy Policy</a></li>
+            <li><a class="hover:text-indigo-300" href="terms.html">Terms of Service</a></li>
+            <li><a class="hover:text-indigo-300" href="security.html">Security Standards</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>© 2026 LendLocal. All rights reserved.</p>
+        <a class="hover:text-white transition-colors" href="index.html">Back to Home ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
