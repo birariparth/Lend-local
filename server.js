@@ -665,6 +665,61 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
+// ---------- NOTIFICATIONS ----------
+
+// Unread "item is available again" notifications for a user
+app.get('/api/notifications/:userId', async (req, res) => {
+  try {
+    await releaseExpiredHolds(); // so expired reservations are released (and notified) promptly
+
+    const [rows] = await pool.query(
+      `SELECT n.id, n.item_id, n.type, n.created_at, i.name, i.image
+       FROM notifications n
+       JOIN items i ON i.id = n.item_id
+       JOIN favourites f ON f.user_id = n.user_id AND f.item_id = n.item_id
+       WHERE n.user_id = ? AND n.is_read = 0 AND i.status = 'active'
+       ORDER BY n.created_at DESC
+       LIMIT 20`,
+      [req.params.userId]
+    );
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Dismiss every notification of a user
+app.post('/api/notifications/read-all', async (req, res) => {
+  const user_id = req.body?.user_id;
+  if (!user_id) return res.status(400).json({ message: 'Missing user' });
+
+  try {
+    await pool.query('UPDATE notifications SET is_read = 1 WHERE user_id = ?', [user_id]);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Dismiss one notification
+app.post('/api/notifications/:id/read', async (req, res) => {
+  const user_id = req.body?.user_id;
+  if (!user_id) return res.status(400).json({ message: 'Missing user' });
+
+  try {
+    await pool.query(
+      'UPDATE notifications SET is_read = 1 WHERE id = ? AND user_id = ?',
+      [req.params.id, user_id]
+    );
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 // ---------- UPI QR PAYMENTS ----------
 
 // Step 1: reserve the item and create a QR for the lender's UPI ID

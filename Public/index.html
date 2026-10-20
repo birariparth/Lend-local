@@ -427,6 +427,8 @@
 </div>
 </div>
 </header>
+<!-- Notifications -->
+<div class="hidden bg-gradient-to-r from-[#EEF2FF] via-[#F8F9FF] to-[#EEF2FF] border-b border-indigo-100/70" id="notificationBar" role="status" aria-live="polite"></div>
 <main class="w-full">
 <!-- 2. HERO SECTION -->
 <section class="relative bg-gradient-to-b from-[#EEF2FF] via-[#F8F9FF] to-white pt-10 pb-16 sm:pt-16 sm:pb-20 overflow-hidden neo-grid-bg">
@@ -1576,6 +1578,134 @@
     }
   }
 
+    // ---------- Notifications ----------
+  let notifications = [];
+  let showAllNotifications = false;
+
+  async function loadNotifications() {
+    const user = getLoggedInUser();
+    if (!user) {
+      notifications = [];
+      renderNotifications();
+      return;
+    }
+    try {
+      const res = await fetch("/api/notifications/" + encodeURIComponent(user.id));
+      if (res.ok) notifications = await res.json();
+    } catch (e) {
+      // keep what we have, try again at the next check
+    }
+    renderNotifications();
+  }
+
+  function renderNotifications() {
+    const bar = document.getElementById("notificationBar");
+    if (!bar) return;
+
+    if (!notifications.length) {
+      bar.innerHTML = "";
+      bar.classList.add("hidden");
+      return;
+    }
+    bar.classList.remove("hidden");
+
+    const visible = showAllNotifications ? notifications : notifications.slice(0, 3);
+
+    const rows = visible.map(n => `
+      <div class="flex items-center gap-3 px-3 sm:px-4 py-2.5 rounded-2xl bg-white border border-indigo-100 shadow-[0_6px_18px_rgba(99,102,241,0.10)]">
+        <span class="w-9 h-9 shrink-0 rounded-full bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">notifications_active</span>
+        </span>
+        <img alt="" class="hidden sm:block w-10 h-10 shrink-0 rounded-lg object-cover border border-indigo-50 bg-[#F8F9FF]" src="${safeText(n.image)}" onerror="this.style.display='none'">
+        <p class="flex-1 min-w-0 text-xs sm:text-sm text-slate-600 leading-snug">
+          <strong class="font-bold text-slate-900">${safeText(n.name)}</strong> is available again. It's on your favourites.
+        </p>
+        <button class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#090D16] hover:bg-indigo-600 text-white text-[11px] font-bold transition-all ring-1 ring-white/10" onclick="openNotification(${Number(n.id)}, ${Number(n.item_id)})" type="button">View item</button>
+        <button aria-label="Dismiss notification" class="shrink-0 w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition-colors" onclick="dismissNotification(${Number(n.id)})" type="button">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>`).join("");
+
+    const extra = notifications.length - visible.length;
+    let footer = "";
+    if (extra > 0) {
+      footer += `<button class="text-indigo-600 hover:underline" onclick="expandNotifications()" type="button">Show ${extra} more</button>`;
+    }
+    if (notifications.length > 1) {
+      footer += `<button class="text-slate-500 hover:text-slate-800 hover:underline" onclick="dismissAllNotifications()" type="button">Dismiss all</button>`;
+    }
+
+    bar.innerHTML = `
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2">
+        ${rows}
+        ${footer ? `<div class="flex items-center justify-end gap-4 text-[11px] font-bold">${footer}</div>` : ""}
+      </div>`;
+  }
+
+  function expandNotifications() {
+    showAllNotifications = true;
+    renderNotifications();
+  }
+
+  function markNotificationRead(id) {
+    const user = getLoggedInUser();
+    if (!user) return;
+    fetch("/api/notifications/" + encodeURIComponent(id) + "/read", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id: user.id }),
+      keepalive: true
+    }).catch(() => {});
+  }
+
+  function dismissNotification(id) {
+    markNotificationRead(id);
+    notifications = notifications.filter(n => Number(n.id) !== Number(id));
+    renderNotifications();
+  }
+
+  function dismissAllNotifications() {
+    const user = getLoggedInUser();
+    if (user) {
+      fetch("/api/notifications/read-all", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: user.id }),
+        keepalive: true
+      }).catch(() => {});
+    }
+    notifications = [];
+    renderNotifications();
+  }
+
+  // Click on "View item": mark it read and open that item's details popup
+  async function openNotification(id, itemId) {
+    dismissNotification(id);
+
+    // Refresh the items first so the popup shows the item's current status
+    await loadProducts(document.getElementById("searchInput").value.trim());
+
+    if (allProducts.some(i => Number(i.id) === Number(itemId))) {
+      openProductModal(itemId);
+    } else {
+      window.location.href = "index.html?item=" + encodeURIComponent(itemId);
+    }
+  }
+
+  // index.html?item=12 opens that item's popup (used as a fallback link)
+  function openItemFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("item");
+    if (!id) return;
+
+    params.delete("item");
+    const rest = params.toString();
+    history.replaceState(null, "", window.location.pathname + (rest ? "?" + rest : ""));
+
+    if (allProducts.some(i => Number(i.id) === Number(id))) openProductModal(Number(id));
+    else showToast("That item is no longer listed.");
+  }
+
   // ---------- Cart ----------
   function addToCart(btn, itemId) {
     const user = getLoggedInUser();
@@ -1769,7 +1899,9 @@
     renderLuxuryCarousel();
     const initialSearch = new URLSearchParams(window.location.search).get("search") || "";
     if (initialSearch) document.getElementById("searchInput").value = initialSearch;
-    loadProducts(initialSearch);
+    loadProducts(initialSearch).then(openItemFromUrl);
+    loadNotifications();
+    setInterval(loadNotifications, 45000);
     askLocation();
     updateCartCount();
 

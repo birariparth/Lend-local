@@ -1,9 +1,3 @@
 Flask
 langchain-groq
 python-dotenv
-fastapi
-uvicorn
-python-multipart
-pillow
-torch
-transformers

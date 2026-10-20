@@ -139,3 +139,33 @@ SELECT * FROM categories;
 SELECT id, name, category FROM items;
 ALTER TABLE items ADD COLUMN lat DECIMAL(9,6) NULL, ADD COLUMN lng DECIMAL(9,6) NULL;
 DESCRIBE items;
+
+USE lendlocal;
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  item_id INT NOT NULL,
+  type VARCHAR(30) NOT NULL DEFAULT 'item_available',
+  is_read TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY one_per_user_item_type (user_id, item_id, type),
+  INDEX idx_notifications_user_unread (user_id, is_read),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE
+);
+
+DROP TRIGGER IF EXISTS items_notify_available;
+
+CREATE TRIGGER items_notify_available
+AFTER UPDATE ON items
+FOR EACH ROW
+INSERT INTO notifications (user_id, item_id, type, is_read, created_at)
+SELECT f.user_id, NEW.id, 'item_available', 0, CURRENT_TIMESTAMP
+FROM favourites f
+WHERE f.item_id = NEW.id
+  AND OLD.status <> 'active'
+  AND NEW.status = 'active'
+  AND f.user_id <> IFNULL(OLD.renter_id, 0)
+  AND f.user_id <> IFNULL(NEW.owner_id, 0)
+ON DUPLICATE KEY UPDATE is_read = 0, created_at = CURRENT_TIMESTAMP;
