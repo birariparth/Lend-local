@@ -102,6 +102,9 @@ def predict():
 
 @app.route("/train", methods=["POST"])
 def retrain():
+    expected_token = os.environ.get("ML_SERVICE_TOKEN")
+    if expected_token and request.headers.get("Authorization") != f"Bearer {expected_token}":
+        return jsonify({"message": "Unauthorized"}), 401
     data = request.get_json(silent=True) or {}
     extra = data.get("samples", [])
     # Seed data keeps the base categories; real listings add new ones
@@ -114,10 +117,27 @@ def health():
     return jsonify({"ok": True, "trained": model is not None})
 
 
-if __name__ == "__main__":
+def initialize_model():
+    global model
+
     if os.path.exists(MODEL_FILE):
-        model = joblib.load(MODEL_FILE)
-        print("Loaded saved model")
-    else:
-        print("Training from seed data:", train(load_seed()))
-    app.run(host="127.0.0.1", port=5001)
+        try:
+            model = joblib.load(MODEL_FILE)
+            print("Loaded saved model")
+            return
+        except Exception:
+            app.logger.exception(
+                "Could not load saved model; training from seed data"
+            )
+
+    print("Training from seed data:", train(load_seed()))
+
+
+# Runs both under Gunicorn and when started directly
+initialize_model()
+
+if __name__ == "__main__":
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "5001"))
+    )

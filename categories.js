@@ -3,7 +3,9 @@
 
 const pool = require('./db');
 
-const ML_URL = 'http://127.0.0.1:5001';
+const ML_URL = (
+  process.env.ML_SERVICE_URL || 'http://127.0.0.1:5001'
+).replace(/\/+$/, '');
 
 const STOP_WORDS = new Set(['the', 'and', 'for', 'with', 'new', 'used', 'good', 'condition', 'set', 'kit', 'pack', 'pro', 'max', 'mini', 'big', 'small']);
 
@@ -129,17 +131,30 @@ async function resolveCategory(body) {
 async function retrainModel() {
   try {
     const [rows] = await pool.query(
-      "SELECT name, description, category FROM items WHERE category IS NOT NULL AND category <> 'other'"
+      "SELECT name, description, category FROM items " +
+      "WHERE category IS NOT NULL AND category <> 'other'"
     );
-    await fetch(ML_URL + '/train', {
+
+    const headers = { 'Content-Type': 'application/json' };
+
+    if (process.env.ML_SERVICE_TOKEN) {
+      headers.Authorization = `Bearer ${process.env.ML_SERVICE_TOKEN}`;
+    }
+
+    const res = await fetch(ML_URL + '/train', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({ samples: rows }),
-      signal: AbortSignal.timeout(60000)
+      signal: AbortSignal.timeout(120000)
     });
+
+    if (!res.ok) {
+      throw new Error(`ML service returned HTTP ${res.status}`);
+    }
+
     console.log('ML model retrained on', rows.length, 'listings');
   } catch (err) {
-    console.log('ML service not reachable, skipping retrain');
+    console.error('ML model retraining failed:', err.message);
   }
 }
 
